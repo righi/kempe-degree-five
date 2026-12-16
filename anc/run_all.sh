@@ -1,7 +1,7 @@
 #!/bin/sh
 # run_all.sh: every check for Theorem 1.1 (the 87-vertex graph G_87), with one command.
 # Usage (from this folder):  sh run_all.sh
-# Needs Python >= 3.8 (standard library only) and Lean 4 v4.37.0-rc1 (core library only, no Lake, no Mathlib).
+# Needs Python >= 3.8 (standard library only) and Lean 4 (tested with v4.37.0-rc1 and v4.37.0; core library only, no Lake, no Mathlib).
 # Environment: PYTHON (default python3), LEAN (default lean), SKIP_LEAN=1 to skip step 6 (then the script still
 # exits nonzero, since not every check ran), SHA256SUM (default sha256sum).
 # Exit code 0 iff every step passed; the last line is then "run_all: ALL CHECKS PASSED".
@@ -32,6 +32,9 @@ $PY -I kk_check_controls.py witness87.txt certificate87_mindeg.txt; res $?
 step "6. Lean kernel: $LN Witness87.lean (six theorems)"
 if [ "${SKIP_LEAN:-0}" = 1 ]; then echo "-- SKIPPED (SKIP_LEAN=1)" >&2; fails=$((fails+1))
 elif command -v "$LN" >/dev/null 2>&1; then
+  # First call on its own: a toolchain manager (elan) may download a toolchain here and print progress messages,
+  # which must not be mistaken for output of the check below.
+  "$LN" --version 2>&1 | tail -n 1
   out=$("$LN" Witness87.lean 2>&1); rc=$?
   [ -n "$out" ] && echo "$out"
   if [ $rc -eq 0 ] && [ -n "$out" ]; then rc=1; echo "unexpected Lean output" >&2; fi

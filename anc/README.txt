@@ -60,7 +60,7 @@ Replay (kk_check.py)
   "CONTROLS OK" (exit 0) iff every control behaves so, else "CONTROLS FAILED" (exit 1).
 
 One command (Theorem 1.1, G_87)
-  sh run_all.sh      (needs python3 >= 3.8, sha256sum and lean v4.37.0-rc1 on PATH; or set PYTHON=..., LEAN=..., SHA256SUM=...)
+  sh run_all.sh      (needs python3 >= 3.8, sha256sum and lean on PATH (tested with Lean 4 v4.37.0-rc1 and v4.37.0); or set PYTHON=..., LEAN=..., SHA256SUM=...)
   Runs: 0. Python version; 1. sha256sum -c SHA256SUMS; 2. python -I pi_verify.py witness87.txt --conn --i6c --switchgraph --expect 20
   --full4col witness87_full4col.txt; 3. python -I pi_verify_controls.py; 4. python -I kk_check.py witness87.txt certificate87_mindeg.txt; 5. python -I kk_check_controls.py; 6. lean Witness87.lean (must print nothing and exit 0).
   Exit 0 and last line "run_all: ALL CHECKS PASSED" iff every step passed; any failure (or SKIP_LEAN=1, or lean not found) gives exit 1.
