@@ -1,4 +1,4 @@
-"""Referee P3: independent check of the appendix of paper3_counterexample.tex.
+"""Referee P3: independent check of the appendix of kempe-degree-five.tex.
 
 Reads ONLY replication/paper/paper3_tables.tex (the printed appendix), not the witness file.
 Usage: python -I check_tables.py <path-to-paper3_tables.tex>

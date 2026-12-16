@@ -1,4 +1,4 @@
-# Referee test of Lemma C.4 (local tests) of paper3_counterexample.tex, Appendix C.
+# Referee test of Lemma C.4 (local tests) of kempe-degree-five.tex, Appendix C.
 # Random simple sphere triangulations (vertex insertion + Metropolis edge flips biased towards
 # degree 5/6), compared: brute-force internal 6-connectivity over ALL vertex sets of size <= 5
 # versus the three local tests (T1) (T2) (T3).

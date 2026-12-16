@@ -1,5 +1,5 @@
 # Referee checks of Lemmas C.5 (cells), C.6 (deleting a cell) and Theorem C.7 of
-# paper3_counterexample.tex, Appendix C.
+# kempe-degree-five.tex, Appendix C.
 #  (1) build G_k from the edge list (E0)-(E4) ALONE (plus G_81) and compare with
 #      referee_witness87/fam_family.py's build() for k=1..10, and with witness87.txt for k=1;
 #  (2) check Lemma C.6 on all pairs for k=3..12 and all j in 2..k-1;

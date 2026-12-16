@@ -1,5 +1,5 @@
 """Referee P3 R4: recompute Proposition 3.1 ("the steps") and the plain-language claims of
-section 3 of paper3_counterexample.tex (pass 8) from the ancillary witness files, independently.
+section 3 of kempe-degree-five.tex (pass 8) from the ancillary witness files, independently.
 Usage: python -I steps.py ANC_DIR FIG_DATA
 Standard library only. Written from scratch by the round-4 referee."""
 import sys, itertools

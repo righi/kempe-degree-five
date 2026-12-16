@@ -1,4 +1,4 @@
-"""Generate the appendix tables of paper3_counterexample.tex from the two witness files, and re-check the
+"""Generate the appendix tables of kempe-degree-five.tex from the two witness files, and re-check the
 facts about the witnesses that the paper states as [computed].
 
 Usage (from the repository root; -I so nothing is imported from the data folders):
@@ -16,7 +16,7 @@ Reads only plain-text data:
   replication/paper/anc_p3/pi_verify.py                (only its SHA-256, checked against anc_p3/SHA256SUMS; not printed)
 No script from any of those folders is run or imported.
 Writes
-    replication/paper/paper3_tables.tex        (\\input by paper3_counterexample.tex)
+    replication/paper/paper3_tables.tex        (\\input by kempe-degree-five.tex)
     replication/paper/tools/p3_tables.out      (summary of the checks)
 
 Pure Python, no third-party modules, a few seconds.

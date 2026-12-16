@@ -8,7 +8,7 @@ This repository holds the paper, its verification supplement, the files needed t
 
 | Folder | What it holds |
 |---|---|
-| `paper/` | The paper (`paper3_counterexample.tex`, `.pdf`) and the verification supplement (`paper3_supplement.tex`, `.pdf`), the generated tables, the figures with their generators (`figs_p3/`), and `tools/` (the table generator and checking scripts cited in the supplement). |
+| `paper/` | The paper (`kempe-degree-five.tex`, `.pdf`) and the verification supplement (`kempe-degree-five-supplement.tex`, `.pdf`), the generated tables, the figures with their generators (`figs_p3/`), and `tools/` (the table generator and checking scripts cited in the supplement). |
 | `anc/` | The ancillary files: the graphs and colourings, the verifier and its controls, the Lean certificates, the Kempe–Kittell certificates with their replay program, the hand-check certificate and its checker, and the programs for Kittell's operations. `README.txt` gives one line per file and the exact commands; `SHA256SUMS` gives the checksums. |
 | `lean/` | `Witness67.lean`, `Witness81.lean`, `Witness87.lean` (Lean 4 core only, no Mathlib). |
 | `notes/` | The project notes and audits that the paper and the supplement cite, by sub-folder. These are working documents written by AI systems and are not polished. |
