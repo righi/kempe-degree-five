@@ -1,0 +1,85 @@
+[81] vertices 81 edges 237 3n-6 237
+[81] rotation system consistent on all darts: True ; faces 158 ; Euler V-E+F = 2
+[81] degree sequence [(5, 40), (6, 25), (7, 8), (8, 5), (9, 2), (10, 1)]
+[81] degrees of v, r_0..r_4: 5 [5, 7, 9, 6, 9] p_0..p_4 (6..10): [7, 8, 7, 10, 7] u_0..u_4 (11..15): [5, 5, 5, 5, 5] z (16): 5
+[81] 3-cycles (vertex sets): 158, separating 0; 4-cycles: 237, separating 0
+[81] 5-cycles (vertex sets): 515; separating: 41, of which 40 cut off one vertex; others: [([6, 7, 8, 9, 10], [6, 70])]
+[81] => 5-connected; internally 6-connected: False
+[81] dist(v, z) = 4
+[81] Kempe class of the first listed colouring: size 20; single-switch edges 25; all bad: True; listed colourings in it: 10 of 10
+[81] named colourings: 480; SHA-256 of the sorted list: 8d7a013292e54a52835005d9127383019520b4b1577595c5803d66b68250cae5
+[81] 20-cycle through the degree-2 members; chords: [(0, 10), (2, 12), (4, 14), (6, 16), (8, 18)]
+[81] t_0 chains 9, cycle rank 1, pairs with a cycle ['cd'], rim-missing [('ab', [11, 16], 8)]
+[81] t_1 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[81] t_2 chains 9, cycle rank 1, pairs with a cycle ['ad'], rim-missing [('bc', [12, 16], 8)]
+[81] t_3 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[81] t_4 chains 9, cycle rank 1, pairs with a cycle ['ab'], rim-missing [('cd', [13, 16], 8)]
+[81] t_5 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[81] t_6 chains 9, cycle rank 1, pairs with a cycle ['bc'], rim-missing [('ad', [14, 16], 8)]
+[81] t_7 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[81] t_8 chains 9, cycle rank 1, pairs with a cycle ['cd'], rim-missing [('ab', [15, 16], 8)]
+[81] t_9 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[81] t_10 chains 9, cycle rank 1, pairs with a cycle ['cd'], rim-missing [('ab', [11, 16], 8)]
+[81] t_11 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[81] t_12 chains 9, cycle rank 1, pairs with a cycle ['ad'], rim-missing [('bc', [12, 16], 8)]
+[81] t_13 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[81] t_14 chains 9, cycle rank 1, pairs with a cycle ['ab'], rim-missing [('cd', [13, 16], 8)]
+[81] t_15 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[81] t_16 chains 9, cycle rank 1, pairs with a cycle ['bc'], rim-missing [('ad', [14, 16], 8)]
+[81] t_17 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[81] t_18 chains 9, cycle rank 1, pairs with a cycle ['cd'], rim-missing [('ab', [15, 16], 8)]
+[81] t_19 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[81] the five rim-missing chains (members, vertex set, cut length): [([0, 10], [11, 16], 8), ([2, 12], [12, 16], 8), ([4, 14], [13, 16], 8), ([6, 16], [14, 16], 8), ([8, 18], [15, 16], 8)]
+[81] t_0..t_19 = ['X_0', 'Y_0', 'X*_1', 'Y*_1', 'X_2', 'Y_2', 'X*_3', 'Y*_3', 'X_4', 'Y_4', 'X*_0', 'Y*_0', 'X_1', 'Y_1', 'X*_2', 'Y*_2', 'X_3', 'Y_3', 'X*_4', 'Y*_4']
+[81] t_k equal the states t_k of witness81_structure/certificate.txt: True
+[81] Lean list S: 20 members; equal to the computed class: True
+[81] rim/pentagon/u/z words ('X_0', 'abacd', 'dbabc', 'bcdcd', 'a')
+[81] rim/pentagon/u/z words ('Y_0', 'acdab', 'bcdcd', 'cabab', 'd')
+[81] rim/pentagon/u/z words ('X_1', 'dabac', 'cdbab', 'dbcdc', 'a')
+[81] rim/pentagon/u/z words ('Y_1', 'bacda', 'dbcdc', 'bcaba', 'd')
+[81] rim/pentagon/u/z words ('X_2', 'cdaba', 'bcdba', 'cdbcd', 'a')
+[81] rim/pentagon/u/z words ('Y_2', 'abacd', 'cdbcd', 'abcab', 'd')
+[81] rim/pentagon/u/z words ('X_3', 'acdab', 'abcdb', 'dcdbc', 'a')
+[81] rim/pentagon/u/z words ('Y_3', 'dabac', 'dcdbc', 'babca', 'd')
+[81] rim/pentagon/u/z words ('X_4', 'bacda', 'babcd', 'cdcdb', 'a')
+[81] rim/pentagon/u/z words ('Y_4', 'cdaba', 'cdcdb', 'ababc', 'd')
+[87] SHA-256 of witness87.txt: 72bdd75795b79ce9a1f96b30ae737359a1e7b68111fcac3a3b1802202e5c3c34 ; matches the recorded value: True
+[87] vertices 87 edges 255 3n-6 255
+[87] rotation system consistent on all darts: True ; faces 170 ; Euler V-E+F = 2
+[87] degree sequence [(5, 44), (6, 26), (7, 8), (8, 5), (9, 2), (10, 2)]
+[87] degrees of v, r_0..r_4: 5 [5, 7, 9, 6, 9] p_0..p_4 (6..10): [7, 8, 7, 10, 7] u_0..u_4 (11..15): [5, 5, 5, 5, 8] z (16): 5
+[87] 3-cycles (vertex sets): 170, separating 0; 4-cycles: 255, separating 0
+[87] 5-cycles (vertex sets): 554; separating: 44, of which 44 cut off one vertex; others: []
+[87] => 5-connected; internally 6-connected: True
+[87] Kempe class of the first listed colouring: size 20; single-switch edges 25; all bad: True; listed colourings in it: 1 of 1
+[87] named colourings: 480; SHA-256 of the sorted list: 568835299cdc4853945e803f2fb0635b8e9ff2a52fdd3d63942183a15d29f574
+[87] named-colouring SHA-256 equals the value announced in lock87/README.md: True
+[87] 20-cycle through the degree-2 members; chords: [(0, 10), (2, 12), (4, 14), (6, 16), (8, 18)]
+[87] t_0 chains 9, cycle rank 1, pairs with a cycle ['cd'], rim-missing [('ab', [11, 16], 8)]
+[87] t_1 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[87] t_2 chains 9, cycle rank 1, pairs with a cycle ['ad'], rim-missing [('bc', [12, 16], 8)]
+[87] t_3 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[87] t_4 chains 9, cycle rank 1, pairs with a cycle ['ab'], rim-missing [('cd', [13, 16], 8)]
+[87] t_5 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[87] t_6 chains 9, cycle rank 1, pairs with a cycle ['bc'], rim-missing [('ad', [14, 16], 8)]
+[87] t_7 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[87] t_8 chains 9, cycle rank 1, pairs with a cycle ['cd'], rim-missing [('ab', [15, 16, 84], 14)]
+[87] t_9 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[87] t_10 chains 9, cycle rank 1, pairs with a cycle ['cd'], rim-missing [('ab', [11, 16], 8)]
+[87] t_11 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[87] t_12 chains 9, cycle rank 1, pairs with a cycle ['ad'], rim-missing [('bc', [12, 16], 8)]
+[87] t_13 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[87] t_14 chains 9, cycle rank 1, pairs with a cycle ['ab'], rim-missing [('cd', [13, 16], 8)]
+[87] t_15 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[87] t_16 chains 9, cycle rank 1, pairs with a cycle ['bc'], rim-missing [('ad', [14, 16], 8)]
+[87] t_17 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[87] t_18 chains 9, cycle rank 1, pairs with a cycle ['cd'], rim-missing [('ab', [15, 16, 84], 14)]
+[87] t_19 chains 8, cycle rank 0, pairs with a cycle [], rim-missing []
+[87] the five rim-missing chains (members, vertex set, cut length): [([0, 10], [11, 16], 8), ([2, 12], [12, 16], 8), ([4, 14], [13, 16], 8), ([6, 16], [14, 16], 8), ([8, 18], [15, 16, 84], 14)]
+[87] first listed colouring (seed) is t_0
+[87] cut lengths: [8, 8, 8, 8, 14]
+[87] dist(v, z) = 4
+[81] Kempe-Kittell min-degree certificate: lowest-label order reproduced, v first: True | every pick of minimum degree: True | impasse before v: False | equals TARGET: True | in the class: True | colours on N(v): 4
+[87] Kempe-Kittell min-degree certificate: lowest-label order reproduced, v first: True | every pick of minimum degree: True | impasse before v: False | equals TARGET: True | in the class: True | colours on N(v): 4
+[87] Lean list S of Witness87.lean: 20 members; equal to the computed class: True
+verifier: anc_p3/pi_verify.py, 256 lines, SHA-256 29fc2e7f439017dd349bb0e3fa60af69503cafa438d4d3bc03d46d695b4a5a16 (= SHA256SUMS); specification printed, not the listing

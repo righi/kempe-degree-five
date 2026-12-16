@@ -1,0 +1,44 @@
+k=1 paper list: n=87 E=255 (3n-6=255); equal to fam_family build: True
+k=2 paper list: n=93 E=273 (3n-6=273); equal to fam_family build: True
+k=3 paper list: n=99 E=291 (3n-6=291); equal to fam_family build: True
+k=4 paper list: n=105 E=309 (3n-6=309); equal to fam_family build: True
+k=5 paper list: n=111 E=327 (3n-6=327); equal to fam_family build: True
+k=6 paper list: n=117 E=345 (3n-6=345); equal to fam_family build: True
+k=7 paper list: n=123 E=363 (3n-6=363); equal to fam_family build: True
+k=8 paper list: n=129 E=381 (3n-6=381); equal to fam_family build: True
+k=9 paper list: n=135 E=399 (3n-6=399); equal to fam_family build: True
+k=10 paper list: n=141 E=417 (3n-6=417); equal to fam_family build: True
+k=1 paper list equals printed witness87 edge set: True 255
+Lemma C.6, k=3..12, all j, all pairs: ok = True | excluded pairs where adjacency differs (expected, >0): 165
+k= 1 n= 87  T1 True  T2 True  T3 True  induced 5-cycles 44  (0.0s)
+k= 2 n= 93  T1 True  T2 True  T3 True  induced 5-cycles 50  (0.0s)
+k= 3 n= 99  T1 True  T2 True  T3 True  induced 5-cycles 56  (0.0s)
+k= 4 n=105  T1 True  T2 True  T3 True  induced 5-cycles 62  (0.0s)
+k= 5 n=111  T1 True  T2 True  T3 True  induced 5-cycles 68  (0.0s)
+k= 6 n=117  T1 True  T2 True  T3 True  induced 5-cycles 74  (0.0s)
+k= 7 n=123  T1 True  T2 True  T3 True  induced 5-cycles 80  (0.0s)
+k= 8 n=129  T1 True  T2 True  T3 True  induced 5-cycles 86  (0.0s)
+k= 9 n=135  T1 True  T2 True  T3 True  induced 5-cycles 92  (0.0s)
+k=10 n=141  T1 True  T2 True  T3 True  induced 5-cycles 98  (0.0s)
+k=11 n=147  T1 True  T2 True  T3 True  induced 5-cycles 104  (0.0s)
+k=12 n=153  T1 True  T2 True  T3 True  induced 5-cycles 110  (0.0s)
+k=13 n=159  T1 True  T2 True  T3 True  induced 5-cycles 116  (0.0s)
+k=14 n=165  T1 True  T2 True  T3 True  induced 5-cycles 122  (0.0s)
+k=15 n=171  T1 True  T2 True  T3 True  induced 5-cycles 128  (0.0s)
+k=16 n=177  T1 True  T2 True  T3 True  induced 5-cycles 134  (0.0s)
+k=17 n=183  T1 True  T2 True  T3 True  induced 5-cycles 140  (0.0s)
+k=18 n=189  T1 True  T2 True  T3 True  induced 5-cycles 146  (0.1s)
+k=19 n=195  T1 True  T2 True  T3 True  induced 5-cycles 152  (0.1s)
+k=20 n=201  T1 True  T2 True  T3 True  induced 5-cycles 158  (0.1s)
+k=21 n=207  T1 True  T2 True  T3 True  induced 5-cycles 164  (0.1s)
+k=22 n=213  T1 True  T2 True  T3 True  induced 5-cycles 170  (0.1s)
+k=23 n=219  T1 True  T2 True  T3 True  induced 5-cycles 176  (0.1s)
+k=24 n=225  T1 True  T2 True  T3 True  induced 5-cycles 182  (0.1s)
+k=25 n=231  T1 True  T2 True  T3 True  induced 5-cycles 188  (0.1s)
+k=26 n=237  T1 True  T2 True  T3 True  induced 5-cycles 194  (0.1s)
+k=27 n=243  T1 True  T2 True  T3 True  induced 5-cycles 200  (0.1s)
+k=28 n=249  T1 True  T2 True  T3 True  induced 5-cycles 206  (0.1s)
+k=29 n=255  T1 True  T2 True  T3 True  induced 5-cycles 212  (0.1s)
+k=30 n=261  T1 True  T2 True  T3 True  induced 5-cycles 218  (0.1s)
+SUMMARY  C.5 list == fam_family (k<=10) and == witness87: True | C.6: True | T1-T3 hold for k=1..30: True
+negative control G_81: T1 True T2 True T3 False (expected T3 False)

@@ -1,0 +1,142 @@
+# Certificate for Theorem 1 (81-vertex witness, quick_dec15/r3_witness_m64.txt). States t_0..t_19 in R-cycle order,
+# colour names canonical (first occurrence along vertices 1..80, so r0 r1 = a b).
+# W x w : vertex x has colour w[k] in t_k, k = 0..9; for k = 10..19 t_k = t_{k-10} except on the patch (P lines).
+# P x w : patch vertex x, colours in t_10..t_19.
+# K k pair n | A -> t_m : in t_k the pair subgraph has n = 2 components; A is the smaller one (vertex list);
+#   switching A (or the other component) gives t_m up to colour names. Pairs not listed for t_k are connected (1 component).
+W 1 aaaaaaaaaa
+W 2 bbbbbbbbbb
+W 3 accccacccc
+W 4 cabddcabdd
+W 5 dddbcdddbc
+W 6 dddddcaaaa
+W 7 bbaaadddbb
+W 8 acccbbbaaa
+W 9 bbbddccccb
+W 10 cccccddddd
+W 11 bbaaaacccc
+W 12 cabbbbbbdd
+W 13 dddddccccc
+W 14 caaaaaabdd
+W 15 dddbbbbaaa
+W 16 accccdddbb
+W 17 aaaaaaabbc
+W 18 dddbbbbaaa
+W 19 bbaaaacccb
+W 20 bbbddccccb
+W 21 accccdddbc
+W 22 dddbbbbaaa
+W 23 cabddcabdd
+W 24 cccccddddd
+W 25 accccdddbc
+W 26 bbaaaacccb
+W 27 dddbbbbaaa
+W 28 aabddcabbc
+W 29 bbaaaacccb
+W 30 cabbbbbbdd
+W 31 dddbbbbaaa
+W 32 cccccddddd
+W 33 dddddcaaaa
+W 34 aaaaaacccc
+W 35 cccccddddd
+W 36 bbbddcabbb
+W 37 dddbbbbaaa
+W 38 accccacccc
+W 39 bbbbbbbbbb
+W 40 aaaaaacccc
+W 41 cccccddddd
+W 42 cccccddddd
+W 43 dddbbbbaaa
+W 44 aaaaaaabbc
+W 45 bbbddccccb
+W 46 dddbbbbaaa
+W 47 cccccddddd
+W 48 caaaaaabdd
+W 49 bbbddccccb
+W 50 aaaaaaaaaa
+W 51 dddbbbbbbc
+W 52 aaaaaaaaaa
+W 53 bbbddccccb
+W 54 cccccddddd
+W 55 bbbbbbbbbb
+W 56 dddddcaaaa
+W 57 caaaaddddd
+W 58 dddbbbbaaa
+W 59 bbbddcabbb
+W 60 accccacccc
+W 61 caaaaddddd
+W 62 bbbbbbbbbb
+W 63 caaaaddddd
+W 64 accccacccc
+W 65 bbbbbbbbbb
+W 66 dddddcaaaa
+W 67 dddddcaaaa
+W 68 aaaaaacccc
+W 69 cccccddddd
+W 70 bbbbbbbbbb
+W 71 caaaaddddd
+W 72 dddddccccc
+W 73 aaaaaaaaaa
+W 74 aaaaaaaaaa
+W 75 dddddccccc
+W 76 ccccbbbbdd
+W 77 bbbbcdddbb
+W 78 ccccbbbbdd
+W 79 aaaaaaaaaa
+W 80 dddddccccc
+P 16 bbbddcaaaa
+P 11 aaaaaacccb
+P 12 ccccbbbbdd
+P 13 dddbcacccc
+P 14 caaaaddddd
+P 15 dddbbbbbbc
+K 0 ab 2 | 11 16 -> t_10
+K 0 ac 2 | 3 4 8 12 14 16 21 23 25 30 38 48 57 60 61 63 64 71 -> t_1
+K 0 ad 2 | 1 5 8 13 15 16 50 51 52 72 73 74 75 79 80 -> t_19
+K 1 ab 2 | 4 7 11 12 19 23 26 28 29 30 -> t_2
+K 1 ac 2 | 3 4 8 12 14 16 21 23 25 30 38 48 57 60 61 63 64 71 -> t_0
+K 2 ab 2 | 4 7 11 12 19 23 26 28 29 30 -> t_1
+K 2 bd 2 | 2 6 12 13 30 33 39 55 56 62 65 66 67 70 72 75 77 80 -> t_3
+K 2 bc 2 | 12 16 -> t_12
+K 3 bd 2 | 2 6 12 13 30 33 39 55 56 62 65 66 67 70 72 75 77 80 -> t_2
+K 3 bc 2 | 5 8 76 77 78 -> t_4
+K 4 cd 2 | 13 16 -> t_14
+K 4 ac 2 | 3 7 38 57 60 61 63 64 71 -> t_5
+K 4 bc 2 | 5 8 76 77 78 -> t_3
+K 5 ac 2 | 1 9 13 14 17 20 44 45 48 49 50 52 53 72 73 74 75 79 80 -> t_6
+K 5 ad 2 | 3 7 38 57 60 61 63 64 71 -> t_4
+K 6 ab 2 | 4 8 14 15 17 18 22 23 27 28 31 36 37 43 44 46 48 58 59 -> t_7
+K 6 ac 2 | 1 9 13 14 17 20 44 45 48 49 50 52 53 72 73 74 75 79 80 -> t_5
+K 6 ad 2 | 14 16 -> t_16
+K 7 ab 2 | 4 8 14 15 17 18 22 23 27 28 31 36 37 43 44 46 48 58 59 -> t_6
+K 7 bd 2 | 4 5 7 12 14 16 21 23 25 30 48 76 77 78 -> t_8
+K 8 ab 2 | 15 16 -> t_18
+K 8 bd 2 | 4 5 7 12 14 16 21 23 25 30 48 76 77 78 -> t_7
+K 8 bc 2 | 5 9 17 19 20 21 25 26 28 29 44 45 49 51 53 -> t_9
+K 9 ac 2 | 1 5 8 13 50 51 52 72 73 74 75 79 80 -> t_10
+K 9 bc 2 | 5 9 17 19 20 21 25 26 28 29 44 45 49 51 53 -> t_8
+K 10 ab 2 | 11 16 -> t_0
+K 10 ac 2 | 3 4 8 14 21 23 25 30 38 48 57 60 61 63 64 71 -> t_11
+K 10 ad 2 | 1 5 8 13 50 51 52 72 73 74 75 79 80 -> t_9
+K 11 ab 2 | 4 7 19 23 26 28 29 30 -> t_12
+K 11 ac 2 | 3 4 8 14 21 23 25 30 38 48 57 60 61 63 64 71 -> t_10
+K 12 ab 2 | 4 7 19 23 26 28 29 30 -> t_11
+K 12 bd 2 | 2 6 30 33 39 55 56 62 65 66 67 70 72 75 77 80 -> t_13
+K 12 bc 2 | 12 16 -> t_2
+K 13 bd 2 | 2 6 30 33 39 55 56 62 65 66 67 70 72 75 77 80 -> t_12
+K 13 bc 2 | 5 8 12 13 76 77 78 -> t_14
+K 14 cd 2 | 13 16 -> t_4
+K 14 ac 2 | 3 7 13 14 38 57 60 61 63 64 71 -> t_15
+K 14 bc 2 | 5 8 12 13 76 77 78 -> t_13
+K 15 ac 2 | 1 9 17 20 44 45 48 49 50 52 53 72 73 74 75 79 80 -> t_16
+K 15 ad 2 | 3 7 13 14 38 57 60 61 63 64 71 -> t_14
+K 16 ab 2 | 4 8 17 18 22 23 27 28 31 36 37 43 44 46 48 58 59 -> t_17
+K 16 ac 2 | 1 9 17 20 44 45 48 49 50 52 53 72 73 74 75 79 80 -> t_15
+K 16 ad 2 | 14 16 -> t_6
+K 17 ab 2 | 4 8 17 18 22 23 27 28 31 36 37 43 44 46 48 58 59 -> t_16
+K 17 bd 2 | 4 5 7 12 21 23 25 30 48 76 77 78 -> t_18
+K 18 ab 2 | 15 16 -> t_8
+K 18 bd 2 | 4 5 7 12 21 23 25 30 48 76 77 78 -> t_17
+K 18 bc 2 | 5 9 11 15 17 19 20 21 25 26 28 29 44 45 49 51 53 -> t_19
+K 19 ac 2 | 1 5 8 13 15 16 50 51 52 72 73 74 75 79 80 -> t_0
+K 19 bc 2 | 5 9 11 15 17 19 20 21 25 26 28 29 44 45 49 51 53 -> t_18

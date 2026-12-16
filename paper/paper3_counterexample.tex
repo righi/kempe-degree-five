@@ -1,0 +1,748 @@
+\documentclass[11pt]{article}
+\input{common_preamble}
+\usepackage{graphicx}
+\usepackage{tikz}
+
+\newcommand{\paperauthors}{Michael Amor Righi}
+\newcommand{\repourl}{\texttt{https://github.com/righi/kempe-degree-five}}
+\newcommand{\repocommit}{tag \texttt{v1}}
+\newcommand{\PI}{Paper~I}
+\makeatletter\newcommand{\settabletype}{\def\@captype{table}}\makeatother
+\newcommand{\statusline}[1]{\par\vspace{-0.4\topsep}\noindent{\small\itshape #1}\par\medskip}
+
+\newcommand{\col}[1]{\mathsf{#1}}
+\newcommand{\blfootnote}[1]{\begingroup\renewcommand\thefootnote{}\footnote{#1}\addtocounter{footnote}{-1}\endgroup}
+
+\title{A planar triangulation in which Kempe changes cannot always free a vertex of degree five}
+\author{\paperauthors}
+\date{15 December 2026\\[3pt] {\small doi:\,\texttt{10.5281/zenodo.25268019}}}
+
+\begin{document}
+\maketitle
+\blfootnote{ORCID: 0009-0006-3170-9540}
+
+
+\begin{abstract}
+We construct an internally $6$-connected planar triangulation $G$ on $87$ vertices with a vertex $v$ of degree~$5$ and a $4$-colouring of $G-v$ from which no sequence of Kempe changes frees a colour at~$v$. Up to colour names, Kempe changes reach exactly $20$ colourings, linked by single changes in a $20$-cycle with five chords, and each uses all four colours on the neighbours of~$v$. Hence $v$ is not D-resolvable (some colouring of $G-v$ cannot be turned by Kempe changes into one that extends to~$v$), contrary to a conjecture, a remark and a hypothesis of Tilley (2017): that every vertex of a planar graph is D-resolvable, that vertices of degree~$5$ are, and that every vertex of an internally $6$-connected triangulation is. $G$ is a map of the kind Kittell (1935) reported he had failed to find, one on which all operations of his impasse group are possible, and the Kempe--Kittell algorithm without its restart step can run forever, on each graph of an infinite family. For~$G$, the finite conditions on the graph and on the class of $20$ colourings are checked by the Lean~4 kernel, and the graph and the colourings are printed in full. The examples are $4$-colourable and do not bear on the Four Colour Theorem. The research and drafting were done by AI systems directed by the author.
+\end{abstract}
+
+
+\noindent\textbf{MSC 2020:} 05C15 (primary); 05C10, 05C40, 68V15 (secondary).\\
+\textbf{Keywords:} Kempe chain, Kempe equivalence, four colour theorem, D-resolvability, Kempe--Kittell algorithm, internally $6$-connected triangulation, Lean.
+
+\section{Introduction}\label{sec:intro}
+
+In 1879 Kempe proposed the following argument for the four-colour problem. Remove a vertex $v$ of degree at most~$5$ from a planar triangulation $G$, colour $G-v$ with four colours, and try to free a colour for~$v$. If the neighbours of $v$ use all four colours, choose two colours $x$ and $y$, and exchange them on one connected piece of the subgraph spanned by the vertices of colours $x$ and $y$ (a \emph{Kempe chain}); this \emph{Kempe change} gives another colouring of $G-v$ (Figure~\ref{fig:kempe}). For degree~$5$ the argument is incomplete, as Heawood observed in 1890, and Errera's map is a classical example on which Kempe's procedure stalls; modern accounts are given by Gethner et al.~\cite{GethnerEtAl09} and Wagon~\cite{Wagon02}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.54\textwidth]{fig_p3_kempe.pdf}
+\caption{A Kempe change. A vertex $v$ of degree~$5$ whose ring $r_0\cdots r_4$ is coloured $\col{a\,b\,a\,c\,d}$, so no colour is free at $v$; only a small part of the graph is shown (dotted circle). Left: the $\col{bd}$-chain from $r_1$ (thick) reaches $r_4$; switching it gives $\col{a\,d\,a\,c\,b}$, which still uses four colours, so this chain is Kempe's obstacle. The $\col{bc}$-chain from $r_3$ (thick dashed) does not reach $r_1$. Right: after that chain is switched the ring reads $\col{a\,b\,a\,b\,d}$, and $v$ can be coloured $\col c$. In the examples of this paper no sequence of switches ever reaches a picture like the right-hand one.}\label{fig:kempe}
+\end{figure}
+
+A natural strengthening of Kempe's idea asks whether Kempe changes \emph{always} succeed eventually, if one is allowed as many as one likes. We show that they need not, even in an internally $6$-connected triangulation. Degree~$5$ is the smallest degree at which this can happen: from every colouring of $G-v$ with $\deg v\le4$, Kempe's argument frees a colour by at most one Kempe change.
+
+\paragraph{Terminology.} Let $G$ be a plane triangulation and $v$ a vertex of degree~$5$; its neighbours $r_0,\dots,r_4$, in cyclic order, form the \emph{ring}. A \emph{colouring} is a proper $4$-colouring of $G-v$, taken up to the names of the colours; it is \emph{bad} if the ring carries all four colours, that is, if it does not extend to~$v$. Colourings related by a sequence of Kempe changes are \emph{Kempe equivalent}, and the equivalence classes are the \emph{Kempe classes}. Following Tilley~\cite[pp.~650--651]{Tilley17}, $v$ is \emph{D-resolvable} if every colouring of $G-v$ can be transformed by Kempe changes into one that extends to~$v$; so $v$ is not D-resolvable exactly when some Kempe class consists of bad colourings only. A triangulation is \emph{internally $6$-connected} if it is $5$-connected and every set of five vertices whose removal disconnects it is the neighbourhood of a single vertex. Section~\ref{sec:defs} gives the details.
+
+\begin{theorem}[main theorem\,\dag]\label{thm:A}
+Let $G_{87}$ be the graph on the vertices $0,\dots,86$ listed in Appendix~\ref{app:87}, and $v=0$. Then $G_{87}$ is an internally $6$-connected plane triangulation of minimum degree~$5$, $v$ has degree~$5$, and $G_{87}-v$ has a Kempe class $\mathcal S_{87}$ of exactly $20$ colourings (up to colour names), every one of which uses all four colours on the five neighbours of~$v$.
+\end{theorem}
+
+\noindent Statements marked~\dag{} rest in part on computation; here the Lean~4 kernel checks the finite conditions, the closure, the single class and the badness, the step from these to a $5$-connected, internally $6$-connected sphere triangulation is proved on paper (Appendix~\ref{sec:lean}), and the same facts are also computed by several programs (Verification supplement, \S2).
+
+\medskip
+\noindent The obstruction is small enough to describe completely (Figure~\ref{fig:cycle}). Starting from the colouring of Theorem~\ref{thm:A}, Kempe changes reach exactly twenty colourings up to colour names; we call them $t_0,\dots,t_{19}$. At each of them, a Kempe change does one of three things: it only renames two colours, or it moves one step along the cycle $t_0t_1\cdots t_{19}t_0$, or, at the ten members $t_{2j}$, it follows a chord to the opposite member $t_{2j+10}$. All twenty colourings use four colours on the neighbours of~$v$. So a sequence of Kempe changes, however long, only walks around this small graph and never frees a colour. In particular $v$ is not D-resolvable. Section~\ref{sec:examples} introduces the graph and \S\ref{sec:stuck} explains why the class is closed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_p3_cycle.pdf}
+\caption{The Kempe class $\mathcal S_{87}$: its twenty colourings $t_0,\dots,t_{19}$ (up to colour names) and the single Kempe changes between them. Circles ($t_{2j}$) have three neighbours, squares ($t_{2j+1}$) two. Solid: switches of a chain that meets the ring; dashed chords $t_{2j}t_{2j+10}$: switch of the one chain that misses the ring, labelled by its vertex set ($z$, $u_j$ and the vertex $84$ are defined in \S\ref{sec:examples}). Outside each colouring: its ring word, in normalised names; the ring words repeat with period~$5$ (Proposition~\ref{prop:ring}).}\label{fig:cycle}
+\end{figure}
+
+\paragraph{What is new.} At the level of abstract ring colourings it was known that Kempe changes at the ring alone cannot settle degree~$5$ (\S\ref{sec:related}); what is new is a planar graph in which a bad-only class is realised under all Kempe changes, including those of chains that never meet the ring.
+
+\paragraph{What this does and does not mean.} The examples say nothing against the Four Colour Theorem. The graphs are $4$-colourable, since other Kempe classes of $G-v$ extend to~$v$. They contain reducible configurations, for instance Birkhoff diamonds (four vertices of degree~$5$ on two adjacent faces, reducible by~\cite{Birkhoff13}; the diamond also belongs to the unavoidable set of~\cite{RSST97}); the $81$-vertex example contains ten and $G_{87}$ nine. So none of them resembles a minimal counterexample. What they rule out is a proof of the Four Colour Theorem that, at an arbitrary vertex of degree~$5$ and from an arbitrary colouring of $G-v$, frees a colour by Kempe changes using no property of a minimal counterexample beyond internal $6$-connectivity: such a proof would show that every vertex of degree~$5$ of an internally $6$-connected triangulation is D-resolvable. Proofs that choose the vertex or the colouring are not addressed (open problem~3). A minimal counterexample is internally $6$-connected (Birkhoff~\cite{Birkhoff13}; see~\cite[\S2]{RSST97}), which is why (T3) below is the form of Tilley's conjecture closest to the theorem; yet even internally $6$-connected triangulations of moderate order, within the range of orders that Tilley sampled, can have a vertex of degree~$5$ at which, from some colouring, Kempe changes never free a colour. A proof of the kind just described would have to use a property of minimal counterexamples that $G_{87}$ lacks; the same holds for Kittell's proposed route (Corollary~\ref{cor:kittell} and \S\ref{sec:kittell}).
+
+\paragraph{Consequences.} The two most direct consequences concern Tilley's conjecture and Kittell's problem.
+
+\begin{corollary}[Tilley's conjecture]\label{cor:tilley}
+Tilley~\cite{Tilley17} states:
+\textup{(T1)} every vertex in a planar graph is D-resolvable~\cite[p.~651]{Tilley17}, for any planar triangulation regardless of order or connectivity~\cite[pp.~657--658]{Tilley17};
+\textup{(T2)} a vertex of degree~$5$ turns out to be D-resolvable~\cite[p.~651]{Tilley17}, a remark made without proof;
+\textup{(T3)} every vertex of an internally $6$-connected triangulation is D-resolvable, a confident hypothesis based on random internally $6$-connected triangulations up to order~$125$~\cite[p.~659]{Tilley17}.
+The vertex $v$ of $G_{87}$ is not D-resolvable, so \textup{(T1)}, \textup{(T2)} and \textup{(T3)} are false.
+\end{corollary}
+
+\begin{corollary}[Kittell's problem]\label{cor:kittell}
+Kittell~\cite{Kittell35} defined eight operations at a pentagon whose ring carries four colours, each a Kempe switch of a named chain, and the \emph{impasse group} they generate, and wrote: ``We have failed to find a map on which all of the operations of the impasse group are possible''~\cite[p.~413]{Kittell35}. On $G_{87}$ and on the $81$-vertex example every operation of the impasse group is possible, from every colouring of the class, under each of the three readings of Kittell's undefined word ``intersecting'' in \S\ref{sec:kittell} (Proposition~\ref{prop:kittell}). Independently of the reading, no word in the operations leads out of the class, so none frees a colour at~$v$.
+\end{corollary}
+
+\paragraph{Further consequences.} The terms of the Kempe--Kittell algorithm used in (i) (the inductive colouring and its removal rules, the restart step, algorithm KK, Questions~1 and~2 of Hutchinson and Wagon) are defined in \S\ref{sec:kkalg}.
+\begin{enumerate}
+\item[(i)] \emph{Kempe--Kittell} (\S\ref{sec:kkalg}). Under a suitable labelling, Kempe's inductive colouring with the first available colour reaches $v$ with a colouring in the class (Theorem~\ref{thm:kk}), under the lowest-label removal rule of Hutchinson and Wagon and under the minimum-degree rule. Hence the restart-free version of the Kempe--Kittell algorithm, as described by Wagon (2002), does not always halt, contrary to the conjecture stated there, while in algorithm KK of Hutchinson and Wagon (1998), which restarts, the restart step is essential; their Questions~1 and~2 remain open. For a fixed inductive order, the examples also answer negatively a question of Kittell as reported by Hutchinson and Wagon, a question of Gethner et al., and a question that Xie and Bowling call open in 2026 (Corollary~\ref{cor:xb}).
+\item[(ii)] \emph{A family} (\S\ref{sec:further}). The construction of $G_{87}$ can be iterated: for every $k\ge1$ there is an internally $6$-connected triangulation $H_k$ on $81+6k$ vertices, of minimum degree~$5$, with a vertex of degree~$5$ at which the Kempe class of some colouring has exactly $20$ members, all bad (Theorem~\ref{thm:familyall}), and on every $H_k$ the restart-free algorithm has a labelling on which it never halts (Theorem~\ref{thm:kkfamily}).
+\item[(iii)] \emph{Other degrees} (\S\ref{sec:degrees}). Vertices of every degree $d\ge5$ that are not D-resolvable exist as well, but our construction of them creates separating triangles (Corollary~\ref{cor:anydegree}).
+\end{enumerate}
+
+\paragraph{Authorship.} The research and the drafting were done by AI systems (Claude, Anthropic; ChatGPT, OpenAI) directed by the author: $G_{87}$, the family $H_k$, Proposition~\ref{prop:persist} with Corollary~\ref{cor:anydegree} and the labellings of Theorem~\ref{thm:kkfamily} are due to ChatGPT, and the $81$- and $67$-vertex examples, most of the verification and the other Kittell and Kempe--Kittell results to Claude; no human expert has reviewed them, and the Verification supplement (\S7) and the section ``Authorship and AI contributions'' give the details.
+
+\subsection{Related work}\label{sec:related}
+
+Besides Tilley's paper~\cite{Tilley17} and its expository companion~\cite{Tilley18MI}, we found no paper that proves, refutes or independently tests Tilley's conjecture; the citation databases we consulted (Semantic Scholar, OpenAlex) list only later work co-authored by Tilley.
+
+A configuration is called \emph{D-reducible} if no non-empty set of ring colourings that do not extend into it is \emph{consistent}: closed under Kempe changes in the sense that, for each member and each pairing of the four colours, some planar pattern of Kempe chains on the ring keeps every resulting switch inside the set. The patterns may be chosen independently for each member and pairing, so they need not come from a single planar graph outside the ring; D-reducibility uses only the ring and planarity. That a vertex of degree~$5$ is not D-reducible is classical: the bad colourings of the $5$-ring contain a consistent set. Tilley writes ``It is well known that a vertex of degree 5 in a planar graph is not $D$-reducible''~\cite[abstract]{Tilley17} and ``Mathematicians say that a vertex of degree 5 cannot be proved reducible''~\cite[p.~51]{Tilley18MI}. D-resolvability asks whether one particular exterior realises such an obstruction, and our contribution is a planar exterior of the $5$-ring that does. Further related work (Kempe equivalence, the classical stalling examples, Kittell, Kempe-locking) is discussed in Appendix~\ref{app:related}. We found no source that exhibits a Kempe class of colourings of $G-v$ closed under all Kempe changes with no member extendable to~$v$; so the examples appear to be new (the literature search is described in the Verification supplement, \S6).
+
+\section{Preliminaries}\label{sec:defs}
+
+Throughout, $G$ is a simple plane triangulation, $v$ a vertex of degree~$5$ with ring $r_0,\dots,r_4$ (indices mod~$5$), and $K=G-v$, a near-triangulation of a disk bounded by $r_0\cdots r_4$. A colouring of $K$ uses the colours $\col a,\col b,\col c,\col d$, and we identify colourings that differ only by the names of the colours (the $24$ permutations); colour names are set in sans-serif throughout. In the figures $\col a,\col b,\col c,\col d$ are drawn as a yellow circle, a blue square, a vermilion diamond and a dark-blue triangle; Figure~\ref{fig:patch} shows no colours.
+
+\paragraph{Kempe chains and classes.} For two colours $x,y$, the \emph{$xy$-subgraph} (or \emph{pair subgraph}) of a colouring is the subgraph induced by the vertices of colour $x$ or $y$; its connected components are the \emph{Kempe chains} of the pair $xy$, and a \emph{Kempe change} (or \emph{switch}) exchanges $x$ and $y$ on one chain. Kempe equivalence and Kempe classes are as in \S\ref{sec:intro}; Kempe equivalence is surveyed by Mohar~\cite{Mohar06}.
+
+\paragraph{Bad colourings.} A bad colouring has one repeated colour, on two non-adjacent ring vertices, and a colouring extends to $v$ if and only if it is not bad. Informally, a bad colouring is an \emph{impasse} at~$v$; Kittell's more specific notion is recalled in \S\ref{sec:kittell}. A Kempe class is \emph{bad-only} if all its members are bad; Tilley calls such a class \emph{difficult}. So $v$ is D-resolvable if and only if $K$ has no bad-only class.
+
+\begin{remark}[single chains suffice]\label{rem:tilley}
+Tilley's Kempe exchange swaps two colours on a non-empty proper subset of the chains of that pair~\cite[pp.~650, 659]{Tilley17}. Such an exchange is a product of single-chain changes. Conversely a single-chain change is one of Tilley's exchanges, unless the pair has only one chain, in which case it is a renaming of the colours, which Tilley's definition excludes for labelled colourings. So, up to colour names, both generate the same equivalence, and Tilley's difficult components are exactly the bad-only Kempe classes in our sense.
+\end{remark}
+
+For a colouring and a pair $P$ of colours let $c_P$ be the number of Kempe chains of $P$ and $\beta_P$ the cycle rank of the subgraph they induce.
+
+\begin{lemma}\label{lem:euler}
+For every colouring of $K$, $\sum_P(c_P-\beta_P)=3|V(K)|-|E(K)|=8$, the sum over the six pairs.
+\end{lemma}
+\begin{proof}
+For each pair, $c_P-\beta_P=|V_P|-|E_P|$. Every vertex lies in exactly three of the six pair subgraphs and every edge in exactly one, so the sum is $3|V(K)|-|E(K)|$, and $|E(K)|=3|V(K)|-8$ since $|E(G)|=3|V(G)|-6$.
+\end{proof}
+
+\begin{lemma}\label{lem:L1}
+If a pair subgraph of a colouring is connected, switching its only component renames two colours.
+\end{lemma}
+
+\begin{lemma}\label{lem:L2}
+If a pair subgraph has exactly two components $A$ and $B$, switching $A$ and switching $B$ give the same colouring up to names, and switching the same vertex set again undoes the switch.
+\end{lemma}
+\begin{proof}
+Switching $A$ and then $B$ switches the whole pair subgraph, a renaming (Lemma~\ref{lem:L1}); a switch is an involution.
+\end{proof}
+
+So a colouring has at least eight chains (Lemma~\ref{lem:euler}), and every chain beyond eight costs a cycle. A pair with one chain gives only a renaming; a pair with exactly two chains gives one colouring, since switching either chain gives the same colouring up to names (Lemmas~\ref{lem:L1} and~\ref{lem:L2}).
+
+\paragraph{Separating cycles.} A cycle $C$ of a triangulation $H$ of the sphere bounds two closed disks, its \emph{sides}; $C$ is \emph{separating} if each side has a vertex not on $C$, and then $V(C)$ is a vertex cut. Conversely:
+
+\begin{lemma}[vertex cuts]\label{lem:cuts}
+Let $H$ be a simple triangulation of the sphere. If $S$ is a vertex cut of $H$, then $V(Z)\subseteq S$ for some separating cycle $Z$ of $H$.
+\end{lemma}
+
+\noindent The proof is given in Appendix~\ref{app:family}, with that of Lemma~\ref{lem:tests}. We use the lemma for chains: if a Kempe chain $S$ of a colouring of $K$ misses the ring, then $N(S)$, taken in $G$, does not contain $v$ and separates $S$ from $v$; its vertices carry the two colours not on $S$, so $N(S)$ contains a cycle of the pair subgraph of those two colours.
+
+\paragraph{Cut length.} For a Kempe chain $S$ of $K$ that misses the ring, its \emph{cut} $\delta_K(S)$ is the set of edges of $K$ with exactly one end in $S$, and $|\delta_K(S)|$ is its \emph{cut length}.
+
+\begin{lemma}[chains that are trees]\label{lem:tree}
+Let $S$ be the vertex set of a connected subgraph of $K$ that misses the ring, and $F$ the plane cubic graph dual to $K$. In $F$, $\delta_K(S)$ is a disjoint union of closed cycles, one for each component of $K-S$, each two-coloured if $S$ is a Kempe chain. If $K[S]$ is acyclic \textup{(}for a chain: a tree\textup{)}, then $K-S$ is connected and $\delta_K(S)$ is one cycle of $F$.
+\end{lemma}
+
+\noindent The proof, with the dual language, is in Appendix~\ref{sec:shape}.
+
+\section{The examples}\label{sec:examples}
+
+Both examples have a vertex $v=0$ of degree~$5$ with ring $r_k=1+k$, and both contain the star of a vertex $z$ of degree~$5$, the \emph{patch}, at distance~$4$ from~$v$ (in $G_{87}$ one neighbour of $z$, $u_4$, has degree~$8$). The $81$-vertex example $G_{81}$ was found first, by a computer search (Verification supplement, \S8.1); it is $5$-connected, but of its $41$ separating $5$-cycles exactly one, the pentagon around the patch, cuts off more than one vertex. The $87$-vertex example $G_{87}$ of Theorem~\ref{thm:A} arises from $G_{81}$ by replacing one disk, which destroys that pentagon and keeps the bad-only class. The complete data are in Appendix~\ref{app:tables}; Table~\ref{tab:notation} collects the notation. The statements of this section and of \S\ref{sec:stuck} marked~\dag{} rest on computations described in the Verification supplement.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}}
+\toprule
+symbol & meaning\\
+\midrule
+$v$, $r_0,\dots,r_4$ & the vertex of degree~$5$ (label $0$) and its neighbours (labels $1,\dots,5$), the ring\\
+$K$ & $G-v$\\
+$z$, $u_0,\dots,u_4$ & a vertex of degree~$5$ (label $16$) and its neighbours (labels $11,\dots,15$), the \emph{patch}\\
+$p_0,\dots,p_4$ & $p_i$ is the third vertex of the face on $u_iu_{i+1}$ away from $z$ (labels $6,\dots,10$)\\
+$\mathcal S_{81}$, $\mathcal S_{87}$ & the class of $20$ bad colourings of $G_{81}-v$, resp.\ $G_{87}-v$\\
+$t_0,\dots,t_{19}$ & its members, in the order of the $20$-cycle (indices mod~$20$)\\
+type $X$, $Y$ & $t_{2j}$ is of type $X$, $t_{2j+1}$ of type $Y$\\
+$X_j$, $Y_j$, $X_j^*$, $Y_j^*$ & names used in the appendices: $t_{12j}$, $t_{12j+1}$, $t_{12j+10}$, $t_{12j+11}$\\
+apex & the ring vertex between the two ring vertices of the repeated colour\\
+$|\delta_K(S)|$ & cut length of a chain $S$ that misses the ring (\S\ref{sec:defs})\\
+\bottomrule
+\end{tabular}
+\caption{Notation for the examples.}\label{tab:notation}
+\end{table}
+
+\paragraph{The patch.} In $G_{81}$ the vertex $z$ and its five neighbours $u_0,\dots,u_4$ all have degree~$5$, and $z$ is at distance~$4$ from~$v$; in $G_{87}$ the same holds except that $u_4$ has degree~$8$. The faces at $z$ are $zu_iu_{i+1}$, and the vertices $p_i$ close off the star of $z$ (Figure~\ref{fig:patch}). In $G_{81}$ the pentagon $p_0\cdots p_4$ separates this patch from the ring; in $G_{87}$ the edge $p_3p_4$ is gone, so there is no such pentagon.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85,vx/.style={circle,draw,fill=white,inner sep=1.2pt,font=\scriptsize}]
+\foreach \i in {0,...,4} {
+  \coordinate (u\i) at ({90+72*\i}:1.15);
+  \coordinate (p\i) at ({126+72*\i}:2.6);
+}
+\coordinate (z) at (0,0);
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/0} {
+  \draw[black!55] (u\i)--(u\j); \draw[black!55] (p\i)--(p\j);
+  \draw[black!55] (u\i)--(p\i); \draw[black!55] (u\j)--(p\i);
+}
+\foreach \i in {1,...,4} \draw[red,very thick,dashed] (z)--(u\i);
+\draw[red,very thick,dashed] (u0)--(u1); \draw[red,very thick,dashed] (u0)--(u4);
+\draw[red,very thick,dashed] (u0)--(p0); \draw[red,very thick,dashed] (u0)--(p4);
+\draw[blue,line width=2pt] (z)--(u0);
+\draw[blue!70,thick] (u1)--(u2)--(u3)--(u4)--(p4)--(p0)--cycle;
+\node[vx] at (z) {$z$};
+\foreach \i in {0,...,4} { \node[vx] at (u\i) {$u_{\i}$}; \node[vx] at (p\i) {$p_{\i}$}; }
+\end{tikzpicture}
+\caption{The patch of $G_{81}$ inside the separating pentagon $p_0\cdots p_4$ ($p_i$ is the third vertex of the face on $u_iu_{i+1}$ away from $z$). At $t_0$ the chain $\{z,u_0\}$ (thick) misses the ring; its cut $\delta_K\{z,u_0\}$ consists of the $8$ dashed edges (one dual cycle, as $\{z,u_0\}$ is a tree; Lemma~\ref{lem:tree}), and the one cycle of the colouring is the two-coloured hexagon $u_1u_2u_3u_4p_4p_0$ around it. In $G_{87}$ the edge $p_3p_4$ is replaced and $u_4$ has degree~$8$. The drawing is schematic and does not show $v$ or its ring; $\operatorname{dist}(v,z)=4$.}\label{fig:patch}
+\end{figure}
+
+\subsection{The $81$-vertex example}\label{sec:81}
+
+Labels in $G_{81}$: $v=0$; $r_k=1+k$; $p_k=6+k$; $u_k=11+k$; $z=16$; the vertices $17,\dots,80$ lie between the $5$-cycles $p_0\cdots p_4$ and $r_0\cdots r_4$ (Figure~\ref{fig:witness}). The data file of $G_{81}$ lists ten colourings of $G_{81}-v$, called $X_0,Y_0,\dots,X_4,Y_4$ (Appendix~\ref{app:81}).
+
+\begin{proposition}[the graph\,\dag]\label{prop:graph}
+\begin{enumerate}
+\item $G_{81}$ is a simple triangulation of the sphere: $81$ vertices, $237$ edges, $158$ faces, consistent cyclic orders. Degree sequence $5^{40}6^{25}7^{8}8^{5}9^{2}10^{1}$; $v$, $z$ and $u_0,\dots,u_4$ have degree~$5$; the ring has degrees $5,7,9,6,9$ and $p_0,\dots,p_4$ have $7,8,7,10,7$.
+\item $G_{81}$ has no separating triangle and no separating $4$-cycle; so it is $5$-connected.
+\item Of its $515$ five-cycles, $40$ cut off one vertex and exactly one, $p_0\cdots p_4$, has more than one vertex on each side ($z,u_0,\dots,u_4$ inside, $70$ outside). So $G_{81}$ is not internally $6$-connected.
+\item The faces at $z$ are $zu_iu_{i+1}$, the other faces inside $p_0\cdots p_4$ are $u_iu_{i+1}p_i$ and $u_{i+1}p_ip_{i+1}$ (indices mod~$5$; Figure~\ref{fig:patch}); $\operatorname{dist}(v,z)=4$.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[the first example\,\dag]\label{thm:main}\label{thm:B}
+Let $G_{81}$ be the graph on the vertices $0,\dots,80$ listed in Appendix~\ref{app:81}, $v=0$, $\mathcal K$ the Kempe class of $X_0$ in $G_{81}-v$, and $\mathcal S_{81}$ the explicit list of $20$ colourings in Appendix~\ref{app:81}.
+\begin{enumerate}
+\item $G_{81}$ is a $5$-connected plane triangulation of minimum degree~$5$, and $v$ has degree~$5$; $G_{81}$ is not internally $6$-connected.
+\item The members of $\mathcal S_{81}$ are proper, pairwise distinct up to colour names, contain the ten listed colourings, use four colours on the ring, and every Kempe change of a member gives a member. Hence $\mathcal K\subseteq\mathcal S_{81}$, and $v$ is not D-resolvable.
+\item $\mathcal K=\mathcal S_{81}$.
+\end{enumerate}
+\end{theorem}
+
+\noindent By (1) and (2) alone, $v$ is not D-resolvable in $G_{81}$: the Kempe class of any member of $\mathcal S_{81}$ lies in $\mathcal S_{81}$. So Theorem~\ref{thm:main} already refutes (T1) and (T2).
+
+\subsection{The internally $6$-connected example}\label{sec:87}
+
+\paragraph{Construction.} $G_{87}$ arises from $G_{81}$ by replacing one disk (Figure~\ref{fig:replacement}). In words: a vertex $y$ adjacent to $p_3$ and $p_4$ is deleted together with the edge $p_3p_4$, and seven new vertices fill the hole, so that the pentagon $p_0\cdots p_4$ no longer exists, while every colouring of the class extends to the new vertices compatibly with all Kempe changes. In detail, in $G_{81}$ let $u=u_4$, $p=p_4$, $q=p_3$, let $y=17$, whose link is $p,18,20,24,w,35,37,q$ with $w=31$, and keep the face $upq$. Remove $y$ and the edge $pq$; insert a path $q,A,B,C,D,p$ and the edges $uA,uD,wB,wC$; fill the pentagon $uABCD$ by a new centre $T$, the hexagon $q,A,B,w,35,37$ by a new centre $L$, and the remaining polygon $p,18,20,24,w,C,D$ by a new centre $R$. The disk keeps its boundary and gains six vertices. In the numbering of Appendix~\ref{app:87}, old labels above $17$ drop by one and $A,B,C,D,T,L,R$ are $80,\dots,86$; the vertices $0,\dots,16$ keep their roles (Figure~\ref{fig:g87}).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.78\textwidth]{fig_p3_disk.pdf}
+\caption{The disk replacement $G_{81}\to G_{87}$, the only part of the graph that changes. Both panels have the same boundary $9$-cycle $u_4,p_4,s_1,s_2,s_3,w,s_4,s_5,p_3$; in $G_{81}$, $s_1,s_2,s_3=18,20,24$, $w=31$ and $s_4,s_5=35,37$, and in $G_{87}$ these labels drop by one. Left ($G_{81}$): the wheel of $y=17$ on eight boundary vertices together with the triangle $u_4p_4p_3$. Right ($G_{87}$): the edge $p_4p_3$ and $y$ are removed and seven vertices $A,B,C,D,T,L,R=80,\dots,86$ are added. Vertices are coloured by $X_0$; the boundary colours agree, and the new vertices carry the lifted colours.}\label{fig:replacement}
+\end{figure}
+
+The separating pentagon $p_0\cdots p_4$ of $G_{81}$ disappears with the edge $pq$, and the chain $\{z,u_4\}$ that misses the ring gains the leaf $T$ ($=84$), so its cut grows from $8$ to $14$. Every colouring of the class lifts: colour $A,B,C,D$ by the colours of $p,q,p,q$, both new centres $L,R$ by the old colour of $y$, and $T$ by whichever of the colours of $w$ and $y$ is not on $u$. The lift commutes with every single Kempe change, in both directions (Appendix~\ref{app:family}).
+
+
+\paragraph{Internal $6$-connectivity.} It can be tested on vertex sets of size at most~$5$; we use this test for the whole family $H_k$ (\S\ref{sec:further}), and it is a simple way to check the property by hand or by machine.
+
+\begin{lemma}[local tests]\label{lem:tests}
+Let $H$ be a simple triangulation of the sphere with at least $7$ vertices. Then $H$ is internally $6$-connected if and only if
+\begin{enumerate}
+\item[(I1)] the ends of every edge have exactly two common neighbours;
+\item[(I2)] $H$ has no induced $4$-cycle;
+\item[(I3)] for every induced $5$-cycle $C$ of $H$ some vertex is adjacent to all five vertices of $C$.
+\end{enumerate}
+\end{lemma}
+
+\noindent The proof is in Appendix~\ref{app:family}.
+
+\begin{proposition}[\dag]\label{prop:87}
+\begin{enumerate}
+\item $G_{87}$ is a simple triangulation of the sphere: $87$ vertices, $255=3\cdot87-6$ edges, $170$ faces; every vertex link is one cycle, and the cyclic orders are consistent. Degree sequence $5^{44}6^{26}7^{8}8^{5}9^{2}10^{2}$; the ring has degrees $5,7,9,6,9$.
+\item $G_{87}$ has no separating triangle and no separating $4$-cycle, so it is $5$-connected. It has $554$ five-cycles (as vertex sets); exactly $44$ of them separate, and each of these cuts off a single vertex. So $G_{87}$ is internally $6$-connected.
+\item The Kempe class $\mathcal S_{87}$ of the listed colouring has exactly $20$ members ($480$ labelled colourings), all bad. Its single-switch graph is a $20$-cycle $t_0\cdots t_{19}$ with the five antipodal chords $t_{2j}t_{2j+10}$; the ten members $t_{2j}$ have three neighbours and nine chains, the ten $t_{2j+1}$ two neighbours and eight chains, as in $G_{81}$.
+\item At each $t_{2j}$ exactly one chain misses the ring. The five chains that occur are $\{z,u_j\}$ ($j=0,\dots,3$), with cut length $8$, and $\{z,u_4,84\}$, with cut length $14$; $z$ has degree $5$, $u_0,\dots,u_3$ have degree $5$ and $u_4$ has degree $8$.
+\end{enumerate}
+\end{proposition}
+
+\noindent In (2), the last step uses Lemma~\ref{lem:cuts}: in a $5$-connected triangulation a $5$-vertex cut contains the vertex set of a separating cycle, which cannot have length $3$ or~$4$, so it is the vertex set of a separating $5$-cycle. Theorem~\ref{thm:A} is Proposition~\ref{prop:87}(1)--(3). The hand check of Appendix~\ref{app:hand} applies to $G_{87}$ as well, once its smaller components are listed (Appendix~\ref{app:87} prints only their sizes). A second route to the closure of $\mathcal S_{87}$, through the family construction, is described in \S\ref{sec:check}.
+
+\section{Why the colourings are stuck}\label{sec:stuck}
+
+This section explains how the $20$ colourings of $\mathcal S_{87}$ hang together and why no Kempe change leads out of them. The class $\mathcal S_{81}$ of $G_{81}$ has the same structure (Propositions~\ref{prop:ring} and~\ref{prop:87}(3)--(4)) and the same picture (Figure~\ref{fig:cycle}), with $\{z,u_4\}$ in place of $\{z,u_4,84\}$. The facts below were computed for all $20$ members of both classes, and for $G_{81}$ they can be read off the printed tables of Appendix~\ref{app:81}; that is why the worked example and Proposition~\ref{prop:class} are stated for $G_{81}$.
+
+\paragraph{The cycle of twenty colourings.} Number the members $t_0,\dots,t_{19}$ (indices mod~$20$) along the cycle of Figure~\ref{fig:cycle}, so that $t_k$ and $t_{k+1}$ differ by one Kempe change; the five further changes join $t_{2j}$ and $t_{2j+10}$. Type~$X$ means even index and type~$Y$ odd index. Appendix~\ref{app:tables} prints all twenty members for both graphs. For $G_{81}$ the data file lists ten of them, $X_j=t_{12j}$ and $Y_j=t_{12j+1}$ ($j=0,\dots,4$); the other ten differ from these only on the patch: $X_j^*=t_{12j+10}$ is $X_j$ with the chain $\{z,u_j\}$ switched, and $Y_j^*=t_{12j+11}$ agrees with $Y_j$ outside $z,u_j,u_{j+1}$. Ring words below are always given in normalised names (first occurrence along $r_0,r_1,\dots$).
+
+\paragraph{One step along the cycle.} At a bad colouring the repeated colour sits on two ring vertices $r_i$ and $r_{i+2}$, and $r_{i+1}$, between them, is the \emph{apex}. Take $t_0$ of $G_{81}$, whose ring word is $\col{abacd}$: the repeated colour $\col a$ is on $r_0$ and $r_2$, and the apex is $r_1$. Its six pair subgraphs are:
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+pair & chains (number of vertices; ring vertices) & switching either chain gives & on the ring\\
+\midrule
+$\col{ac}$ & $18$; $r_2,r_3$ \quad and \quad $23$; $r_0$ & $t_1$ & $\col{abacd}\to\col{abcad}$\\
+$\col{ad}$ & $15$; $r_0,r_4$ \quad and \quad $25$; $r_2$ & $t_{19}$ & $\col{abacd}\to\col{abcdc}$\\
+$\col{ab}$ & $2$; none ($\{z,u_0\}$) \quad and \quad $37$; $r_0,r_1,r_2$ & $t_{10}$ & unchanged\\
+$\col{bc}$, $\col{bd}$, $\col{cd}$ & one chain each & a renaming & \\
+\bottomrule
+\end{tabular}
+\end{center}
+Switching the $\col{ac}$-chain through $r_2$ exchanges the colours of $r_2$ and $r_3$: the repeated pair becomes $\{r_0,r_3\}$ and the apex moves to $r_4$. At $t_1$ the same happens again with the pair $\col{ab}$, giving $t_2$, while $\col{ac}$ leads back to $t_0$ and the other four pairs are connected. In general:
+
+\begin{proposition}[the steps\,\dag]\label{prop:ring}
+Let $t_k$ be a member of $\mathcal S_{81}$ or $\mathcal S_{87}$, let $x$ be its repeated colour, on $r_i$ and $r_{i+2}$, and write $c(r)$ for the colour of $r$.
+\begin{enumerate}
+\item The three pairs that do not contain $x$ each have one chain.
+\item The pair $\{x,c(r_{i+3})\}$ has two chains, one containing $r_{i+2}$ and $r_{i+3}$ and the other containing $r_i$; switching either gives $t_{k+1}$, and on the ring it exchanges the colours of $r_{i+2}$ and $r_{i+3}$.
+\item The pair $\{x,c(r_{i+4})\}$ has two chains, one containing $r_i$ and $r_{i+4}$ and the other containing $r_{i+2}$; switching either gives $t_{k-1}$.
+\item The pair of $x$ and the apex colour $c(r_{i+1})$ has one chain if $k$ is odd. If $k$ is even it has two: one is the chain that misses the ring, $\{z,u_j\}$ with $j\equiv k/2\pmod 5$ (in $G_{87}$, $\{z,u_4,84\}$ when $j=4$), and switching either gives $t_{k+10}$.
+\end{enumerate}
+In particular each step $t_k\to t_{k+1}$ replaces the repeated pair $\{r_i,r_{i+2}\}$ by $\{r_{i+3},r_{i+5}\}=\{r_i,r_{i+3}\}$, so the apex moves back by two places, $r_{i+1}\to r_{i+4}$; the ring words of $t_0,\dots,t_4$ in normalised names are $\col{abacd}$, $\col{abcad}$, $\col{abcbd}$, $\col{abcdb}$, $\col{abcdc}$, and they repeat with period~$5$.
+\end{proposition}
+
+In Kittell's terms the steps along the cycle are Kittell's operation $\alpha$: with the convention of \S\ref{sec:kittell}, $\alpha$ is the step $t_k\to t_{k-1}$, and with left and right exchanged it is $t_k\to t_{k+1}$ (cf.\ Proposition~\ref{prop:kittell}(5)). The ring word has period~$5$ along the cycle, but the colouring has period~$20$: in $G_{81}$, $t_{k+10}$ differs from $t_k$ only in two vertices of the patch ($k$ even) or three ($k$ odd).
+
+\paragraph{Why nothing leads out.} Every pair subgraph of every member has one or two chains (Proposition~\ref{prop:class}). A pair with one chain only renames colours (Lemma~\ref{lem:L1}). A pair with two chains gives the same colouring whichever chain is switched (Lemma~\ref{lem:L2}), and by Proposition~\ref{prop:ring} that colouring is $t_{k+1}$, $t_{k-1}$ or $t_{k+10}$. So every Kempe change of a member either renames colours or is one of the cycle steps or chords, and lands in the list again; and every member is bad. This is all there is to the closure, and Appendix~\ref{app:hand} turns it into a proof for $G_{81}$ that can be checked by hand from the printed tables. In numbers: the $20$ members have $170$ single-chain switches in all; $70$ of them only rename colours, and the other $100$ move along the $25$ edges of Figure~\ref{fig:cycle}, each edge in both directions and by either of its two chains.
+
+\begin{proposition}[structure of the class\,\dag]\label{prop:class}
+Number the members of $\mathcal S_{81}$ as above.
+\begin{enumerate}
+\item At each $t_{2j}$ (a member of type~$X$) the six pair subgraphs have $9$ chains in total; exactly one chain, $\{z,u_i\}$ with $i\equiv j\pmod5$, misses the ring; and exactly one pair subgraph contains a cycle, of rank~$1$: the hexagon around the edge $zu_i$, coloured with the two colours not on $\{z,u_i\}$. At each $t_{2j+1}$ (a member of type~$Y$) all six pair subgraphs are forests, with $8$ trees in total, all meeting the ring.
+\item Every pair subgraph has one or two components. The single-switch graph has $25$ edges: the $20$-cycle $t_0t_1\cdots t_{19}$ and the five antipodal chords $t_{2j}t_{2j+10}$, each the switch of $\{z,u_i\}$.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Why so few switches.} By Lemma~\ref{lem:euler} a colouring has at least eight chains, with equality if and only if every pair subgraph is a forest. A chain $S$ that misses the ring forces a cycle in the two other colours around it (\S\ref{sec:defs}: its neighbourhood separates $S$ from $v$), so a member of type~$X$ has at least nine. The members attain these minima (Propositions~\ref{prop:87}(3) and~\ref{prop:class}(1)), and no pair has more than two chains (Proposition~\ref{prop:ring}); so at a member of type~$Y$ exactly two pairs have two chains and at a member of type~$X$ exactly three, and since both chains of a pair give the same colouring (Lemma~\ref{lem:L2}), each member has only two or three neighbours in the switch graph (four or six single-chain switches that do more than rename colours). These switches are those of Proposition~\ref{prop:ring}: the pair of the repeated colour with the colour of $r_{i+3}$ or of $r_{i+4}$ has two chains that both meet the ring, and switching it is a step $t_k\to t_{k\pm1}$; at a member of type~$X$, the pair of the repeated colour with the apex colour has the chain that misses the ring ($\{z,u_i\}$, or $\{z,u_4,84\}$ in $G_{87}$ when $i=4$) as one of its two chains, and switching it is a chord. This explains why the class has so few edges, but not why every switch lands in the class again, nor why the cycle has length~$20$ while the ring word has period~$5$: that the class is closed is established by exhaustive check (Appendix~\ref{app:hand} for $G_{81}$, by program for $G_{87}$, and the Lean certificates), and the structural reason is only partly understood. The unproved structural conditions that guided the search are collected in the Verification supplement, \S8.
+
+\section{Further examples}\label{sec:further}
+
+\paragraph{The family.} Iterating the replacement of \S\ref{sec:87} $k$ times, each time with $p:=A$ and $y:=L$ of the previous step (so the boundary of the next disk is $u,A,B,w,35,37,q$, with $P_1=B$), gives a graph $H_k$ on $81+6k$ vertices, with $H_1=G_{87}$.
+
+\begin{theorem}[the family $H_k$]\label{thm:familyall}
+For every $k\ge1$, $H_k$ is an internally $6$-connected plane triangulation on $81+6k$ vertices, of minimum degree~$5$, in which the vertex $0$ has degree~$5$ and $H_k-0$ has a Kempe class of exactly $20$ colourings, all bad, namely the lifts of $\mathcal S_{81}$; the cut lengths of its five chains that miss the ring are $8,8,8,8,8+6k$.
+\end{theorem}
+
+\noindent The proof is in Appendix~\ref{app:family}. It uses Theorem~\ref{thm:main} and two finite checks: that $\mathcal S_{81}$ has the colour pattern of Appendix~\ref{app:family}, and internal $6$-connectivity of $H_k$ for $k\le17$.
+
+\paragraph{Other examples} (Appendix~\ref{app:further}). An internally $6$-connected triangulation on $99$ vertices has a bad-only class of $80$ (Remark~\ref{rem:99}); a $5$-connected one on $67$ vertices has the structure of $G_{81}$ (Remark~\ref{rem:67}); internally $6$-connected ones on $137$ and $142$ vertices have a bad-only class of $20$ but no cut of length~$8$ and no Birkhoff diamond (Remark~\ref{rem:137}). Tilley's Kempe-locking Conjecture~1 would be false with ``some Kempe class'' in place of ``every colouring'' (Remark~\ref{rem:locking}).
+
+\subsection{Other degrees}\label{sec:degrees}
+
+A bad-only class survives when the graph is enlarged. The following principle rests on the restriction argument also used in Remark~\ref{rem:locking}: a Kempe chain of a graph meets a subgraph in a union of Kempe chains of the subgraph, of the same pair.
+
+\begin{proposition}[persistence]\label{prop:persist}
+Let $G\subseteq H$ be graphs with $v\in V(G)$, and let $c$ be a proper $4$-colouring of $H-v$ whose restriction to $G-v$ lies in a bad-only Kempe class of $G-v$ \textup{(}every member uses four colours on $N_G(v)$\textup{)}. Then the Kempe class of $c$ in $H-v$ is bad-only \textup{(}with respect to $N_H(v)$\textup{)}.
+\end{proposition}
+
+\begin{corollary}\label{cor:anydegree}
+For every $d\ge5$ there is a simple plane triangulation with a vertex of degree $d$ that is not D-resolvable.
+\end{corollary}
+
+\noindent The proofs are in Appendix~\ref{app:further}; for the corollary a new vertex is put into a face at $v$ of $G_{87}$, $d-5$ times. The graphs of the corollary have separating triangles, and no supergraph of a triangulation $G$ can avoid them: a plane triangulation $H\supsetneq G$ has its extra vertices inside faces of $G$, which then separate. So the method can never give a $4$-connected example, and the corollary is no progress on the question for $5$-connected or internally $6$-connected triangulations (open problem~2). Vertices of degree at most~$4$ are always D-resolvable (Kempe), so the degree range of the corollary is complete.
+
+\section{Kittell's operations and the Kempe--Kittell algorithm}\label{sec:kk}
+
+This section treats the two older lines of work that the examples answer: Kittell's group of operations at an impasse (\S\ref{sec:kittell}) and the Kempe--Kittell algorithm of Hutchinson and Wagon and of Wagon (\S\ref{sec:kkalg}). Throughout, $(G,\mathcal S)$ is $(G_{81},\mathcal S_{81})$ or $(G_{87},\mathcal S_{87})$. Italic letters such as $A,B,C,D$ denote vertices (Kittell's regions), and sans-serif letters such as $\col A,\col B,\col R,\col G$ denote colours. The statements of this section marked~\dag{} rest on computations described in the Verification supplement.
+
+\subsection{Kittell's impasse group}\label{sec:kittell}
+
+Kittell~\cite{Kittell35} studied in 1935 a map coloured except for one pentagon whose ring carries four colours, which is the situation at $v$ in \S\ref{sec:stuck}. He observed that on a minimum uncolourable map all of his operations are possible, and that ``it does not follow that any map on which all of these operations are possible is necessarily uncolorable''~\cite[p.~408]{Kittell35}. He proposed to settle the four-colour problem by finding ``some operation of the impasse group or some set of operations such that no map will remain impasse''~\cite[pp.~411--412]{Kittell35}, and closed with the sentence quoted in Corollary~\ref{cor:kittell}.
+
+\paragraph{Definitions~\cite[pp.~407--409]{Kittell35}.} Kittell considers a map coloured except for one five-sided region whose ring carries the colours $\col{D\,B\,A\,B\,C}$ in cyclic order, and names each ring region by its colour. The region $A$ between the two regions of colour $\col B$ is the \emph{vertex}; $C$ is on its left and $D$ on its right (``right and left have only arbitrary meanings'', p.~407). In our notation, with the ring $r_0\cdots r_4$ and the vertex at $r_k$: $A=r_k$, $B_L=r_{k+1}$, $C=r_{k+2}$, $D=r_{k-2}$, $B_R=r_{k-1}$; so Kittell's vertex is our apex. The colouring is \emph{impasse} if there are ``two intersecting Kempe chains running from $A$ to $C$ and $A$ to $D$'' (p.~407): the \emph{left-} and \emph{right-hand circuits}, the $\col{AC}$- and $\col{AD}$-chains of $A$. The eight operations transpose the two colours on one chain: $\alpha$ the $\col{BD}$-chain of $B_L$ (the \emph{left-hand chain}), $\beta$ the $\col{BC}$-chain of $B_R$ (\emph{right-hand chain}), $\gamma$ and $\delta$ the left- and right-hand circuits, $\varepsilon$ the $\col{CD}$-chain of $C$ and $D$ (\emph{end tangent chain}), $\zeta$ the $\col{BC}$-chain of $B_L$ and $C$, $\eta$ the $\col{BD}$-chain of $B_R$ and $D$ (the \emph{tangent chains}), $\theta$ the $\col{AB}$-chain of $A$ (\emph{osculating chain}). After each operation the roles are read off the new ring (``any second operation is referred to this vertex'', p.~409). An operation is \emph{possible} if its result is again impasse (p.~408), and a map on which ``all of the operations of the impasse group are possible'' is one on which every word in the operations, applied to the starting colouring, gives an impasse colouring.
+
+\begin{remark}[three readings of ``intersecting''\,\dag]\label{rem:readings}
+Kittell does not define ``intersecting'' (both circuits contain~$A$). We use three readings: (H1) both circuits exist, that is, the $\col{AC}$-chain of $A$ contains $C$ and the $\col{AD}$-chain contains $D$; (H2) moreover the two chains share a vertex other than $A$; (H3) (H1) holds for $c$, $\alpha(c)$ and $\beta(c)$. (H3) is the definition adopted by Xie and Bowling~\cite[p.~116]{XieBowling26} in place of ``the left-hand circuit and right-hand circuit cross'', which they call ``slightly stronger than the traditional understanding of impasse''~\cite[p.~116]{XieBowling26}; it is also the reading under which Kittell's statements about Errera's map are reproduced: on Errera's map six of the eight operations are possible in all combinations, but at every impasse colouring one of $\varepsilon$, $\theta$ breaks the impasse (Appendix~\ref{sec:errera}). Independently of the reading, no word in the operations leaves $\widehat{\mathcal S}$, so none frees a colour at~$v$.
+\end{remark}
+
+\begin{proposition}[Kittell's problem\,\dag]\label{prop:kittell}
+Let $\widehat{\mathcal S}$ be the set of the $480$ labelled colourings in the class $\mathcal S$.
+\begin{enumerate}
+\item Every member of $\widehat{\mathcal S}$ is impasse under each of (H1)--(H3), for either choice of left and right, and each of $\alpha,\dots,\theta$ maps $\widehat{\mathcal S}$ into itself. Hence every operation of the impasse group is possible on $G$, from every member of $\widehat{\mathcal S}$.
+\item The eight operations are permutations of $\widehat{\mathcal S}$ and satisfy Kittell's relations $\gamma^2=\delta^2=\varepsilon^2=\theta^2=\alpha\beta=\beta\alpha=\zeta\eta=\eta\zeta=\iota$ (p.~409). They generate a transitive group of order $960$ on $\widehat{\mathcal S}$ (point stabiliser of order~$2$), and of order $40$ on the $20$ colourings up to names.
+\item $\alpha$ and $\beta$ have order $20$; every $\alpha$-orbit consists of $20$ colourings with $20$ different colourings of the ring, one from each class up to names. $\zeta$ and $\eta$ have order $60$ ($20$ up to names), and under them the ring colouring returns after exactly $15$ steps (Kittell's ``periods of fifteen'', p.~409), $\theta$ has order~$2$, and $\gamma,\delta,\varepsilon$ act as renamings of the colours.
+\item The ring colourings of the members of $\widehat{\mathcal S}$ are all $120$ colourings of the $5$-cycle with four colours, each exactly four times.
+\item With left and right exchanged, $\alpha$ is the move $R$ of Appendix~\ref{sec:shape}, as a permutation of $\widehat{\mathcal S}$ when the head side of the path is recoloured (up to names for either side).
+\end{enumerate}
+\end{proposition}
+
+\noindent In the terms of this section, Corollary~\ref{cor:kittell} reads: Kittell calls a colouring impasse if it has ``two intersecting Kempe chains'' of a certain kind, and does not define ``intersecting''. Under each of the three readings of the word in Remark~\ref{rem:readings}, including the reading~(H3) that reproduces Kittell's own statements about Errera's map, on $G_{87}$ and on the $81$-vertex example every operation of the impasse group is possible, from every colouring of the class (Proposition~\ref{prop:kittell}).
+
+\medskip
+\noindent Kittell gives two lower bounds for an uncolourable map: a period of ``at least twenty'' for $\alpha$ and ``at least one hundred twenty'' members of the impasse group (p.~409). The first is attained here with equality; (N2) of the Verification supplement, \S8, which is not proved here, would give equality in the first on every $20$-element bad-only class. As Kittell showed must happen on an uncolourable map, the class realises all $120$ colourings of the ring. So on these maps every word in Kittell's operations, chosen in any way, leads from a colouring of the class to an impasse colouring again: no operation or set of operations of the impasse group frees a colour on every map, even among internally $6$-connected triangulations of minimum degree~$5$. Kittell's proposed route, which looks for operations ``such that no map will remain impasse'', can therefore succeed only for a restricted class of maps or colourings, and would have to use a property of minimal counterexamples that $G_{87}$ lacks.
+
+\subsection{The Kempe--Kittell algorithm}\label{sec:kkalg}
+
+\paragraph{The sources.} Hutchinson and Wagon~\cite{HutchinsonWagon98} describe Kempe's method on a labelled planar graph: remove the first vertex of degree at most~$5$, colour the rest by induction (the last remaining vertex red), give each re-inserted vertex the first available colour, and at an impasse try Kempe's interchanges, including a double interchange performed as two Kempe changes one after the other. Their Question~1 asks whether every planar graph has some vertex labelling for which this method succeeds; Question~2 asks whether \emph{algorithm KK} always succeeds, which attacks an impasse by random Kempe interchanges on chains from neighbours of $v$ and, after about $100$ unsuccessful switches, restarts with a new random labelling. Wagon~\cite[\S\S2--3]{Wagon02} describes the \emph{Kempe--Kittell algorithm}, with no restart step, no uncolouring and no backtracking (the \emph{restart-free version}), and states the conjecture that it always halts~\cite[\S3]{Wagon02}; this is stronger than Question~2, and we keep the two apart. We treat three rules for choosing the vertex to remove: Kempe's (any vertex of degree at most~$5$), the lowest label and the minimum degree, ties broken by label. Appendix~\ref{app:kksources} gives the descriptions in full, with quotations, including that of Gethner et al.~\cite{GethnerEtAl09}, and explains why the double switch must be read as two sequential Kempe changes.
+
+\begin{theorem}[\dag]\label{thm:kk}
+Let $(G,N)$ be $(G_{87},87)$ or $(G_{81},81)$ and $\mathcal S=\mathcal S_{87}$, resp.\ $\mathcal S_{81}$. There is a labelling of $G$ under which Kempe's inductive colouring (removal of the first vertex of degree at most~$5$; the last remaining vertex red; the first available colour in the order $\col R,\col G,\col B,\col Y$) removes $v$ first, re-inserts the other $N-1$ vertices without meeting an impasse, and reaches $v$ with a colouring of $G-v$ in $\mathcal S$. From there no sequence of Kempe changes of $G-v$, of any kind and not only switches of chains through neighbours of $v$, gives a colouring that extends to $v$. Consequently:
+\begin{enumerate}
+\item[(a)] on this labelling the Kempe--Kittell algorithm as described by Wagon~\cite{Wagon02} never halts, whichever rule chooses the switches. Under the lowest-label and the minimum-degree rule the run up to $v$ is determined by the labelling, which has probability $1/N!$; so a run never halts with probability at least $1/N!$, and the conjecture stated by Wagon~2002, \S3, is false both in the sense ``every run halts'' and in the sense ``halts with probability~$1$''. Under Kempe's rule (any vertex of degree at most~$5$) the order of the certificate is admissible, so a run that never halts exists, and it has positive probability whenever every admissible vertex is chosen with positive probability;
+\item[(b)] in algorithm KK of Hutchinson and Wagon, started on this labelling, no sequence of interchanges resolves the impasse at~$v$, so only the restart with a new random labelling can lead to a colouring; the restart step is essential;
+\item[(c)] for the inductive order of the certificate and the first available colour, Kittell's question as reported in~\cite[p.~173]{HutchinsonWagon98} has a negative answer: no sequence of Kempe changes makes a colour available at the last vertex.
+\end{enumerate}
+The same labelling also obeys the minimum-degree rule, and the conclusion does not depend on a free choice of colour versus the lowest-index rule of~\cite{GethnerEtAl09}.
+\end{theorem}
+
+\begin{theorem}[non-halting labellings on the whole family]\label{thm:kkfamily}
+For every $k\ge1$ the graph $H_k$ of Theorem~\ref{thm:familyall} has a labelling under which Kempe's inductive colouring as in Theorem~\ref{thm:kk}, under the lowest-label rule and under the minimum-degree rule, removes $v=0$ first, re-inserts the other $80+6k$ vertices without an impasse, and so meets its first impasse at $v$, with a colouring in the class of $20$ of Theorem~\ref{thm:familyall}. So on every $H_k$ the restart-free Kempe--Kittell algorithm has a labelling on which it never halts, under both removal rules; a uniformly random labelling is this one with probability $1/(81+6k)!$, so a run never halts with probability at least $1/(81+6k)!$.
+\end{theorem}
+
+\noindent \emph{Idea of the proof} (Appendix~\ref{app:kkfamily}): the removal order of $G_{87}$ is extended by one block of six vertices for each further cell of $H_k$, removed at degree~$3$ while the rest of the order is unchanged, and labels are positions, so ties are harmless. Re-insertion then colours every cell in the same way, $(A_i,B_i,C_i,D_i,T_i,R_i)$ coloured $(\col B,\col Y,\col B,\col Y,\col G,\col G)$, and the colouring reached at $v$ is the lift of the colouring reached on $G_{87}$, which lies in the class.
+
+\begin{corollary}[questions on resolving impasses\,\dag]\label{cor:xb}
+For a fixed inductive order, the examples answer negatively the question of Kittell as reported by Hutchinson and Wagon~\cite[p.~173]{HutchinsonWagon98}, the question of Gethner et al.\ whether Kempe--Kittell switches always resolve an impasse~\cite[p.~259]{GethnerEtAl09}, and the question that Xie and Bowling call open in 2026~\cite[pp.~114, 128]{XieBowling26} (\S\ref{sec:kittell}, Theorem~\ref{thm:kk} and Appendix~\ref{app:kksources}).
+\end{corollary}
+
+\noindent What the examples do not refute, among them Question~2 of Hutchinson and Wagon as posed (algorithm KK with its restart), their Question~1 and Wagon's conjecture in the senses ``some run halts'' and ``halts with positive probability'', is listed in Appendix~\ref{app:kksources}.
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{Minimum order.} We do not know the minimum order of a triangulation with a bad-only class at a degree-$5$ vertex. For $20$-element classes the bounds are $28$ (conditional on (N6) of the Verification supplement, \S8) and $67$ (Remark~\ref{rem:67}); for classes of arbitrary size we know only the census scopes of the Verification supplement, \S8.1. For internally $6$-connected examples the bounds are $28$ and $87$.
+\item \emph{Larger classes and other degrees.} The $99$-vertex example of Remark~\ref{rem:99} has a class of $80$. Every degree $d\ge5$ occurs for a vertex that is not D-resolvable (Corollary~\ref{cor:anydegree}), but only in graphs with separating triangles. For which $d\ge6$ is there a $5$-connected, or an internally $6$-connected, plane triangulation with a vertex of degree~$d$ that is not D-resolvable? Is there one at a degree-$5$ vertex whose ring vertices all have degree $5$ or $6$?
+\item \emph{Several vertices.} Is $v$ the only vertex of $G_{81}$ or $G_{87}$ that is not D-resolvable? Not computed.
+\item \emph{Configurations.} Is there a bad-only class in a triangulation whose unresolvable vertex is far from every reducible configuration of~\cite{RSST97}? Every triangulation contains one, so the question is about distance, not existence. The $137$- and $142$-vertex examples of Remark~\ref{rem:137} have no Birkhoff diamond.
+\item \emph{Kempe--Kittell.} Questions~1 and~2 of Hutchinson and Wagon~\cite{HutchinsonWagon98} remain open. Does the algorithm of Wagon~(2002) halt with positive probability on every planar graph? (On every $H_k$ the restart-free version fails on some labelling, Theorem~\ref{thm:kkfamily}.)
+\item \emph{Why the class closes.} A conceptual proof that the class of Theorem~\ref{thm:A} is closed, and complete, refereed proofs of the heuristics (N2)--(N4) of the Verification supplement, \S8; the structure of classes of size $\ge40$.
+\end{enumerate}
+\noindent The statements (N1)--(N6) of the Verification supplement, \S8, explain how the examples were found. None of them is proved in this paper, and none is used in any theorem, proposition or corollary. Open problem~6 asks for proofs of some of them.
+
+\section{Verification and reproducibility}\label{sec:check}
+
+Theorem~\ref{thm:A} is checked in part by the Lean~4 kernel: the finite conditions (counts, links, short separating cycles), closure, single class and badness; the corresponding finite conditions, closure, single class and badness are kernel-checked for $G_{81}$ (the finite conditions behind Theorem~\ref{thm:main}(1), and (2)--(3)) and $G_{67}$ (Remark~\ref{rem:67}). That the finite conditions give a $5$-connected, internally $6$-connected sphere triangulation is on paper (Appendix~\ref{sec:lean}, Lemma~\ref{lem:cuts}, Proposition~\ref{prop:87}). The statements marked~\dag{} rest in part on computations, by one or several programs (Verification supplement, \S2). A corollary rests on what the statements it is deduced from rest on. The lemmas, Theorems~\ref{thm:familyall} and~\ref{thm:kkfamily}, Proposition~\ref{prop:persist}, Corollary~\ref{cor:anydegree} and Proposition~\ref{prop:kittell}(1) are proved in the paper, from the finite checks named in their proofs, and Theorem~\ref{thm:main}(2)--(3) also by the certificate of Appendix~\ref{app:hand} (checked by program, not by hand). Details, scope and limits: Verification supplement, \S2 (basis of each statement), \S4 (what the Lean certificates do and do not certify) and \S6 (threats to validity).
+
+\paragraph{A second route for $\mathcal S_{87}$.} Alternatively, the closure of $\mathcal S_{87}$ follows on paper from that of $\mathcal S_{81}$: by Theorem~\ref{thm:famkempe} with $k=1$ (via Lemmas~\ref{lem:contacts} and~\ref{lem:step}) the lifts of $\mathcal S_{81}$ form a Kempe class of $G_{87}-v$ of exactly $20$ colourings, all bad; this rests on Theorem~\ref{thm:main}(2)--(3), whose certificate (Appendix~\ref{app:hand}) has been checked by machine and not by hand, on the computed check that $\mathcal S_{81}$ has the pattern of Appendix~\ref{app:family}, on the contact table of Lemma~\ref{lem:contacts}, and on the computed checks that the construction above gives exactly the graph of Appendix~\ref{app:87} and that its listed colouring is a lift.
+
+\begin{center}\fbox{\parbox{0.95\textwidth}{\small
+\texttt{sh run\_all.sh}\hfill(every check for Theorem~\ref{thm:A}, with checksums and controls; $159$\,s)\\[3pt]
+\texttt{python -I pi\_verify.py witness87.txt -{}-conn -{}-i6c -{}-switchgraph -{}-expect 20}\\
+\hspace*{2em}\texttt{-{}-full4col witness87\_full4col.txt}\hfill($67$\,s; Python~$\ge3.8$, standard library)\\[3pt]
+\texttt{lean Witness87.lean}\hfill($124$\,s; Lean~4 \texttt{v4.37.0-rc1}, core library only)}}\end{center}
+\noindent The verifier prints \texttt{ALL CHECKS PASSED} and exits with code~$0$ only if every check passes; \texttt{lean Witness87.lean} exits with code~$0$ and no message when the kernel accepts all six theorems; \texttt{run\_all.sh} prints \texttt{run\_all: ALL CHECKS PASSED} and exits with code~$0$ only if every step passed. The data, the programs and the Lean files are the ancillary files of this paper, also in the folder \file{anc/} of the repository~\cite{Repo} (\repourl, \repocommit); \file{README.txt} there lists every command with its expected output (Verification supplement, \S\S9--10).
+
+\section*{Authorship and AI contributions}
+
+The author directed the project, set its goals, verification standards and constraints, obtained and supplied several of the sources cited, decided what was run and reported, and takes responsibility for the paper. Claude (Anthropic) and ChatGPT (OpenAI) worked in parallel to conduct the research, develop the proofs and programs, and draft the manuscript.
+
+Separate instances of Claude and ChatGPT, as well as Google Gemini reviewed results from both systems. Because some of these instances shared a model family and often consulted the same material, correlated errors remain possible. No human expert has independently reviewed the proofs.
+
+
+\fussy
+\begin{thebibliography}{Paper~I}
+
+
+\bibitem[Paper~I]{PaperI}
+A parity theorem for Kempe walks in planar five-poles, and a snark conjecture whose planar case is the four-colour theorem. Companion manuscript of the same project, in preparation; theorem numbers as in its version of 15 December 2026.
+
+\bibitem[Repo]{Repo}
+Project repository, \repourl, \repocommit.
+
+
+
+\bibitem{Birkhoff13}
+G.~D.~Birkhoff, The reducibility of maps, \emph{Amer. J. Math.} 35(2) (1913) 115--128, doi:10.2307/2370276.
+
+\bibitem{BBFJ19}
+M.~Bonamy, N.~Bousquet, C.~Feghali, M.~Johnson, On a conjecture of Mohar concerning Kempe equivalence of regular graphs, \emph{J. Combin. Theory Ser.~B} 135 (2019) 179--199, doi:10.1016/j.jctb.2018.08.002.
+
+\bibitem{FJP16}
+C.~Feghali, M.~Johnson, D.~Paulusma, A reconfigurations analogue of Brooks' theorem and its consequences, \emph{J. Graph Theory} 83(4) (2016) 340--358, doi:10.1002/jgt.22000.
+
+\bibitem{FJP17}
+C.~Feghali, M.~Johnson, D.~Paulusma, Kempe equivalence of colourings of cubic graphs, \emph{European J. Combin.} 59 (2017) 1--10, doi:10.1016/j.ejc.2016.06.008.
+
+\bibitem{Errera21}
+A.~Errera, \emph{Du coloriage des cartes et de quelques questions d'analysis situs}, Thesis, Gauthier-Villars, Paris, 1921, 66~pp.
+
+\bibitem{Fisk77}
+S.~Fisk, Geometric coloring theory, \emph{Adv. Math.} 24(3) (1977) 298--340, doi:10.1016/S0001-8708(77)80048-0.
+
+\bibitem{GethnerEtAl09}
+E.~Gethner, B.~Kallichanda, A.~S.~Mentis, S.~Braudrick, S.~Chawla, A.~Clune, R.~Drummond, P.~Evans, W.~Roche, N.~Takano, How false is Kempe's proof of the Four Color Theorem? Part~II, \emph{Involve} 2(3) (2009) 249--265, doi:10.2140/involve.2009.2.249.
+
+\bibitem{HutchinsonWagon98}
+J.~P.~Hutchinson, S.~Wagon, Kempe revisited, \emph{Amer. Math. Monthly} 105(2) (1998) 170--174 (Unsolved Problems), doi:10.1080/00029890.1998.12004866.
+
+\bibitem{Kittell35}
+I.~Kittell, A group of operations on a partially colored map, \emph{Bull. Amer. Math. Soc.} 41(6) (1935) 407--413, doi:10.1090/S0002-9904-1935-06104-X.
+
+\bibitem{LasVergnasMeyniel81}
+M.~Las Vergnas, H.~Meyniel, Kempe classes and the Hadwiger conjecture, \emph{J. Combin. Theory Ser.~B} 31(1) (1981) 95--104, doi:10.1016/S0095-8956(81)80014-7.
+
+\bibitem{Meyniel78}
+H.~Meyniel, Les $5$-colorations d'un graphe planaire forment une classe de commutation unique, \emph{J. Combin. Theory Ser.~B} 24(3) (1978) 251--257, doi:10.1016/0095-8956(78)90042-4.
+
+\bibitem{Mohar06}
+B.~Mohar, Kempe equivalence of colorings, in: \emph{Graph Theory in Paris}, Trends in Mathematics, Birkh\"auser, Basel, 2006, 287--297, doi:10.1007/978-3-7643-7400-6\_22.
+
+\bibitem{MorgensternShapiro91}
+C.~A.~Morgenstern, H.~D.~Shapiro, Heuristics for rapidly four-coloring large planar graphs, \emph{Algorithmica} 6 (1991) 869--891, doi:10.1007/BF01759077.
+
+\bibitem{OEIS}
+OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}, sequences A400129 and A400130 (E.~W.~Weisstein, 2026), \url{https://oeis.org}.
+
+\bibitem{RSST97}
+N.~Robertson, D.~P.~Sanders, P.~Seymour, R.~Thomas, The four-colour theorem, \emph{J. Combin. Theory Ser.~B} 70 (1997) 2--44, doi:10.1006/jctb.1997.1750.
+
+\bibitem{Tilley17}
+J.~A.~Tilley, D-resolvability of vertices in planar graphs, \emph{J. Graph Algorithms Appl.} 21(4) (2017) 649--661, doi:10.7155/jgaa.00433.
+
+\bibitem{Tilley18KL}
+J.~A.~Tilley, Kempe-locking configurations, \emph{Mathematics} 6(12) (2018) 309, doi:10.3390/math6120309.
+
+\bibitem{Tilley18MI}
+J.~A.~Tilley, Using Kempe exchanges to disentangle Kempe chains, \emph{Math. Intelligencer} 40(1) (2018) 50--54, doi:10.1007/s00283-017-9741-y.
+
+\bibitem{Wagon02}
+S.~Wagon, A machine resolution of a four-color hoax, in: \emph{Proc. 14th Canadian Conference on Computational Geometry (CCCG 2002)} (S.~Wismath, ed.), University of Lethbridge, 2002, 174--185.
+
+\bibitem{XieBowling26}
+W.~Xie, A.~Bowling, To color the Errera map and its variations using four colors, \emph{J. Combin. Math. Combin. Comput.} 129 (2026) 113--130, doi:10.61091/jcmcc129-09.
+
+\end{thebibliography}
+
+
+
+\clearpage
+\appendix
+\section{Checking closure by hand}\label{app:hand}
+
+This appendix proves Theorem~\ref{thm:main}(2) and (3) from the printed tables of Appendix~\ref{app:81} (the twenty colourings $t_0,\dots,t_{19}$, the switch table and the list of smaller components), without search.
+
+We use Lemmas~\ref{lem:L1} and~\ref{lem:L2} of \S\ref{sec:defs}.
+
+\paragraph{The five checks.} For $k=0,\dots,19$:
+\begin{enumerate}
+\item $t_k$ is proper: $232$ edges of $K$ per member, $4{,}640$ edge inspections in all;
+\item $t_k$ has four colours on $r_0,\dots,r_4$: $5$ letters per member, $100$ in all;
+\item for each of the six pairs, the components of the pair subgraph are as the tables say: one component if the switch table shows ``--'', otherwise exactly two, namely the listed smaller component and the rest. One pass over the $232$ edges with one union--find per pair settles this together with check~1. (Alternatively: exhibit spanning trees and use Lemma~\ref{lem:euler}; at a $Y$-type member $8$ trees, at an $X$-type member $9$ components and the one exhibited hexagon force equality.)
+\item for each of the $25$ edges of the switch graph, switching the listed component of $t_k$ gives $t_m$ up to names: one comparison of $80$ letters, $2{,}000$ in all ($4{,}000$ if all $50$ directed entries are checked);
+\item the twenty strings, normalised by first occurrence, are distinct: $190$ comparisons (or none, using the ring word and the patch word as a signature).
+\end{enumerate}
+By 3, 4 and Lemmas~\ref{lem:L1}--\ref{lem:L2}, every Kempe change of every $t_k$ gives a renaming of $t_k$ or one of the listed $t_m$; so $\{t_0,\dots,t_{19}\}$ is closed. By 4 it is connected under single switches, so it is one Kempe class; by 5 it has $20$ members; by 2 all are bad. That proves Theorem~\ref{thm:main}(2)--(3). The work is about $7{,}000$ elementary comparisons ($4{,}640$ edge inspections, $100$ ring letters, $2{,}000$ letter comparisons for the $25$ switch edges, $190$ string comparisons), plus one union--find pass over the $232$ edges per pair for check~3: tedious, but finite and without search. We have not done them by hand; they have been done by program (Verification supplement, \S3).
+
+What the checks find (Proposition~\ref{prop:class}(1)): at each $X$-type member exactly one pair subgraph contains a cycle, the hexagon around the edge $zu_j$ (marked $^\circ$ in the switch table; at $t_0$ the $\col{cd}$-hexagon $u_1u_2u_3u_4p_4p_0$), and the chain $\{z,u_j\}$ that misses the ring lies inside it; at each $Y$-type member all six pair subgraphs are forests with $8$ trees in total. The same five checks apply to $G_{87}$, with its list of smaller components (Appendix~\ref{app:87} prints only their sizes), where the one cycle at $t_8$ and $t_{18}$ surrounds the chain $\{z,u_4,84\}$ (cut length $14$); for $G_{87}$ we have carried them out only by program.
+
+\section{Tables}\label{app:tables}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_p3_g87.pdf}
+\caption{$G_{87}-v$ drawn with straight edges and no crossings. The ring $r_0\cdots r_4=N(v)$ is the outer pentagon (thick), and $v$ is the point at infinity. Vertices are coloured by $t_0$, which the legend calls $X_0$ (Table~\ref{tab:notation}). Grey: the five triangles at $z$. Hatched: the disk with the seven new vertices $A,B,C,D,T,L,R$ ($80,\dots,86$), which replaces the star of $y$ and the face $u_4p_4p_3$ of $G_{81}$ (Figure~\ref{fig:replacement}). The drawing shows that the graph exists; the other vertices are not labelled, and Appendix~\ref{app:87} lists them.}\label{fig:g87}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=1,width=0.9\textwidth]{fig_p3_witness81.pdf}
+\caption{$G_{81}-v$ in a convex (Tutte) drawing with the ring as outer pentagon, coloured by $t_0$ (colour key as in Figure~\ref{fig:kempe}). Shaded: the patch inside the pentagon $p_0\cdots p_4$ (thick). Thick edge: the chain $\{z,u_0\}$, which misses the ring. Vertices drawn with a thick outline: the $\col{ac}$-chain through $r_2$ and $r_3$ switched by the step to $t_1$ ($18$ vertices). Only $r_i$, $p_i$, $u_i$ and $z$ are labelled. Distances in the drawing are not graph distances: the patch is drawn close to the ring, although $\operatorname{dist}(v,z)=4$.}\label{fig:witness}
+\end{figure}
+
+
+\begingroup
+\setlength{\tabcolsep}{3pt}%
+\let\ptOrigRaggedleft\raggedleft
+\def\raggedleft{\ptOrigRaggedleft\hsize=3.4em\relax}%
+\input{paper3_tables}
+\endgroup
+
+\subsection{From the finite conditions to a sphere triangulation}\label{sec:lean}
+
+The Lean certificates (Verification supplement, \S4) and the verifier of Appendix~\ref{app:verifier} check finite conditions on the graph; this subsection gives the argument from those conditions to a triangulation of the sphere and to $5$-connectivity.
+
+\paragraph{Why \lean{sphereOk} certifies a sphere.} Let $K$ be the $2$-complex with the vertices and edges of~$G$ and with every triangle ($3$-clique) of~$G$ as a face. \lean{sphereOk} checks that $G$ is simple with $n$ vertices and $3n-6$ edges, that $G$ is connected, that for every vertex~$x$ the graph $G[N(x)]$ is a single cycle through all of $N(x)$, and that $G$ has $2n-4$ triangles. The link of~$x$ in~$K$ is exactly $G[N(x)]$, since $yz$ is an edge of it iff $xyz$ is a triangle. So every edge lies in exactly two faces and every vertex link is a circle, and $|K|$ is a closed surface. It is connected because $G$ is, and $\chi(K)=n-(3n-6)+(2n-4)=2$. By the classification of closed surfaces (orientable genus~$g$ has $\chi=2-2g$, non-orientable $\chi\le1$), $|K|\cong S^2$, so $G$ is a triangulation of the sphere, and in particular planar. Taking \emph{all} triangles as faces is justified by the computed link condition, not assumed: a separating triangle $xyz$ would give $y$ three neighbours in $G[N(x)]$. \lean{conn5Ok} adds that no $3$- or $4$-cycle of~$G$ separates. In a sphere triangulation every vertex~$s$ of a minimal vertex cut~$S$ has two neighbours in~$S$, because the link of~$s$ passes from one component of $G-S$ to another only through~$S$. So for $|S|\le4$, $G[S]$ is a triangle, a $4$-cycle, a $4$-cycle with a chord or~$K_4$. Each face of $G[S]$ is bounded by a cycle and contains at most one component of $G-S$, so $S$ contains a separating $3$- or $4$-cycle. Hence \lean{conn5Ok} implies $5$-connectivity.
+
+\section{The family $H_k$}\label{app:family}
+
+This appendix proves Theorem~\ref{thm:familyall}: the Kempe part for every $k$ (Theorem~\ref{thm:famkempe}) and internal $6$-connectivity for every $k$ (Theorem~\ref{thm:fami6c}), the latter by a reduction to the finite computation for $k\le17$. The Kempe part follows ChatGPT's argument, written out here with the switch correspondence stated in both directions and the contact tables checked by hand. The reduction uses an explicit cell-deletion map (Lemma~\ref{lem:compress}). Along the way we prove Lemmas~\ref{lem:cuts} and~\ref{lem:tests}. In this appendix the disk of the construction is written $\mathcal D$, to distinguish it from the new vertex $D$, and colours are set in sans-serif. Italic letters such as $A,B,C,D,T,L,R$ denote vertices, and sans-serif letters such as $\col P,\col Q,\col V,\col Y,\col U$ denote colours.
+
+\paragraph{The step.} Let $H$ be a simple plane triangulation, $0$ a vertex of degree~$5$, and $\mathcal D$ a closed disk in $H$ consisting of the star of a vertex $y$ and one further face $upq$, where $p,q$ are consecutive in the link of $y$. Write the boundary of $\mathcal D$ as $u,p,P_1,w,P_2,q$ ($P_1$, $P_2$ arcs of the link of $y$), and assume that $0$ and its neighbours are not in $\mathcal D$. The interior of $\mathcal D$ is the vertex $y$ and the edge $pq$. The \emph{step} deletes $y$ and the edge $pq$ and inserts seven vertices $A,B,C,D,T,L,R$ with the edges of the path $qABCDp$, the edges $uA,uD,wB,wC$, and the fans at $T$ around $uABCD$, at $L$ around $qABwP_2$, at $R$ around $pP_1wCD$. Call the new disk $\mathcal D'$; it has the same boundary. Let $\mathcal S$ be a set of colourings of $H-0$ (up to colour names) and write $\col P,\col Q,\col V,\col Y,\col U$ for the colours of $p,q,w,y,u$. We say that $\mathcal S$ has the \emph{pattern} if, in every member, $\col P,\col Q,\col V,\col Y$ are distinct, $\col U\in\{\col V,\col Y\}$, and the boundary sites other than $u$ carry a fixed word in $\col P,\col Q,\col V$; in the two cases that occur the words of $p,P_1,w,P_2,q$ are
+\begin{align*}
+&\text{(I)}\quad \col P\,|\,\col V\,\col Q\,\col P\,|\,\col V\,|\,\col P\,\col V\,|\,\col Q &&(P_1=18,20,24,\ P_2=35,37),\\
+&\text{(II)}\quad \col P\,|\,\col Q\,|\,\col V\,|\,\col P\,\col V\,|\,\col Q &&(P_1=B,\ P_2=35,37).
+\end{align*}
+For $c$ with the pattern define the \emph{lift} $\hat c$ on $(H'-0)$, $H'$ the new graph: equal to $c$ outside the interior of $\mathcal D$; the vertices $A,B,C,D$ coloured $\col P,\col Q,\col P,\col Q$; $L,R$ coloured $\col Y$; $T$ coloured by the element of $\{\col V,\col Y\}$ other than $\col U$. It is proper: the new path alternates $\col P,\col Q$ and ends at $q$ ($\col Q$) and $p$ ($\col P$); $u$ ($\col U\in\{\col V,\col Y\}$) sees $A,D$ ($\col P,\col Q$) and $T$ ($\ne\col U$); $w$ ($\col V$) sees $B,C$ ($\col Q,\col P$); $T$ ($\col V$ or $\col Y$) sees $A,B,C,D$; $L,R$ ($\col Y$) see only sites coloured $\col P,\col Q,\col V$, because these sites were neighbours of $y$. The lift is equivariant: renaming the colours of $c$ by $\sigma$ renames those of $\hat c$ by $\sigma$, since $\{\sigma\col V,\sigma\col Y\}\setminus\{\sigma\col U\}=\sigma(\{\col V,\col Y\}\setminus\{\col U\})$.
+
+\begin{lemma}[contacts]\label{lem:contacts}
+For each of the two cases and each $\col U\in\{\col V,\col Y\}$, and for each pair of colours, two boundary sites are joined by a path of that pair inside the old disk $\mathcal D$ if and only if they are joined inside the new disk $\mathcal D'$. Moreover every vertex of the interior of $\mathcal D$ or of $\mathcal D'$ is joined, inside the disk, to a boundary site by a path of each pair containing its colour; in $\mathcal D'$ the vertex $T$ is joined in the pair $\col{VY}$ to $u$ and to nothing else.
+\end{lemma}
+\begin{proof}
+Number the boundary sites from $0$ ($u$) along the boundary word. The old disk is the fan of $y$ over the path of sites $1,\dots,n$ ($n=8$ in case~I, $6$ in case~II) with the chord $1n$ ($=pq$) and the triangle $01n$; the new disk is as described. Reading off the components site by site gives, for both disks alike (slashes separate the classes of boundary sites of the two colours of the pair):
+\begin{center}\small
+\begin{tabular}{lllllll}
+\toprule
+case, $u$ & $\col{PQ}$ & $\col{PV}$ & $\col{PY}$ & $\col{QV}$ & $\col{QY}$ & $\col{VY}$\\
+\midrule
+I, $\col U=\col V$ & 18/34/6 & 012/4567 & 146 & 078/23/5 & 38 & 0/257\\
+I, $\col U=\col Y$ & 18/34/6 & 12/4567 & 0146 & 23/5/78 & 038 & 0/257\\
+II, $\col U=\col V$ & 126/4 & 01/345 & 14 & 056/23 & 26 & 0/35\\
+II, $\col U=\col Y$ & 126/4 & 1/345 & 014 & 23/56 & 026 & 0/35\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, in case~I with $\col U=\col V$ and the pair $\col{QV}$: in the old disk the edges of the pair are $23$, $78$, $80$ (the vertex $y$ has colour $\col Y$), so the classes are $\{0,7,8\},\{2,3\},\{5\}$; in the new disk the vertex $D$ ($\col Q$) joins $0$, the vertex $B$ ($\col Q$) joins $5$, and $T$ has colour $\col Y$, so the classes are the same. The other $23$ entries ($46$ disk readings) are read off in the same way. In the old disk $y$ is adjacent to sites of each of the colours $\col P,\col Q,\col V$. In the new disk, for each pair: $\col{PQ}$: $A$--$q$, $D$--$p$ along the path; $\col{PV}$: $C$--$w$, $A$--$u$ if $\col U=\col V$, $A$--$T$--$C$ if $T$ has colour $\col V$; $\col{PY}$: $L$ and $A$ to the $\col P$-site $35$, $R$ and $C$ to $p$, $T$ (if coloured $\col Y$) to $A$; $\col{QV}$: $B$--$w$, $D$--$u$ or $D$--$T$--$B$; $\col{QY}$: $L$, $B$ to $q$, $R$, $D$ to the $\col Q$-site of $P_1$ ($20$ in case~I, the previous $B$ in case~II), $T$ to $B$; $\col{VY}$: $L$, $R$ to $w$, and $T$ to $u$; the other neighbours of $T$ are $A,B,C,D$, coloured $\col P,\col Q$.
+\end{proof}
+
+\begin{lemma}[one step]\label{lem:step}
+Let $\mathcal S$ be closed under Kempe changes of $H-0$ and have the pattern. Then for every $c\in\mathcal S$:
+\begin{enumerate}
+\item[(i)] for every Kempe change $c\to c_1$ of $H-0$ there is a Kempe change $\hat c\to\widehat{c_1}$ of $H'-0$;
+\item[(ii)] every Kempe change of $\hat c$ in $H'-0$ gives $\widehat{c_1}$ for some Kempe change $c\to c_1$ of $H-0$.
+\end{enumerate}
+Moreover the lift is injective up to colour names, and $\hat{\mathcal S}=\{\hat c\}$ has the pattern of case~II for the next step, with $p:=A$, $y:=L$.
+\end{lemma}
+\begin{proof}
+Let $E$ be the set of vertices not in the interior of $\mathcal D$; it is also the set of vertices of $H'$ not in the interior of $\mathcal D'$, and $c=\hat c$ on $E$. Fix a pair $\col{XZ}$ of colours. A component of the $\col{XZ}$-subgraph of $c$ or of $\hat c$ meets $E$ (Lemma~\ref{lem:contacts}, second part). Two vertices of $E$ lie in the same component if and only if they are joined by a path that alternates between edges outside the disk and stretches inside the closed disk between boundary sites; by the first part of Lemma~\ref{lem:contacts} the stretches give the same relation in $H$ and $H'$. So $M\mapsto M'$, where $M'$ is the component of $\hat c$ with $M'\cap E=M\cap E$, is a bijection between the $\col{XZ}$-components of $c$ and those of $\hat c$. It remains to show that switching $M'$ in $\hat c$ gives $\widehat{c_1}$, where $c_1$ is $c$ switched on $M$; $c_1\in\mathcal S$ by closure, so $\widehat{c_1}$ is defined, and both colourings agree on $E$.
+
+\emph{Permanent equalities.} If two vertices $a,b$ of the closed disk, other than $u$, have the same colour in every member of $\mathcal S$, they lie in the same component for every pair containing that colour: otherwise switching the component of $a$ gives a member of $\mathcal S$ in which $a$ and $b$ differ. The vertices of $\mathcal D$ other than $u$ coloured $\col P$ (resp.\ $\col Q$, $\col V$, $\col Y$) form such a group, and any two groups are joined by an edge of $\mathcal D$ not at $u$ (the chord $pq$ joins $\col P$ and $\col Q$, the boundary edges $w\,35$ and $37\,q$ join $\col V$ to $\col P$ and to $\col Q$, and the spokes at $y$ join $\col Y$ to $\col P$, $\col Q$, $\col V$). Hence for each pair $\col{XZ}$ all vertices of $\mathcal D$ other than $u$ coloured $\col X$ or $\col Z$ lie in one component $M_{\col{XZ}}$ of $c$. If $\col U\in\{\col X,\col Z\}$ and $\col{XZ}\ne\col{VY}$, the pair contains $\col P$ or $\col Q$ and $u$, adjacent to $p$ and $q$, lies in $M_{\col{XZ}}$ too.
+
+\emph{Case 1: $M$ misses the closed disk $\mathcal D$.} Then $M'=M$, $c_1=c$ on $\mathcal D$, and $\widehat{c_1}$ is $\hat c$ switched on $M$.
+
+\emph{Case 2: $\col{XZ}\ne\col{VY}$ and $M$ meets $\mathcal D$.} Then $M=M_{\col{XZ}}$ contains every vertex of $\mathcal D$ of colour $\col X$ or $\col Z$, so $c_1=\sigma c$ on $\mathcal D$ for the transposition $\sigma=(\col X\,\col Z)$. Every boundary site of colour $\col X$ or $\col Z$ lies in $M'$, and every vertex of the interior of $\mathcal D'$ of these colours is joined inside $\mathcal D'$ to such a site (Lemma~\ref{lem:contacts}), so $M'$ contains all vertices of $\mathcal D'$ of colours $\col X,\col Z$ and the switch acts on $\mathcal D'$ as $\sigma$. By equivariance $\widehat{c_1}=\sigma\hat c$ on $\mathcal D'$, which is $\hat c$ switched on $M'$.
+
+\emph{Case 3: $\col{XZ}=\col{VY}$ and $M$ meets $\mathcal D$.} The components meeting $\mathcal D$ are $M_{\col{VY}}$, which contains $w$, $y$ and the $\col V$-sites other than $u$, and the component of $u$, which may be the same. In $\hat c$, the vertices $L,R$ are joined to $w$ and $T$ only to $u$ (Lemma~\ref{lem:contacts}). If $M=M_{\col{VY}}$, then $c_1$ exchanges $\col V$ and $\col Y$ on $w,y$ and on $u$ if $u\in M$; $M'$ contains $L,R$, and $T$ if and only if $u\in M$. In $\widehat{c_1}$ the centres $L,R$ get the new colour of $y$, which is $\col V$, and $T$ gets the element of $\{\col V,\col Y\}$ other than the new colour of $u$: if $u\in M$ that is the exchanged colour of $T$, if not it is the old colour of $T$. Both agree with $\hat c$ switched on $M'$. If $M\ne M_{\col{VY}}$ is the component of $u$, then $c_1$ changes, on $\mathcal D$, only the colour of $u$; $M'$ contains $T$ but not $L,R$; and in $\widehat{c_1}$ the vertex $T$ gets the element of $\{\col V,\col Y\}$ other than the new colour of $u$, which is the exchanged colour of $T$.
+
+This proves (i) and, since $M\mapsto M'$ is onto, (ii). The colouring $c$ is recovered from $\hat c$ by restricting to $E$ and giving $y$ the colour of $L$; this is compatible with renaming, so the lift is injective up to names. In $\hat c$ the new disk for the next step is the star of $L$, with link $q,A,B,w,35,37$, plus the face $uAq$; its sites $u,A,B,w,35,37,q$ carry $\col U,\col P,\col Q,\col V,\col P,\col V,\col Q$ and $L$ carries $\col Y$, which is the pattern of case~II.
+\end{proof}
+
+\begin{theorem}\label{thm:famkempe}
+For every $k\ge1$, $H_k$ is a simple plane triangulation of minimum degree~$5$, and the lifts of the members of $\mathcal S_{81}$ form a Kempe class of $H_k-0$ of exactly $20$ colourings, all bad. Its five chains that miss the ring have cut lengths $8,8,8,8,8+6k$.
+\end{theorem}
+\begin{proof}
+$\mathcal S_{81}$ is a Kempe class of $G_{81}-0$ (Theorem~\ref{thm:main}), all bad, and it has the pattern of case~I with $u=u_4=15$, $p=p_4=10$, $q=p_3=9$, $y=17$, $w=31$ (a finite check on the $20$ colourings of Appendix~\ref{app:81}). By Lemma~\ref{lem:step} and induction on $k$, the iterated lift maps it injectively onto a set that is closed under Kempe changes (part~(ii)) and connected under them (part~(i)), hence onto a Kempe class of $20$ colourings; the ring $1,\dots,5$ lies outside every disk, so all members stay bad. Each step replaces a triangulated disk by a triangulated disk with the same boundary and adds no edge between two boundary sites, so $H_k$ is a simple plane triangulation. Degrees: $A,B,C,D,T$ get degree~$5$, $L$ degree~$6$, $R$ degree $|P_1|+4\ge5$; $p$ and $q$ lose $y$ and the chord and gain two new neighbours; $u$ gains $A,D,T$; $w$ gains $B,C,L,R$ and loses $y$; the sites of $P_1,P_2$ exchange $y$ for $R$, resp.\ $L$. So the minimum degree stays~$5$, and $\deg u=5+3k$.
+
+Cut lengths. A ring vertex is never in a disk, so the bijection $M\mapsto M'$ maps chains that miss the ring to chains that miss the ring. In $G_{81}$ these are $\{z,u_j\}$, $j=0,\dots,4$, at the members $t_{2j}$ (Proposition~\ref{prop:class}). The chains with $j\le3$ do not meet any disk, so they and the degrees of their vertices are unchanged and their cuts stay $8$. The chain $\{z,u\}$ ($u=u_4$) has the pair $\{\col U,c(z)\}$; since $p,q$ are adjacent to $u$ and not in the chain, $c(z)\notin\{\col P,\col Q\}$, so the pair is $\col{VY}$ and $c(z)$ is the colour of $T$. By Case~3 the chain gains exactly the leaf $T$ at each step, and no later step changes the neighbours of $z$ or of an earlier $T$. After $k$ steps the chain is a tree on $z$ (degree $5$), $u$ (degree $5+3k$) and $k$ leaves of degree~$5$, so its cut length is $5+(5+3k)+5k-2(k+1)=8+6k$, and by Lemma~\ref{lem:tree} the cut is a single cycle of the dual graph. The chains with $j\le3$ are trees as well.
+\end{proof}
+
+\paragraph{Internal $6$-connectivity.} We prove Lemmas~\ref{lem:cuts} and~\ref{lem:tests}, describe $H_k$ as a chain of identical cells, and show that deleting a cell far from a failing set preserves the failure.
+
+\begin{proof}[Proof of Lemmas~\ref{lem:cuts} and~\ref{lem:tests}]
+We use three facts. (a) A cycle $C$ of $H$ bounds two closed disks, its sides, each triangulated by the faces of $H$ it contains; if $C$ is separating, $V(C)$ is a vertex cut. (b) A side without vertices off $C$ is a triangulated polygon: a single face if $|C|=3$, and if $|C|\ge4$ it contains an edge of $H$ joining two non-consecutive vertices of $C$, a \emph{chord}. (c) If a separating cycle $C$ has a chord $xy$, the chord lies in one side $\Sigma$ of $C$ and splits $C$ into two cycles $C_1,C_2$ through $xy$, both shorter than $C$, which split $\Sigma$ into two disks. A vertex of $\Sigma$ off $C$ lies off $C_1\cup C_2$ inside one of these disks, say the one bounded by $C_1$, and a vertex of the other side of $C$ lies outside that disk; so $C_1$ is a shorter separating cycle.
+
+\emph{Lemma~\ref{lem:cuts}.} Let $S$ be a vertex cut of $H$, let $a$ and $b$ lie in different components of $H-S$, let $A$ be the component of $a$, and $\Delta$ the union of the closed faces that contain a vertex of $A$. An edge in exactly one face of $\Delta$ has its ends in a face with a vertex of $A$, hence in $A\cup S$, and in a face outside $\Delta$, hence not in $A$; so these boundary edges form a subgraph $\Lambda$ of $H[S]$, and every vertex of $\Lambda$ has even degree in it (around a vertex, the faces of $\Delta$ and the other faces alternate in blocks). The vertex $a$ is interior to $\Delta$, and $b\notin\Delta$ (a face containing $b$ and a vertex of $A$ would make $b$ adjacent to $A$). A path in the sphere from $a$ to $b$ in general position crosses $\Lambda$ an odd number of times; $\Lambda$ is an edge-disjoint union of cycles, so the path crosses one of them, $Z$, an odd number of times, and $a,b$ lie on different sides of $Z$. So $Z$ is separating and $V(Z)\subseteq S$.
+
+\emph{Lemma~\ref{lem:tests}.} Every edge lies in two faces, so its ends have at least two common neighbours. Assume (I1)--(I3). A separating triangle $xyz$ is not a face, so $z$ differs from the third vertices of the two faces on $xy$, against (I1). A separating $4$-cycle has a chord by (I2), and then by (c) there is a separating triangle. So no cycle of length at most $4$ separates, and by Lemma~\ref{lem:cuts} $H$ is $5$-connected. Let $S$ be a vertex cut with $|S|=5$. By Lemma~\ref{lem:cuts}, $V(C)\subseteq S$ for a separating cycle $C$, of length at least $5$; so $V(C)=S$, and $C$ has no chord by (c). By (I3) a vertex $x\notin C$ is adjacent to all of $C=c_0\cdots c_4$. No triangle separates, so by (b) the triangles $xc_ic_{i+1}$ are faces; each edge $xc_i$ lies in two of them, so they are all the faces at $x$, and together they form a closed disk bounded by $C$ whose only vertex off $C$ is $x$. This disk is a side of $C$, so every neighbour of $x$ is on $C$, and $S=N(x)$. Hence $H$ is internally $6$-connected.
+
+Conversely, let $H$ be internally $6$-connected. If the ends of an edge $xy$ had three common neighbours $a,b,c$, one of the triangles $xya$, $xyb$, $xyc$ would not be a face; by (b) it would separate, and three vertices would form a cut. If $C$ is an induced $4$- or $5$-cycle, by (b) it separates, so $V(C)$ is a vertex cut; for $|C|=4$ this contradicts $5$-connectivity, and for $|C|=5$ we get $V(C)=N(x)$ for a vertex $x$, which is adjacent to all of~$C$.
+\end{proof}
+
+\begin{lemma}[cells]\label{lem:cells}
+Let $k\ge1$, let $u=15$, $w=31$, $q=9$, let $\Phi=V(G_{81})\setminus\{17\}$, let $L$ be the centre inserted last ($L_k$), and let the \emph{cell} $Z_i=\{A_i,B_i,C_i,D_i,T_i,R_i\}$ consist of the vertices $A,B,C,D,T,R$ inserted at step $i$ ($1\le i\le k$). Then $V(H_k)=\Phi\cup\{L\}\cup Z_1\cup\dots\cup Z_k$, and the edges of $H_k$ are exactly:
+\begin{enumerate}
+\item[(E0)] the edges of $G_{81}$ not incident with $17$, except $\{9,10\}$; and $Lq$, $Lw$, $L\,35$, $L\,37$;
+\item[(E1)] for each $i$: $A_iB_i$, $B_iC_i$, $C_iD_i$, $T_iA_i$, $T_iB_i$, $T_iC_i$, $T_iD_i$, $R_iC_i$, $R_iD_i$, and $uA_i$, $uD_i$, $uT_i$, $wB_i$, $wC_i$, $wR_i$;
+\item[(E2)] for $2\le i\le k$: $D_iA_{i-1}$, $R_iA_{i-1}$, $R_iB_{i-1}$;
+\item[(E3)] $D_1\,10$, $R_1\,10$, $R_1\,18$, $R_1\,20$, $R_1\,24$;
+\item[(E4)] $qA_k$, $LA_k$, $LB_k$.
+\end{enumerate}
+In particular the edges among $\Phi\cup\{L\}$ do not depend on $k$, an edge between two cells joins two consecutive cells, and only $Z_1$ and $Z_k$ have edges of types (E3) and (E4).
+\end{lemma}
+\begin{proof}
+Step $i$ deletes its centre $y$ ($17$ for $i=1$, $L_{i-1}$ for $i\ge2$) and its chord $pq$ ($\{10,9\}$, resp.\ $A_{i-1}q$), and adds the edges of \emph{The step}, with $p=10$, $P_1=18,20,24$ for $i=1$ and $p=A_{i-1}$, $P_1=B_{i-1}$ for $i\ge2$, and $P_2=35,37$ always. These are: the edges (E1) of cell $i$; $D_ip$ and the edges from $R_i$ to $p$ and $P_1$, which are (E3) for $i=1$ and (E2) for $i\ge2$; and $qA_i$, $L_iA_i$, $L_iB_i$, $L_iq$, $L_iw$, $L_i\,35$, $L_i\,37$. Of these, $L_i$ with its edges and the edge $qA_i$ are deleted at step $i+1$ (as $y$ and $pq$), and nothing else added is ever deleted. What remains after step $k$ is the list.
+\end{proof}
+
+\begin{lemma}[deleting a cell]\label{lem:compress}
+Let $k\ge3$ and $2\le j\le k-1$. Let $\pi\colon V(H_k)\setminus Z_j\to V(H_{k-1})$ fix every vertex of $\Phi$, send $L_k$ to $L_{k-1}$, send $X_i$ to $X_i$ for $i<j$ and to $X_{i-1}$ for $i>j$ ($X\in\{A,B,C,D,T,R\}$). Then $\pi$ is a bijection, and for $x,y\in V(H_k)\setminus Z_j$, unless one of them lies in $Z_{j-1}$ and the other in $Z_{j+1}$, $xy$ is an edge of $H_k$ if and only if $\pi(x)\pi(y)$ is an edge of $H_{k-1}$.
+\end{lemma}
+\begin{proof}
+Both vertex sets have $81+6(k-1)$ elements and $\pi$ is injective. Compare the lists of Lemma~\ref{lem:cells} for $H_k$ and $H_{k-1}$. The edges (E0) and (E1) correspond under $\pi$. The edges (E3) lie at $Z_1$, and $\pi(Z_1)=Z_1$ since $j\ge2$; the edges (E4) lie at $Z_k$ and $L_k$ in $H_k$ and at $Z_{k-1}=\pi(Z_k)$ and $L_{k-1}=\pi(L_k)$ in $H_{k-1}$, since $j\le k-1$. An edge (E2) of $H_k$ between $Z_{i-1}$ and $Z_i$ with $i\ne j,j+1$ maps to the edge of the same name between the consecutive cells $\pi(Z_{i-1})$ and $\pi(Z_i)$ of $H_{k-1}$, and every edge (E2) of $H_{k-1}$ not between $Z_{j-1}$ and $Z_j$ arises so. The remaining edges (E2) of $H_k$ meet $Z_j$, and the remaining ones of $H_{k-1}$ join $Z_{j-1}=\pi(Z_{j-1})$ to $Z_j=\pi(Z_{j+1})$: these are the excluded pairs.
+\end{proof}
+
+\begin{theorem}\label{thm:fami6c}
+For every $k\ge1$, $H_k$ is internally $6$-connected.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:famkempe}, $H_k$ is a simple triangulation of the sphere with $81+6k$ vertices, so Lemma~\ref{lem:tests} applies. For $k\le23$ the statement is computed (Verification supplement, \S11): for each $k\le23$ there is no separating $3$- or $4$-cycle and every separating $5$-cycle has a single vertex on one side, which is internal $6$-connectivity by Lemma~\ref{lem:cuts}, since a separating $5$-cycle $C$ with a single vertex $x$ on one side has $N(x)\subseteq V(C)$, hence $N(x)=V(C)$ as $\deg x\ge5$. We show: if $k\ge18$ and $H_k$ is not internally $6$-connected, neither is $H_{k-1}$. Repeating this until $k=17$ then contradicts the computation.
+
+By Lemma~\ref{lem:tests} one of (I1)--(I3) fails in $H_k$. Choose a \emph{witness} $W$: for (I1), the ends of an edge and three common neighbours; for (I2), the vertices of an induced $4$-cycle; for (I3), the vertices of an induced $5$-cycle that no vertex is adjacent to all of. Then $|W|\le5$, so $W$ meets at most $5$ cells, and the indices of the other cells form at most $6$ maximal runs of consecutive integers in $\{1,\dots,k\}$. If every run had at most two elements, then $k\le5+6\cdot2=17$. So there is $j$ with $Z_{j-1}$, $Z_j$, $Z_{j+1}$ all disjoint from $W$; then $2\le j\le k-1$. Let $\pi$ be the map of Lemma~\ref{lem:compress}. No vertex of $W$ lies in $Z_{j-1}\cup Z_j\cup Z_{j+1}$, so $\pi$ is defined on $W$ and preserves adjacency and non-adjacency between any two vertices of $W$. Hence $\pi(W)$ is a witness of the same kind in $H_{k-1}$: for (I1) and (I2) this is immediate. For (I3), $\pi(W)$ induces a $5$-cycle; if a vertex $\pi(y)$ of $H_{k-1}$ were adjacent to all of $\pi(W)$, then $y\notin W$, and for each $c\in W$ the pair $y,c$ is not one of the excluded pairs ($c$ lies in neither $Z_{j-1}$ nor $Z_{j+1}$), so $y$ would be adjacent to $c$; then $y$ would be adjacent to all of $W$ in $H_k$, which is not the case. So a test fails in $H_{k-1}$, and by Lemma~\ref{lem:tests} $H_{k-1}$ is not internally $6$-connected.
+\end{proof}
+
+\noindent The computation covers $k\le23$; the proof uses it only for $k\le17$, because a run of three unmarked cells suffices for the deletion.
+
+\fussy
+
+\subsection{Non-halting labellings on the family}\label{app:kkfamily}
+
+This subsection proves Theorem~\ref{thm:kkfamily}. The labelling and the argument are due to ChatGPT (OpenAI); the version below uses one numbering throughout and writes out the tie-break.
+
+\begin{proof}[Proof of Theorem~\ref{thm:kkfamily}]
+We use the numbering of Appendix~\ref{app:87} for the vertices of $G_{81}$ other than $17$ (that is, the numbering of Lemma~\ref{lem:cells} with the labels above $17$ lowered by one): $u=15$, $w=30$, $q=9$, $p=10$; $R_1$ is adjacent to $10,17,19,23$ and $L$ to $9,30,34,36$. Cells $Z_i=\{A_i,B_i,C_i,D_i,T_i,R_i\}$ are as in Lemma~\ref{lem:cells}, and $L=L_k$. Let $\rho$ be the removal order of the Kempe--Kittell certificate of $G_{87}$ (Appendix~\ref{app:87}), read with $80,\dots,86=A_1,B_1,C_1,D_1,T_1,L,R_1$. It contains the segment $9,L,A_1,B_1,T_1,C_1,D_1$. Insert after $L$ the blocks $\mathcal B_k,\dots,\mathcal B_2$, $\mathcal B_i=(A_i,B_i,T_i,C_i,D_i,R_i)$, and label every vertex by its position. All vertices still present at a step have larger labels than the vertex at that position, so the lowest-label rule removes it if and only if it has degree at most~$5$, and the minimum-degree rule if and only if its degree is minimum. Since the remaining graph is planar, it suffices that each vertex has minimum degree when its turn comes.
+
+\emph{Prefix (up to $q$).} The vertices removed are those of $\rho$ before $L$; none of them is $10$, $15$, $17$, $19$, $23$, $30$, $L$ or in a cell. By Lemma~\ref{lem:cells}, each of them, and each fixed vertex other than $u,w$, has the same neighbours as in $H_1$, except that $q$ has $A_k$ in place of $A_1$; $u,w$ have more. Every cell vertex has degree at least $5$ in $H_k$ ($A_1$ and $B_1$ exactly $5$) and loses no neighbour before $q$. As $\rho$ removes a vertex of minimum degree at most $5$ in $H_1$, the same holds here.
+
+\emph{$L$.} It has the remaining neighbours $A_k,B_k,w$, degree $3$, as $L$ in $H_1$; $A_k$ has degree $4$, the other new vertices at least $5$, and the other degrees are as in $H_1$ or larger.
+
+\emph{Blocks.} When $\mathcal B_i$ starts, $Z_{i+1},\dots,Z_k$, $q$ and $L$ are gone, and the remaining degrees in $Z_i$ are $A_i{:}\,3$, $B_i{:}\,4$, $C_i,D_i,T_i,R_i{:}\,5$. At its removal each vertex has exactly the remaining neighbours $A_i{:}\,u,B_i,T_i$; $B_i{:}\,w,C_i,T_i$; $T_i{:}\,u,C_i,D_i$; $C_i{:}\,w,D_i,R_i$; $D_i{:}\,u,A_{i-1},R_i$; $R_i{:}\,w,A_{i-1},B_{i-1}$ (Lemma~\ref{lem:cells}). So it has degree $3$. Meanwhile $A_{i-1}$ keeps $u,B_{i-1},T_{i-1}$ and $B_{i-1}$ keeps $w,A_{i-1},C_{i-1},T_{i-1}$. Lower cells are otherwise untouched. $u$ and $w$ keep at least their degrees in $H_1$ after $q,L$. Every other fixed vertex has its degree in $H_1$ after $q,L$, which is at least $3$ because $\rho$ then removes $A_1$ at minimum degree $3$. So $3$ is the minimum degree.
+
+\emph{Suffix.} After the blocks the remaining graph equals that of $H_1$ after the same prefix and $q,L$. The edges among fixed vertices do not depend on $k$, and $A_1,B_1$ have the remaining neighbours $u,B_1,T_1$ and $w,A_1,C_1,T_1$ in both. So $\rho$ continues as in $H_1$.
+
+\emph{Greedy.} Re-insert in reverse order. The suffix is coloured as in $H_1$; in particular $u$ and $w$ get $\col R$, $A_1$ gets $\col B$ and $B_1$ gets $\col Y$. If $u,w,A_{i-1},B_{i-1}$ have the colours $\col R,\col R,\col B,\col Y$, then $R_i,D_i,C_i,T_i,B_i,A_i$ see $\{\col R,\col B,\col Y\},\{\col R,\col B,\col G\},\{\col R,\col Y,\col G\},\{\col R,\col B,\col Y\},\{\col R,\col B,\col G\},\{\col R,\col Y,\col G\}$ on their coloured neighbours (the sets listed above) and receive $\col G,\col Y,\col B,\col G,\col Y,\col B$. Then $L$ sees $w,A_k,B_k$ ($\col R,\col B,\col Y$) and receives $\col G$; $q$ and the prefix see the same colours as in $H_1$ and receive the same colours. So no impasse occurs before $v$, and the result is the colouring $c_1$ reached on $H_1$, extended by colouring $(A_i,B_i,C_i,D_i,T_i,R_i)$ with $(\col B,\col Y,\col B,\col Y,\col G,\col G)$.
+
+\emph{The class.} $c_1\in\mathcal S_{87}$ is the lift of some $c_0\in\mathcal S_{81}$. In each further step of the lift $p=A_{i-1}$ ($\col B$), $q$ ($\col Y$), $w$ ($\col R$), $y=L_{i-1}$ ($\col G$), $u$ ($\col R$), so the lift colours $A,B,C,D$ with $\col B,\col Y,\col B,\col Y$, and $L,R$ and $T$ with $\col G$, the colours above. By Theorem~\ref{thm:famkempe} the reached colouring lies in the bad-only class of $20$; no sequence of Kempe changes frees a colour at $v$, and every move of the algorithm at $v$ is a Kempe change (proof of Theorem~\ref{thm:kk}).
+\end{proof}
+
+\noindent The proof uses the base certificate of $G_{87}$ and Theorem~\ref{thm:famkempe}; the computations that check it for $k\le60$ are described in the Verification supplement, \S3.
+
+\section{The Kempe--Kittell algorithm in the sources}\label{app:kksources}
+
+This appendix quotes the descriptions summarised in \S\ref{sec:kkalg}, proves Theorem~\ref{thm:kk} from its certificates and, at the end, Proposition~\ref{prop:kittell}(1).
+
+\paragraph{Hutchinson and Wagon (1998).} The problem goes back to an article of Hutchinson and Wagon in the \emph{Monthly}'s Unsolved Problems column~\cite{HutchinsonWagon98}, which poses two questions. Its Appendix describes Kempe's method on a labelled planar graph: remove ``the first vertex of degree 5 or less'' (the vertex of least label among those of degree at most~$5$ in the remaining graph), colour the rest by induction, the last remaining vertex red, and give each re-inserted vertex ``the first available color''. If the five neighbours of a re-inserted vertex carry $\col R,\col G,\col B,\col Y,\col G$, try an $\col R$--$\col B$ interchange, then $\col R$--$\col Y$, then the double interchange, ``chaining from the first green to yellow and then from the other green to blue''~\cite[p.~173]{HutchinsonWagon98}, which is sequential. Question~1 asks whether every planar graph has some vertex labelling for which this method succeeds~\cite[p.~171]{HutchinsonWagon98}; they write ``We conjecture that no such all-purpose Kempe counterexample exists'' (p.~172). Their \emph{algorithm KK}~\cite[pp.~172--173]{HutchinsonWagon98} takes a labelled planar graph; ``Let $v$ be the first vertex of degree 5 or less; delete it and color the rest by induction''; it tries Kempe's method at $v$ and, if the chains are tangled, makes ``random Kempe-interchanges until the impasse is resolved. Precisely, choose $w$, a neighbor of $v$, at random and then choose a color different from $w$'s with which to make an interchange on a chain from $w$. \dots\ If this fails to work within, say, 100 switches, start over at step 1 with a random labelling of the vertices.'' Question~2 is: ``Does algorithm KK always succeed?''~\cite[p.~173]{HutchinsonWagon98}. They also report a question of Kittell (1935): ``whether any planar graph could be colored by an inductive method that used the first available color and used some sequence of Kempe color-changes if no color was available'', and ask: ``Can we prove that for any planar graph there is an appropriate, even if hard-to-find, sequence of Kempe color switches that 4-colors the graph?''~\cite[p.~173]{HutchinsonWagon98}. Kittell's paper~\cite{Kittell35} does not pose the question in these words; its own problem is the one of \S\ref{sec:kittell}.
+
+\paragraph{Wagon (2002).} Wagon~\cite[\S\S2--3]{Wagon02} describes the \emph{Kempe--Kittell algorithm}: (1) ``label the vertices randomly''; (2) ``Get the Kempe order of the vertices, by removing a vertex of degree 5 or less, and repeating until only a single vertex is left''; (3) ``Color the single vertex red''; (4) ``Add vertices back in the reverse order'': (i) ``Follow Kempe's method to the letter, switching colors on chains defined by nonconsecutive vertices''; (ii) ``If Kempe's method fails, use Kittell's random Kempe-chain-switches until the impasse is resolved.'' Kittell's switches are ``color-switches on Kempe chains connecting two randomly chosen neighbors, even when those neighbors are consecutive''. The algorithm as described there has no restart step, and no uncolouring or backtracking: at an impasse the only moves are Kempe-chain switches. Wagon then writes: ``The following conjecture was stated in [6]. CONJECTURE. The Kempe--Kittell algorithm always halts.''~\cite[\S3]{Wagon02}; his~[6] is~\cite{HutchinsonWagon98}. Read as a statement about the algorithm of~\cite{Wagon02}, this is stronger than Question~2 of~\cite{HutchinsonWagon98}, whose algorithm restarts. We therefore speak of the conjecture as stated by Wagon~(2002), and of Question~2 of Hutchinson and Wagon, and keep them apart. Gethner et al.~\cite[\S2]{GethnerEtAl09} implement the algorithm with the lowest available colour and cap the Kittell attempts at $100$, because ``it is unknown if there is always a series of Kempe--Kittell chain switches that will result in successful resolution of the impasse''~\cite[p.~259]{GethnerEtAl09}.
+
+\paragraph{The removal rule and the double switch.} Step (2) of Wagon does not say which vertex of degree at most~$5$ is removed. Kempe (1879), as quoted by Hutchinson and Wagon~\cite[p.~170]{HutchinsonWagon98}, numbers ``a district which has less than six boundaries, not including those boundaries which have a district already numbered on the other side of them'', that is, at each step any vertex of degree at most~$5$ in the remaining graph; Hutchinson and Wagon take the first such vertex in the labelling. We treat Kempe's rule and two deterministic refinements: the lowest label (the rule of~\cite{HutchinsonWagon98}) and the minimum degree, ties broken by label. \emph{The two switches of Kempe's double switch are performed one after the other, the second on the chain of the colouring produced by the first}: Hutchinson--Wagon and Wagon write ``chaining from the first green to yellow \emph{and then} from the other green to blue''~\cite[p.~173]{HutchinsonWagon98}, \cite[\S2]{Wagon02}, and Gethner et al.\ (Gadget~52) ``a $G_aB$-Kempe chain switch \emph{followed by} a $G_bY$ Kempe chain switch''~\cite[\S2]{GethnerEtAl09}. So each of them is a Kempe change. This matters: if both chains were taken from the original colouring and switched simultaneously, the result would not be a Kempe change, and on $\mathcal S_{81}$ it is in fact an improper colouring or ill-defined. The two chains overlap in $17$ of the $20$ members, and in the other $3$ the result is improper (computed).
+
+\paragraph{Xie and Bowling (2026), in full.} Xie and Bowling~\cite{XieBowling26} determine all impasse colourings of Errera's map, resolve each by $\varepsilon$ or $\varepsilon\alpha$, and extend this to ``Errera maps with holes'' (their Thm.~6.6). They write that the question whether ``using sequences of Kempe chain exchanges will always resolve any issues in coloring'' ``is still open''~\cite[p.~114]{XieBowling26}, report ``preliminary experimental evidence to suggest that these [Errera maps with holes] are the only situations where repeated application of $\alpha$ fails to resolve the impasse'', and add: ``Even if this is not true, a counterexample would be very instructive to study more closely''~\cite[p.~128]{XieBowling26}. Our examples answer the first question negatively and are such a counterexample. Under their definition of impasse, (H3), repeated $\alpha$ never resolves the impasse on $\mathcal S$ (Proposition~\ref{prop:kittell}(1),(3)). And $G_{81}$, $G_{87}$ are not Errera maps with holes: by their Thm.~6.6 the impasse would then be resolved by $\varepsilon$ or $\varepsilon\alpha$, which is impossible in a class closed under all Kempe changes. Directly, a hole is bounded by a cyclic $3$-edge cut of the cubic map, that is, a separating triangle of the triangulation, and $G_{81}$, $G_{87}$ have none, being $5$-connected, and are not Errera's graph.
+
+\paragraph{Conventions of the Kempe--Kittell certificates.}\label{sec:conventions} The certificates follow the Appendix of~\cite{HutchinsonWagon98} step by step: removal of the first (lowest-labelled) vertex of degree at most~$5$; the last vertex red; the first available colour. The replay programs implement exactly the lowest-label rule and first-fit in the order $\col R,\col G,\col B,\col Y$. Two conventions are ours. First, the order of the four colours used by ``first available'': for any fixed order that begins with red, the run is the same up to the names of $\col G,\col B,\col Y$, because first-fit commutes with renaming the colours, and the reached colouring is then a renaming of a member of $\mathcal S$. Second, the order in which the interchanges at $v$ are tried ($\col R$--$\col B$, $\col R$--$\col Y$, double): it plays no role, since no impasse occurs before $v$, and at $v$ the set $\mathcal S$ is closed under all Kempe changes, so the outcome at $v$ does not depend on which interchanges are tried or in which order.
+As in every bad colouring, the repeated ring colour sits on two non-adjacent neighbours, so the algorithm does try Kempe's double switch; it stays in~$\mathcal S$.
+
+\paragraph{The deduction.}
+\begin{proof}[Proof of Theorem~\ref{thm:kk}]
+Give the $i$-th vertex of the removal order in Appendix~\ref{app:87}, resp.\ \ref{app:81}, the label $i$. Repeatedly removing the lowest-labelled vertex of degree at most $5$ reproduces the order, and every vertex removed has minimum degree in the remaining graph. The last remaining vertex receives $\col R$, the first colour. Re-inserting in reverse order, each vertex with the first colour in $\col R,\col G,\col B,\col Y$ absent from its present neighbours, every vertex before $v$ sees at most three colours, so no interchange and no random choice occurs; the result is the listed target, which lies in $\mathcal S$. Every Kempe change of $G-v$ maps $\mathcal S$ into itself (Theorem~\ref{thm:A}, resp.\ Theorem~\ref{thm:main}(2)), and every member of $\mathcal S$ uses four colours on $N(v)$; so no sequence of Kempe changes frees a colour at $v$. Every move that either algorithm makes at $v$ before a restart (Kempe's single interchanges, the two sequential interchanges of the double switch, Kittell's switches, the random interchanges of algorithm KK) is a Kempe change of $G-v$. This gives (a)--(c).
+\end{proof}
+
+\paragraph{What is not refuted, in full.} (1) Question~2 of Hutchinson and Wagon as posed, for algorithm KK with its restart. On our graphs a restart can succeed. On $G_{81}$, in $3{,}000$ runs with $v$ labelled first and otherwise random labels, every run coloured the graph. At each impasse the program first tries all single and double interchanges on chains from neighbours of the vertex, then random ones; at most $41$ random switches were needed in any run, and all these moves are moves of algorithm KK. In $200$ runs with a uniformly random labelling no run reached $\mathcal S_{81}$. These experiments used one implementation and were not run on $G_{87}$. Since a successful run uses finitely many random choices, a fresh labelling succeeds on $G_{81}$ with positive probability, and algorithm KK with restarts halts on $G_{81}$ with probability~$1$. (2) Question~1 of Hutchinson and Wagon (some labelling makes Kempe's method succeed), and their conjecture that no all-purpose Kempe counterexample exists. (3) For the conjecture as stated by Wagon~2002: ``some run halts'' and ``halts with positive probability''. (4) Kittell's question read as allowing the inductive order to be chosen. (5) Variants that uncolour vertices or use recolourings that are not Kempe changes. (6) An implementation that switches both chains of the original colouring simultaneously; on $\mathcal S_{81}$ this produces an improper colouring or ill-defined overlapping chains (computed), and it is not the algorithm of any of the three sources. The rarity of the bad runs is consistent with the experiments of Wagon and of Gethner et al.
+
+
+\paragraph{Kittell's operations on the class.} We use the notation of \S\ref{sec:kittell}.
+\begin{proof}[Proof of Proposition~\ref{prop:kittell}(1)]
+Each operation is a single Kempe change of $G-v$, so it maps $\widehat{\mathcal S}$ into itself, and all members are bad. If a member $c$ failed (H1), the operation $\gamma$ or $\delta$ would leave only three colours on the ring, and the result would not be in $\widehat{\mathcal S}$. So (H1) holds on $\widehat{\mathcal S}$, and (H3) follows since $\alpha(c),\beta(c)\in\widehat{\mathcal S}$. For (H2), suppose the two circuits share only $A$. Choose an $A$--$C$ path $P_1$ in the $\col{AC}$-circuit and an $A$--$D$ path $P_2$ in the $\col{AD}$-circuit; they meet only in $A=r_k$. Since the ring carries the colours $\col D,\col B,\col A,\col B,\col C$, each once except $\col B$, the interiors of $P_1,P_2$ avoid the ring, so each is a cross-cut of the disk $K$. $P_1$ separates $B_L=r_{k+1}$ from $B_R=r_{k-1}$ and $D=r_{k-2}$; $P_2\setminus A$ is connected, disjoint from $P_1$, and contains $D$, so it lies on the side of $D$. The $\col{BD}$-chain of $B_L$ contains no vertex of $P_1$ (colours $\col A,\col C$), so it lies on the side of $B_L$ and misses $P_2$. Hence after $\alpha$ the path $P_2$ still has colours $\col A,\col D$. In $\alpha(c)$ the ring reads $\col D,\col B,\col A,\col D,\col C$ from $r_{k-2}$; the new vertex (apex) is $r_{k+2}$, of colour $\col C$, and (H1) for $\alpha(c)$ requires a path of colours $\col C,\col B$ from $r_{k+2}$ to $r_{k-1}$. Such a path would have to cross $P_2$, which separates $r_{k-1}$ from $r_{k+2}$ and has colours $\col A,\col D$. So $\alpha(c)$ fails (H1), a contradiction since $\alpha(c)\in\widehat{\mathcal S}$. Exchanging left and right exchanges $\alpha\leftrightarrow\beta$, $\gamma\leftrightarrow\delta$, $\zeta\leftrightarrow\eta$.
+\end{proof}
+
+\paragraph{Control: Errera's map.}\label{sec:errera} Errera's map~\cite{Errera21}, as drawn by Kittell (Fig.~2), has a central pentagon, a ring of five pentagons, a belt of five hexagons, a second ring of five pentagons and the outer pentagon. Its dual is a plane triangulation with $17$ vertices and $45$ edges (degrees $5^{12}6^5$, $5$-connected, $20$ automorphisms), and $v$ is the outer pentagon. By computation, $G-v$ has $100$ colourings up to names, all in one Kempe class. Under (H3) exactly $20$ of them ($480$ labelled, as in~\cite[Cor.~4.3]{XieBowling26}) are impasse; they form one set closed under $\alpha,\beta,\gamma,\delta,\zeta,\eta$ with every result impasse; $\alpha$ has period $20$ with every step impasse; up to names and the symmetries fixing $v$ there are three essentially different colourings; and at every member exactly one of $\varepsilon$ and $\theta$ is possible. This is what Kittell states (pp.~409--411): $\alpha,\beta,\gamma,\delta,\zeta,\eta$ ``are possible in any combinations'', there are ``only three essentially different colorings'', and ``$\varepsilon$ is possible when $\theta$ is impossible and only then''. Here $\theta$ is possible on two of the three and $\varepsilon$ on one, which agrees with his list of equivalences (p.~410). Under (H1) or (H2), $\varepsilon$ would be possible everywhere, contrary to his Fig.~8 (``not impasse, since the circuits do not intersect''). So (H3) is the reading that fits, and Proposition~\ref{prop:kittell} holds under it.
+
+\section{Further related work}\label{app:related}
+
+The classical results on Kempe equivalence ask whether \emph{all} colourings of a graph form one class: Fisk~\cite{Fisk77}; Meyniel~\cite{Meyniel78}, who proved that the $5$-colourings of a planar graph form one class; Las Vergnas and Meyniel~\cite{LasVergnasMeyniel81}; Mohar~\cite{Mohar06}, who also surveys the subject; and, for regular and cubic graphs, Feghali, Johnson and Paulusma~\cite{FJP16,FJP17} and Bonamy, Bousquet, Feghali and Johnson~\cite{BBFJ19}. None of them concerns extendability to a deleted vertex.
+
+Kittell~\cite{Kittell35} introduced the group generated by eight Kempe switches at an impasse, noted that a map on which all of them are possible need not be uncolourable, and reported that he had failed to find one. Errera's map~\cite{Errera21} has six of the eight operations possible in all combinations and an $\alpha$-orbit of $20$ impasse colourings~\cite[pp.~409--411]{Kittell35}. The classical examples on which Kempe's procedure stalls (Heawood, Errera, Kittell, Soifer, Fritsch; see~\cite{GethnerEtAl09,Wagon02}) are impasses of one algorithm for one choice of chains, not Kempe-closed classes, and further Kempe exchanges resolve them~\cite{Tilley17,GethnerEtAl09,XieBowling26}. Morgenstern and Shapiro~\cite{MorgensternShapiro91} attack impasses by random Kempe interchanges with restarts and report that ``The algorithm never had to resort to restarting; it was always able to resolve all impasses''. OEIS sequences A400129 and A400130~\cite{OEIS} count planar graphs with at most $13$ vertices that have an impasse at a degree-$5$ vertex, and those that defeat the immediate repairs; they count algorithm-specific impasses, not closed classes.
+
+Tilley~\cite{Tilley18KL} studies an edge analogue: a triangulation $T$ is \emph{Kempe-locked} with respect to an edge $xy$ if in every colouring of $T-xy$ in which $x$ and $y$ have the same colour, the three Kempe chains through $x$ contain $y$; the smallest such triangulation has order~$12$. Our examples are a phenomenon at a pentagonal face, for one Kempe class rather than for all colourings; Remark~\ref{rem:locking} relates them to Tilley's conjectures on Kempe-locking.
+
+\section{Further examples and Kempe-locking}\label{app:further}
+
+This appendix gives the details of the further examples and of the relation to Kempe-locking summarised in \S\ref{sec:further}. The statements of this appendix rest on computations (marked~\dag); see the Verification supplement (\S3) for how each was checked.
+
+\paragraph{The class among all colourings.} $G_{81}-v$ has $4{,}094{,}849{,}300$ colourings up to colour names, of which $2{,}020{,}154{,}280$ are bad; the $20$ members of the Kempe class $\mathcal K$ of Theorem~\ref{thm:main} are about $10^{-8}$ of the bad ones (computed).
+
+\begin{remark}[a class of $80$\,\dag]\label{rem:99}
+ChatGPT also gave an internally $6$-connected triangulation on $99$ vertices (not $H_3$) with a vertex of degree~$5$ whose Kempe class has exactly $80$ colourings, all bad, forming two cycles of length $40$ of the move $R$ of \S\ref{sec:shape}. It is the first bad-only class we know of size larger than $20$, and its size is divisible by $20$, as (N2) of the Verification supplement, \S8, which is not proved here, predicts. Our own check confirms that it is an internally $6$-connected triangulation with a class of exactly $80$, all bad, forming two $R$-cycles of length $40$. The example is not printed here and not checked in Lean; its study is left to future work. Every $H_k$ contains the Birkhoff diamond $\{11,12,13,16\}$: its vertices and their neighbourhoods lie outside every disk of the construction (Lemma~\ref{lem:cells}). $H_1$, $H_2$, $H_6$ contain $45$, $40$, $40$ configurations of the unavoidable set of~\cite{RSST97} (computed).
+\end{remark}
+
+\begin{remark}[a smaller example\,\dag]\label{rem:67}
+The search that found $G_{81}$ (Verification supplement, \S8.1), run to completion at its working frontier width~$9$, also found a $5$-connected example $G_{67}$ on $67$ vertices with the same structure as $G_{81}$: a vertex $v=0$ of degree~$5$, the $11$-vertex patch of Figure~\ref{fig:patch} inside a pentagon $p_0\cdots p_4$ that is the only non-trivial separating cycle of length at most~$5$ ($6$ vertices inside, $56$ outside), all five cuts of length~$8$, and a Kempe class of $G-v$ of exactly $20$ colourings, all bad. It is the smallest example found by that search at that width, not a proved minimum: the search excludes smaller examples only within its model (the all-cuts-$8$ profile, the conditions (N3) and (N5), and shellings of frontier width at most~$9$). The example is not printed here; its data are in the ancillary files.
+\end{remark}
+
+\begin{remark}[without a cut of length $8$\,\dag]\label{rem:137}
+Internally $6$-connected examples with a bad-only class of $20$ also exist with no cut of length~$8$ and no Birkhoff diamond, on $137$ and $142$ vertices. They are not printed here; their data are in the repository (Verification supplement, \S5).
+\end{remark}
+
+\begin{remark}[Tilley's Kempe-locking conjectures\,\dag]\label{rem:locking}
+Tilley's paper on Kempe-locking~\cite{Tilley18KL} conjectures that ``No planar triangulation that is Kempe-locked with respect to an edge is internally 6-connected'' (Conjecture~1) and that the Birkhoff diamond is the only fundamental Kempe-locking configuration (Conjecture~2). Both quantify over \emph{all} colourings of $G-xy$ with $c(x)=c(y)$, and our examples do not address them: neither $G_{81}$ nor $G_{87}$ is Kempe-locked with respect to any edge. For every edge $xy$ we found a colouring of $G-xy$ with $c(x)=c(y)$ in which a chain through $x$ misses $y$ (computed by one implementation, with random colourings and Kempe walks). The weakening to one Kempe class fails, however. For an edge $vr_i$, let $\mathcal T_i$ be the set of colourings of $G-vr_i$ whose restriction to $G-v$ lies in $\mathcal S$. In a member, $v$ avoids the colours of the other four ring vertices, and the ring carries four colours, so $c(v)=c(r_i)$. A Kempe chain of $G-vr_i$ restricts to a union of Kempe chains of $G-v$ of the same pair, so $\mathcal T_i$ is closed under Kempe changes. Hence $\mathcal T_i$ is a union of Kempe classes in all of whose members $v$ and $r_i$ share a colour, and so the three chains through $v$ contain $r_i$: switching one that missed $r_i$ would give a member of $\mathcal T_i$ with $c(v)\ne c(r_i)$. By computation, $\mathcal T_i$ has $12$ colourings up to names, in two classes of~$6$, for each $i$ and both graphs. So Conjecture~1 would be false with ``some Kempe class'' in place of ``every colouring'', already for the internally $6$-connected $G_{87}$. This is a consequence of Theorem~\ref{thm:A}, not separate evidence. Proposition~\ref{prop:persist} rests on the same restriction argument, applied to $G-v\subseteq H-v$ instead of $G-v\subseteq G-vr_i$.
+\end{remark}
+
+
+\paragraph{Other degrees.} The proofs of the statements of \S\ref{sec:degrees}, due to ChatGPT (OpenAI):
+\begin{proof}[Proof of Proposition~\ref{prop:persist}]
+The $xy$-subgraph of $G-v$ under the restriction is a subgraph of the $xy$-subgraph of $H-v$, so each component $C$ of the latter meets $V(G-v)$ in a union of components of the former. Switching $C$ therefore restricts to switching a union of $xy$-components of $G-v$, which is a sequence of Kempe changes of $G-v$, since a switch does not change the vertex set or the edges of the $xy$-subgraph (if the union is everything, a renaming). By induction, every member of the class of $c$ restricts into the class of $c|_{G-v}$, so it uses four colours on $N_G(v)\subseteq N_H(v)$. $G$ need not be an induced subgraph.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:anydegree}]
+Put a new vertex $w$ in a face $vxy$ of $G_{87}$, join it to $v,x,y$, and colour it in $G'-v$ (where it has only the neighbours $x,y$) with a colour not on $x,y$; then $\deg_{G'}v=6$, and Proposition~\ref{prop:persist} applies with $G=G_{87}\subseteq H=G'$. Repeat $d-5$ times, each time in a face $vxw$ at $v$. (Computed: the classes have $40$ and $80$ members for $d=6,7$, all bad.)
+\end{proof}
+
+\section{The dual form}\label{sec:shape}
+
+\paragraph{Dual form.} The plane cubic graph $F$ dual to $K$, with the five ring edges turned into stubs, is a planar cubic \emph{five-pole}~\cite[\S2]{PaperI}. Identifying the colours with $\Z_2^2$ and giving the dual of an edge $xy$ the colour $\varphi(x)+\varphi(y)$ is a bijection from colourings of $K$ to $3$-edge-colourings (\emph{states}) of $F$ up to colour names. A Kempe change of a chain $S$ recolours, in $F$, exactly the edges of the cut $\delta_K(S)$ (the edges of $K$ with one end in $S$), which carry two colours; $\delta_K(S)$ is a disjoint union of two-coloured cycles and stub-to-stub paths of $F$, one or more for each component of $K-S$, and the change switches all of them at once. Conversely, switching one two-coloured cycle or stub path of $F$ exchanges two pairs of colours on one side of it, which is a product of Kempe changes of $K$. So the two kinds of switches generate the same equivalence relation and the same classes, though not the same single moves; bad colourings correspond to states of \emph{type~D}, in which the two singleton stub colours sit on non-adjacent stubs (classical, see the survey~\cite{Mohar06}; see~\cite[Lemma~4.3(4)]{PaperI}). For example, in $\mathcal S_{81}$, $50$ of the $170$ single-chain switches are of chains that meet the ring and whose complement $K-S$ is disconnected, and each of them is a product of at least two dual switches (computed). If $S$ misses the ring, $\Gamma=\delta_K(S)$ is a disjoint union of closed two-coloured cycles of $F$, one for each component of $K-S$; it is a single cycle if and only if $K-S$ is connected (Whitney: a cut of a connected plane graph is dual to a cycle iff both sides are connected). This holds whenever $S$ is a tree (Lemma~\ref{lem:tree}). $|\Gamma|$ is the cut length of \S\ref{sec:defs}. A connected chain can surround a hole, and then $\Gamma$ has several cycles (e.g.\ an $\col{ab}$-coloured $4$-cycle around a vertex of colour $\col c$, inside a $\col{cd}$-coloured $4$-cycle). In our examples every chain that misses the ring is a tree, so its cut is one cycle (also computed for all $480$ labelled members of each class).
+\begin{proof}[Proof of Lemma~\ref{lem:tree}]
+Each $\delta_K(A)$ is a bond, since $A$ and its complement (which consists of $S$ and the other components, each adjacent to $S$) are connected; by Whitney's theorem a bond of a connected plane graph is dual to a cycle, and since no cut edge is a ring edge, these are cycles of $F$. As $F$ is cubic, edge-disjoint cycles are vertex-disjoint. If $S$ is a chain of the pair $xy$, every cut edge joins a vertex of colour $x$ or $y$ to one of the other two colours, so it carries one of two edge colours. Now let $K[S]$ be acyclic. The ring induces a cycle disjoint from $S$, so the ring lies in one component of $K-S$. Another component $A$ would contain no neighbour of $v$, so it would be a component of $G-S$, and $S$ would be a vertex cut of $G$. By Lemma~\ref{lem:cuts}, $S$ would then contain the vertex set of a cycle of $G$, and $G[S]=K[S]$ would contain a cycle.
+\end{proof} The state of $F$ that corresponds to a colouring $c$ is the \emph{Tait image} of~$c$. Two states \emph{share} if some colour class is the same edge set in both; the components of the graph of this relation, the \emph{Share components}, are exactly the Kempe classes of states~\cite[\S2]{PaperI}.
+
+\paragraph{The move $R$.} Let $R$ be the move that, at a D state with tail stub $i$, switches the two-coloured path of the tail and majority classes that starts at stub~$i$~\cite[Lemma~2.4]{PaperI}.
+
+
+\end{document}
+

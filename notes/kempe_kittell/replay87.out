@@ -1,0 +1,5 @@
+(1) lowest-label degree<=5 removal reproduces the certificate order; v = 0 removed first
+(2) first-fit re-insertion of all 80 vertices of G - v: no impasse, reproduces TARGET
+(3) Kempe class of reached colouring: size 20 | contains X_0: True | every member has 4 colours on N(v): True
+(4) 100000 random Kittell switch attempts at v: v never colourable, colouring never leaves the class
+VERDICT: this run of the Kempe-Kittell algorithm never halts.

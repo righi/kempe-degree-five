@@ -1,0 +1,83 @@
+﻿V 81 E 237 3V-6 237
+faces 158 face sizes {3} Euler 2
+faces (other convention) 158 {3}
+printed cyclic orders are cycles of the link: True
+degree sequence [(5, 40), (6, 25), (7, 8), (8, 5), (9, 2), (10, 1)]
+min degree 5
+deg v 5 ring degs [5, 7, 9, 6, 9] p degs [7, 8, 7, 10, 7] u degs [5, 5, 5, 5, 5] z 5
+rot[v] [1, 2, 3, 4, 5]
+non-facial triangles []
+separating 4-cycles (directed count) 0
+non-adjacent pairs 3003 min vertex-disjoint paths 5
+5-cycles 515 non-separating 474 cut off one vertex 40 nontrivial [((6, 7, 8, 9, 10), [6, 70])]
+dist(v,z) 4 dist(z,ring) 3
+patch faces present as stated: True
+  u_i u_{i+1} p_i faces: True  u_i u_{i+1} p_{i+1} faces: False
+Birkhoff-diamond-like sets (4 deg-5 vertices, 2 faces, 6 outside neighbours) 10 in patch 5 containing v 0
+parsed colourings ['X0', 'Y0', 'X1', 'Y1', 'X2', 'Y2', 'X3', 'Y3', 'X4', 'Y4']
+edges of K 232
+all ten proper: True  all ten bad: True
+distinct mod names: 10
+class of X0 size 20 all proper True all bad True listed in class 10
+closed: True
+switch graph edges 25 degree distribution Counter({3: 10, 2: 10})
+ member - chains 8 cycle rank 0 chains-beta 8 ring-missing []
+ member ['Y2'] chains 8 cycle rank 0 chains-beta 8 ring-missing []
+ member - chains 9 cycle rank 1 chains-beta 8 ring-missing [[11, 16]]
+ member ['X0'] chains 9 cycle rank 1 chains-beta 8 ring-missing [[11, 16]]
+ member - chains 9 cycle rank 1 chains-beta 8 ring-missing [[14, 16]]
+ member ['X3'] chains 9 cycle rank 1 chains-beta 8 ring-missing [[14, 16]]
+ member - chains 8 cycle rank 0 chains-beta 8 ring-missing []
+ member ['Y0'] chains 8 cycle rank 0 chains-beta 8 ring-missing []
+ member - chains 8 cycle rank 0 chains-beta 8 ring-missing []
+ member ['Y3'] chains 8 cycle rank 0 chains-beta 8 ring-missing []
+ member - chains 9 cycle rank 1 chains-beta 8 ring-missing [[12, 16]]
+ member ['X1'] chains 9 cycle rank 1 chains-beta 8 ring-missing [[12, 16]]
+ member ['X4'] chains 9 cycle rank 1 chains-beta 8 ring-missing [[15, 16]]
+ member - chains 9 cycle rank 1 chains-beta 8 ring-missing [[15, 16]]
+ member - chains 8 cycle rank 0 chains-beta 8 ring-missing []
+ member ['Y1'] chains 8 cycle rank 0 chains-beta 8 ring-missing []
+ member - chains 8 cycle rank 0 chains-beta 8 ring-missing []
+ member ['Y4'] chains 8 cycle rank 0 chains-beta 8 ring-missing []
+ member - chains 9 cycle rank 1 chains-beta 8 ring-missing [[13, 16]]
+ member ['X2'] chains 9 cycle rank 1 chains-beta 8 ring-missing [[13, 16]]
+3|V(K)|-|E(K)| = 8
+  X0 abacd dbabc bcdcd a
+  Y0 acdab bcdcd cabab d
+  X1 dabac cdbab dbcdc a
+  Y1 bacda dbcdc bcaba d
+  X2 cdaba bcdba cdbcd a
+  Y2 abacd cdbcd abcab d
+  X3 acdab abcdb dcdbc a
+  Y3 dabac dcdbc babca d
+  X4 bacda babcd cdcdb a
+  Y4 cdaba cdcdb ababc d
+ring/pentagon words from r_{-j}: X False Y False
+  (reading from r_{+j} instead: X True )
+ X0 ring-missing [[11, 16]] expected [11, 16]
+ X1 ring-missing [[12, 16]] expected [12, 16]
+ X2 ring-missing [[13, 16]] expected [13, 16]
+ X3 ring-missing [[14, 16]] expected [14, 16]
+ X4 ring-missing [[15, 16]] expected [15, 16]
+edges between degree-3 members 5
+after removing chords: 2-regular True single cycle length 20
+chords antipodal: True
+ X0* nbrs: ['X0', 'Y0*', 'Y4']
+ X1* nbrs: ['X1', 'Y0', 'Y1*']
+ X2* nbrs: ['X2', 'Y1', 'Y2*']
+ X3* nbrs: ['X3', 'Y2', 'Y3*']
+ X4* nbrs: ['X4', 'Y3', 'Y4*']
+all 20 labelled True
+printed 20-cycle is a cycle of the switch graph: True
+printed chords X_j X_j* are switch edges: True antipodal in printed cycle: True
+ Y0* agrees outside patch with ['Y0']
+ Y1* agrees outside patch with ['Y1']
+ Y2* agrees outside patch with ['Y2']
+ Y3* agrees outside patch with ['Y3']
+ Y4* agrees outside patch with ['Y4']
+order length 81 distinct 81 target length 80
+last vertex 15 lowest-label rule reproduces order: True every pick min degree: True
+no impasse before v: True all 80 coloured: True
+equals printed target: True
+target proper True bad True in class of X0 True
+colours seen by v at the end: ['B', 'G', 'R', 'Y']

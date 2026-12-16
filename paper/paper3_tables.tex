@@ -1,0 +1,446 @@
+\subsection{The 81-vertex example (Theorem~\ref{thm:B})}\label{app:81}
+\paragraph{Adjacency lists.} Vertex $x$, its degree, and its neighbours in the cyclic order of the
+embedding (one consistent orientation; reverse every list for the mirror image). Vertex~$0$ is~$v$;
+$1$--$5$ are $r_0,\dots,r_4$; $6$--$10$ are $p_0,\dots,p_4$; $11$--$15$ are $u_0,\dots,u_4$; $16$ is~$z$.
+{\small
+\begin{longtable}{>{\raggedleft}p{2.4em}@{\ \ }c@{\quad}p{0.78\textwidth}}
+\toprule $x$ & $\deg$ & neighbours in cyclic order\\ \midrule \endhead
+0 ($v$) & 5 & 1, 2, 3, 4, 5\\
+1 ($r_{0}$) & 5 & 0, 5, 76, 80, 2\\
+2 ($r_{1}$) & 7 & 0, 1, 80, 79, 72, 71, 3\\
+3 ($r_{2}$) & 9 & 0, 2, 71, 66, 63, 62, 61, 58, 4\\
+4 ($r_{3}$) & 6 & 0, 3, 58, 7, 8, 5\\
+5 ($r_{4}$) & 9 & 0, 4, 8, 48, 49, 50, 53, 76, 1\\
+6 ($p_{0}$) & 7 & 7, 30, 25, 19, 10, 11, 12\\
+7 ($p_{1}$) & 8 & 4, 58, 38, 30, 6, 12, 13, 8\\
+8 ($p_{2}$) & 7 & 4, 7, 13, 14, 9, 48, 5\\
+9 ($p_{3}$) & 10 & 8, 14, 15, 10, 17, 37, 42, 44, 46, 48\\
+10 ($p_{4}$) & 7 & 6, 19, 18, 17, 9, 15, 11\\
+11 ($u_{0}$) & 5 & 6, 10, 15, 16, 12\\
+12 ($u_{1}$) & 5 & 6, 11, 16, 13, 7\\
+13 ($u_{2}$) & 5 & 7, 12, 16, 14, 8\\
+14 ($u_{3}$) & 5 & 8, 13, 16, 15, 9\\
+15 ($u_{4}$) & 5 & 9, 14, 16, 11, 10\\
+16 ($z$) & 5 & 11, 15, 14, 13, 12\\
+17 & 8 & 9, 10, 18, 20, 24, 31, 35, 37\\
+18 & 5 & 10, 19, 21, 20, 17\\
+19 & 6 & 6, 25, 23, 21, 18, 10\\
+20 & 5 & 17, 18, 21, 22, 24\\
+21 & 5 & 18, 19, 23, 22, 20\\
+22 & 5 & 20, 21, 23, 26, 24\\
+23 & 6 & 19, 25, 27, 26, 22, 21\\
+24 & 6 & 17, 20, 22, 26, 28, 31\\
+25 & 6 & 6, 30, 29, 27, 23, 19\\
+26 & 5 & 22, 23, 27, 28, 24\\
+27 & 5 & 23, 25, 29, 28, 26\\
+28 & 6 & 24, 26, 27, 29, 32, 31\\
+29 & 6 & 25, 30, 33, 32, 28, 27\\
+30 & 6 & 6, 7, 38, 33, 29, 25\\
+31 & 7 & 17, 24, 28, 32, 34, 36, 35\\
+32 & 5 & 28, 29, 33, 34, 31\\
+33 & 6 & 29, 30, 38, 39, 34, 32\\
+34 & 6 & 31, 32, 33, 39, 41, 36\\
+35 & 5 & 17, 31, 36, 40, 37\\
+36 & 6 & 31, 34, 41, 43, 40, 35\\
+37 & 5 & 9, 17, 35, 40, 42\\
+38 & 7 & 7, 58, 59, 57, 39, 33, 30\\
+39 & 6 & 33, 38, 57, 56, 41, 34\\
+40 & 5 & 35, 36, 43, 42, 37\\
+41 & 8 & 34, 39, 56, 55, 52, 45, 43, 36\\
+42 & 5 & 9, 37, 40, 43, 44\\
+43 & 6 & 36, 41, 45, 44, 42, 40\\
+44 & 6 & 9, 42, 43, 45, 47, 46\\
+45 & 6 & 41, 52, 51, 47, 44, 43\\
+46 & 5 & 9, 44, 47, 49, 48\\
+47 & 6 & 44, 45, 51, 50, 49, 46\\
+48 & 5 & 5, 8, 9, 46, 49\\
+49 & 5 & 5, 48, 46, 47, 50\\
+50 & 5 & 5, 49, 47, 51, 53\\
+51 & 6 & 45, 52, 54, 53, 50, 47\\
+52 & 5 & 41, 55, 54, 51, 45\\
+53 & 6 & 5, 50, 51, 54, 74, 76\\
+54 & 7 & 51, 52, 55, 73, 75, 74, 53\\
+55 & 8 & 41, 56, 64, 67, 69, 73, 54, 52\\
+56 & 8 & 39, 57, 60, 62, 63, 64, 55, 41\\
+57 & 5 & 38, 59, 60, 56, 39\\
+58 & 6 & 3, 61, 59, 38, 7, 4\\
+59 & 5 & 38, 58, 61, 60, 57\\
+60 & 5 & 56, 57, 59, 61, 62\\
+61 & 5 & 3, 62, 60, 59, 58\\
+62 & 5 & 3, 63, 56, 60, 61\\
+63 & 6 & 3, 66, 65, 64, 56, 62\\
+64 & 5 & 55, 56, 63, 65, 67\\
+65 & 5 & 63, 66, 68, 67, 64\\
+66 & 6 & 3, 71, 70, 68, 65, 63\\
+67 & 5 & 55, 64, 65, 68, 69\\
+68 & 5 & 65, 66, 70, 69, 67\\
+69 & 6 & 55, 67, 68, 70, 72, 73\\
+70 & 5 & 66, 71, 72, 69, 68\\
+71 & 5 & 2, 72, 70, 66, 3\\
+72 & 7 & 2, 79, 78, 73, 69, 70, 71\\
+73 & 6 & 54, 55, 69, 72, 78, 75\\
+74 & 5 & 53, 54, 75, 77, 76\\
+75 & 5 & 54, 73, 78, 77, 74\\
+76 & 6 & 1, 5, 53, 74, 77, 80\\
+77 & 6 & 74, 75, 78, 79, 80, 76\\
+78 & 5 & 72, 79, 77, 75, 73\\
+79 & 5 & 2, 80, 77, 78, 72\\
+80 & 5 & 1, 76, 77, 79, 2\\
+\bottomrule
+\end{longtable}}
+
+\paragraph{The twenty colourings.} The class $\mathcal S_{81}$, members $t_0,\dots,t_{19}$ in the order
+of the $20$-cycle of the switch graph (\S\ref{sec:81}); colour names normalised by first occurrence along
+$1,2,\dots$ (so $r_0r_1=ab$); character $i$ (in blocks of ten) is the colour of vertex~$i$. The second column
+gives the names used in the data file and in \S\ref{sec:81}. These are the $20$ members of the list
+\lean{S} of \file{lean/Witness81.lean} (checked by the generating script), as a set: Lean lists them in another order.
+{\footnotesize
+\begin{longtable}{ll@{\quad}l}
+\toprule $k$ & name & colours of vertices $1,2,\dots,80$ in $t_k$\\ \midrule \endhead
+0 & $X_{0}$ & \texttt{abacddbabc bcdcdaadbb adccabdabc dcdacbdaba ccdabdccba dabcbdcdba cbcabddacb cdaadcbcad}\\
+1 & $Y_{0}$ & \texttt{abcaddbcbc badadcadbb cdaccbdaba dcdacbdcba ccdabdcaba dabcbdadbc abacbddacb adaadcbcad}\\
+2 & $X_{1}^*$ & \texttt{abcbddacbc abdadcadab cdbccadbab dcdacbdcba ccdabdcaba dabcbdadbc abacbddacb adaadcbcad}\\
+3 & $Y_{1}^*$ & \texttt{abcdbdacdc abdabcabad cbdccabdab bcdacdbcba ccbadbcada badcbdabdc abacbddacb adaadcbcad}\\
+4 & $X_{2}$ & \texttt{abcdcdabdc abdabcabad cbdccabdab bcdacdbcba ccbadbcada badcbdabdc abacbddacb adaadbcbad}\\
+5 & $Y_{2}$ & \texttt{abacdcdbcd abcabdabac dbcddabcab bdcadcbaba ddbacbdaca bacdbcdbca dbdabccadb dcaacbdbac}\\
+6 & $X_{3}^*$ & \texttt{abcadadbcd cbcabdabcc dbaddcbacb bdacdabcbc ddbacbdaca bacdbadbac dbdcbaacdb dcaacbdbac}\\
+7 & $Y_{3}^*$ & \texttt{abcbdadacd cbcbadbacc dabddcabcb adacdbacbc ddabcadbca bacdbadabc dbdcbaacdb dcaacbdbac}\\
+8 & $X_{4}$ & \texttt{abcdbabacd cdcdabbacc baddbcabcd adacdbacbc ddabcaddca bacdbadabc dbdcbaacdb dcaacdbdac}\\
+9 & $Y_{4}$ & \texttt{abcdcababd cdcdabcabb caddcbacbd adacdbacbc ddacbaddba cabdbadabc dbdcbaacdb dcaacdbdac}\\
+10 & $X_{0}^*$ & \texttt{abacddbabc acdcdbadbb adccabdabc dcdacbdaba ccdabdccba dabcbdcdba cbcabddacb cdaadcbcad}\\
+11 & $Y_{0}^*$ & \texttt{abcaddbcbc acdadbadbb cdaccbdaba dcdacbdcba ccdabdcaba dabcbdadbc abacbddacb adaadcbcad}\\
+12 & $X_{1}$ & \texttt{abcbddacbc acdadbadab cdbccadbab dcdacbdcba ccdabdcaba dabcbdadbc abacbddacb adaadcbcad}\\
+13 & $Y_{1}$ & \texttt{abcdbdacdc acbabdabad cbdccabdab bcdacdbcba ccbadbcada badcbdabdc abacbddacb adaadcbcad}\\
+14 & $X_{2}^*$ & \texttt{abcdcdabdc abcabdabad cbdccabdab bcdacdbcba ccbadbcada badcbdabdc abacbddacb adaadbcbad}\\
+15 & $Y_{2}^*$ & \texttt{abacdcdbcd abadbcabac dbcddabcab bdcadcbaba ddbacbdaca bacdbcdbca dbdabccadb dcaacbdbac}\\
+16 & $X_{3}$ & \texttt{abcadadbcd cbcdbaabcc dbaddcbacb bdacdabcbc ddbacbdaca bacdbadbac dbdcbaacdb dcaacbdbac}\\
+17 & $Y_{3}$ & \texttt{abcbdadacd cbcdbabacc dabddcabcb adacdbacbc ddabcadbca bacdbadabc dbdcbaacdb dcaacbdbac}\\
+18 & $X_{4}^*$ & \texttt{abcdbabacd cdcdbabacc baddbcabcd adacdbacbc ddabcaddca bacdbadabc dbdcbaacdb dcaacdbdac}\\
+19 & $Y_{4}^*$ & \texttt{abcdcababd bdcdcacabb caddcbacbd adacdbacbc ddacbaddba cabdbadabc dbdcbaacdb dcaacdbdac}\\
+\bottomrule
+\end{longtable}}
+
+\paragraph{The switch table.} For each member $t_k$ and each pair of colours: ``--'' if the pair
+subgraph is connected (switching it renames colours); otherwise it has exactly two components, and the entry
+is the member reached by switching either of them, with the size of the smaller one in parentheses. A
+circle marks the one pair subgraph that contains a cycle. The last columns give the total number of chains
+and the chain that misses the ring, with its cut length $|\delta_K(S)|$.
+\begin{center}\small
+\begin{tabular}{r@{\quad}cccccc@{\quad}cc}
+\toprule $k$ & $ab$ & $ac$ & $ad$ & $bc$ & $bd$ & $cd$ & chains & rim-missing chain (cut)\\ \midrule
+0 & $t_{10}$\,{\scriptsize(2)} & $t_{1}$\,{\scriptsize(18)} & $t_{19}$\,{\scriptsize(15)} & -- & -- & --$^{\circ}$ & 9 & $ab$: $\{11,16\}$ (8)\\
+1 & $t_{2}$\,{\scriptsize(10)} & $t_{0}$\,{\scriptsize(18)} & -- & -- & -- & -- & 8 & --\\
+2 & $t_{1}$\,{\scriptsize(10)} & -- & --$^{\circ}$ & $t_{12}$\,{\scriptsize(2)} & $t_{3}$\,{\scriptsize(18)} & -- & 9 & $bc$: $\{12,16\}$ (8)\\
+3 & -- & -- & -- & $t_{4}$\,{\scriptsize(5)} & $t_{2}$\,{\scriptsize(18)} & -- & 8 & --\\
+4 & --$^{\circ}$ & $t_{5}$\,{\scriptsize(9)} & -- & $t_{3}$\,{\scriptsize(5)} & -- & $t_{14}$\,{\scriptsize(2)} & 9 & $cd$: $\{13,16\}$ (8)\\
+5 & -- & $t_{6}$\,{\scriptsize(19)} & $t_{4}$\,{\scriptsize(9)} & -- & -- & -- & 8 & --\\
+6 & $t_{7}$\,{\scriptsize(19)} & $t_{5}$\,{\scriptsize(19)} & $t_{16}$\,{\scriptsize(2)} & --$^{\circ}$ & -- & -- & 9 & $ad$: $\{14,16\}$ (8)\\
+7 & $t_{6}$\,{\scriptsize(19)} & -- & -- & -- & $t_{8}$\,{\scriptsize(14)} & -- & 8 & --\\
+8 & $t_{18}$\,{\scriptsize(2)} & -- & -- & $t_{9}$\,{\scriptsize(15)} & $t_{7}$\,{\scriptsize(14)} & --$^{\circ}$ & 9 & $ab$: $\{15,16\}$ (8)\\
+9 & -- & $t_{10}$\,{\scriptsize(13)} & -- & $t_{8}$\,{\scriptsize(15)} & -- & -- & 8 & --\\
+10 & $t_{0}$\,{\scriptsize(2)} & $t_{11}$\,{\scriptsize(16)} & $t_{9}$\,{\scriptsize(13)} & -- & -- & --$^{\circ}$ & 9 & $ab$: $\{11,16\}$ (8)\\
+11 & $t_{12}$\,{\scriptsize(8)} & $t_{10}$\,{\scriptsize(16)} & -- & -- & -- & -- & 8 & --\\
+12 & $t_{11}$\,{\scriptsize(8)} & -- & --$^{\circ}$ & $t_{2}$\,{\scriptsize(2)} & $t_{13}$\,{\scriptsize(16)} & -- & 9 & $bc$: $\{12,16\}$ (8)\\
+13 & -- & -- & -- & $t_{14}$\,{\scriptsize(7)} & $t_{12}$\,{\scriptsize(16)} & -- & 8 & --\\
+14 & --$^{\circ}$ & $t_{15}$\,{\scriptsize(11)} & -- & $t_{13}$\,{\scriptsize(7)} & -- & $t_{4}$\,{\scriptsize(2)} & 9 & $cd$: $\{13,16\}$ (8)\\
+15 & -- & $t_{16}$\,{\scriptsize(17)} & $t_{14}$\,{\scriptsize(11)} & -- & -- & -- & 8 & --\\
+16 & $t_{17}$\,{\scriptsize(17)} & $t_{15}$\,{\scriptsize(17)} & $t_{6}$\,{\scriptsize(2)} & --$^{\circ}$ & -- & -- & 9 & $ad$: $\{14,16\}$ (8)\\
+17 & $t_{16}$\,{\scriptsize(17)} & -- & -- & -- & $t_{18}$\,{\scriptsize(12)} & -- & 8 & --\\
+18 & $t_{8}$\,{\scriptsize(2)} & -- & -- & $t_{19}$\,{\scriptsize(17)} & $t_{17}$\,{\scriptsize(12)} & --$^{\circ}$ & 9 & $ab$: $\{15,16\}$ (8)\\
+19 & -- & $t_{0}$\,{\scriptsize(15)} & -- & $t_{18}$\,{\scriptsize(17)} & -- & -- & 8 & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The smaller components.} For each of the $50$ disconnected (member, pair) entries, the smaller
+of its two components; the other component is the rest of the pair subgraph.
+{\footnotesize
+\begin{longtable}{r@{\quad}c@{\quad}c@{\quad}p{0.72\textwidth}}
+\toprule $k$ & pair & target & smaller component (vertex list)\\ \midrule \endhead
+0 & $ab$ & $t_{10}$ & 11, 16\\
+0 & $ac$ & $t_{1}$ & 3, 4, 8, 12, 14, 16, 21, 23, 25, 30, 38, 48, 57, 60, 61, 63, 64, 71\\
+0 & $ad$ & $t_{19}$ & 1, 5, 8, 13, 15, 16, 50, 51, 52, 72, 73, 74, 75, 79, 80\\
+1 & $ab$ & $t_{2}$ & 4, 7, 11, 12, 19, 23, 26, 28, 29, 30\\
+1 & $ac$ & $t_{0}$ & 3, 4, 8, 12, 14, 16, 21, 23, 25, 30, 38, 48, 57, 60, 61, 63, 64, 71\\
+2 & $ab$ & $t_{1}$ & 4, 7, 11, 12, 19, 23, 26, 28, 29, 30\\
+2 & $bc$ & $t_{12}$ & 12, 16\\
+2 & $bd$ & $t_{3}$ & 2, 6, 12, 13, 30, 33, 39, 55, 56, 62, 65, 66, 67, 70, 72, 75, 77, 80\\
+3 & $bc$ & $t_{4}$ & 5, 8, 76, 77, 78\\
+3 & $bd$ & $t_{2}$ & 2, 6, 12, 13, 30, 33, 39, 55, 56, 62, 65, 66, 67, 70, 72, 75, 77, 80\\
+4 & $ac$ & $t_{5}$ & 3, 7, 38, 57, 60, 61, 63, 64, 71\\
+4 & $bc$ & $t_{3}$ & 5, 8, 76, 77, 78\\
+4 & $cd$ & $t_{14}$ & 13, 16\\
+5 & $ac$ & $t_{6}$ & 1, 9, 13, 14, 17, 20, 44, 45, 48, 49, 50, 52, 53, 72, 73, 74, 75, 79, 80\\
+5 & $ad$ & $t_{4}$ & 3, 7, 38, 57, 60, 61, 63, 64, 71\\
+6 & $ab$ & $t_{7}$ & 4, 8, 14, 15, 17, 18, 22, 23, 27, 28, 31, 36, 37, 43, 44, 46, 48, 58, 59\\
+6 & $ac$ & $t_{5}$ & 1, 9, 13, 14, 17, 20, 44, 45, 48, 49, 50, 52, 53, 72, 73, 74, 75, 79, 80\\
+6 & $ad$ & $t_{16}$ & 14, 16\\
+7 & $ab$ & $t_{6}$ & 4, 8, 14, 15, 17, 18, 22, 23, 27, 28, 31, 36, 37, 43, 44, 46, 48, 58, 59\\
+7 & $bd$ & $t_{8}$ & 4, 5, 7, 12, 14, 16, 21, 23, 25, 30, 48, 76, 77, 78\\
+8 & $ab$ & $t_{18}$ & 15, 16\\
+8 & $bc$ & $t_{9}$ & 5, 9, 17, 19, 20, 21, 25, 26, 28, 29, 44, 45, 49, 51, 53\\
+8 & $bd$ & $t_{7}$ & 4, 5, 7, 12, 14, 16, 21, 23, 25, 30, 48, 76, 77, 78\\
+9 & $ac$ & $t_{10}$ & 1, 5, 8, 13, 50, 51, 52, 72, 73, 74, 75, 79, 80\\
+9 & $bc$ & $t_{8}$ & 5, 9, 17, 19, 20, 21, 25, 26, 28, 29, 44, 45, 49, 51, 53\\
+10 & $ab$ & $t_{0}$ & 11, 16\\
+10 & $ac$ & $t_{11}$ & 3, 4, 8, 14, 21, 23, 25, 30, 38, 48, 57, 60, 61, 63, 64, 71\\
+10 & $ad$ & $t_{9}$ & 1, 5, 8, 13, 50, 51, 52, 72, 73, 74, 75, 79, 80\\
+11 & $ab$ & $t_{12}$ & 4, 7, 19, 23, 26, 28, 29, 30\\
+11 & $ac$ & $t_{10}$ & 3, 4, 8, 14, 21, 23, 25, 30, 38, 48, 57, 60, 61, 63, 64, 71\\
+12 & $ab$ & $t_{11}$ & 4, 7, 19, 23, 26, 28, 29, 30\\
+12 & $bc$ & $t_{2}$ & 12, 16\\
+12 & $bd$ & $t_{13}$ & 2, 6, 30, 33, 39, 55, 56, 62, 65, 66, 67, 70, 72, 75, 77, 80\\
+13 & $bc$ & $t_{14}$ & 5, 8, 12, 13, 76, 77, 78\\
+13 & $bd$ & $t_{12}$ & 2, 6, 30, 33, 39, 55, 56, 62, 65, 66, 67, 70, 72, 75, 77, 80\\
+14 & $ac$ & $t_{15}$ & 3, 7, 13, 14, 38, 57, 60, 61, 63, 64, 71\\
+14 & $bc$ & $t_{13}$ & 5, 8, 12, 13, 76, 77, 78\\
+14 & $cd$ & $t_{4}$ & 13, 16\\
+15 & $ac$ & $t_{16}$ & 1, 9, 17, 20, 44, 45, 48, 49, 50, 52, 53, 72, 73, 74, 75, 79, 80\\
+15 & $ad$ & $t_{14}$ & 3, 7, 13, 14, 38, 57, 60, 61, 63, 64, 71\\
+16 & $ab$ & $t_{17}$ & 4, 8, 17, 18, 22, 23, 27, 28, 31, 36, 37, 43, 44, 46, 48, 58, 59\\
+16 & $ac$ & $t_{15}$ & 1, 9, 17, 20, 44, 45, 48, 49, 50, 52, 53, 72, 73, 74, 75, 79, 80\\
+16 & $ad$ & $t_{6}$ & 14, 16\\
+17 & $ab$ & $t_{16}$ & 4, 8, 17, 18, 22, 23, 27, 28, 31, 36, 37, 43, 44, 46, 48, 58, 59\\
+17 & $bd$ & $t_{18}$ & 4, 5, 7, 12, 21, 23, 25, 30, 48, 76, 77, 78\\
+18 & $ab$ & $t_{8}$ & 15, 16\\
+18 & $bc$ & $t_{19}$ & 5, 9, 11, 15, 17, 19, 20, 21, 25, 26, 28, 29, 44, 45, 49, 51, 53\\
+18 & $bd$ & $t_{17}$ & 4, 5, 7, 12, 21, 23, 25, 30, 48, 76, 77, 78\\
+19 & $ac$ & $t_{0}$ & 1, 5, 8, 13, 15, 16, 50, 51, 52, 72, 73, 74, 75, 79, 80\\
+19 & $bc$ & $t_{18}$ & 5, 9, 11, 15, 17, 19, 20, 21, 25, 26, 28, 29, 44, 45, 49, 51, 53\\
+\bottomrule
+\end{longtable}}
+
+\paragraph{The Kempe--Kittell certificate.} Removal order (vertex $0=v$ first; give the $i$-th vertex of the
+list the label~$i$): each listed vertex is the lowest-labelled vertex of degree at most~$5$ in the graph that
+remains, and also has minimum degree there. Re-inserting the vertices in the reverse order, each taking the first
+colour in the order $R,G,B,Y$ absent from its present neighbours, never meets four colours before~$v$ and gives
+the target colouring of $G_{81}-v$ below (character $i$ = colour of vertex~$i$), which lies in~$\mathcal S_{81}$
+(file \file{anc/certificate81_mindeg.txt}; replayed by \file{p3_tables.py}).
+{\footnotesize
+\begin{center}
+\begin{tabular}{l@{\quad}p{0.8\textwidth}}
+\toprule order & 0, 1, 80, 2, 79, 77, 76, 78, 74, 75, 53, 54, 73, 72, 71, 70, 69, 68, 67, 65, 66, 64, 55, 63, 52, 51, 50, 62, 3, 61, 60, 59, 57, 56, 58, 4, 5, 49, 47, 48, 46, 45, 44, 39, 38, 41, 43, 42, 40, 36, 35, 37, 34, 33, 32, 31, 28, 29, 30, 27, 26, 24, 25, 23, 22, 20, 21, 17, 18, 19, 7, 8, 13, 9, 14, 12, 16, 6, 10, 11, 15\\
+target & \texttt{GYBYRRGBYB GYRGRBGRGY BRYBBGRYGY RBRGBYRBYG BBRGYRBGYG RGYBYRGRYB GYGBYRRGBY GRGGRBYBGR}\\
+\bottomrule
+\end{tabular}
+\end{center}}
+
+\subsection{The 87-vertex example (Theorem~\ref{thm:A})}\label{app:87}
+\paragraph{Adjacency lists.} As above; vertex~$0$ is~$v$ and $1$--$5$ are $r_0,\dots,r_4$ in cyclic order.
+The data file (SHA-256 \texttt{72bdd75795b79ce9a1f96b30ae737359\allowbreak a1e7b68111fcac3a3b1802202e5c3c34}) lists only the edges and one colouring;
+the cyclic orders are computed from the links. The twenty colourings below are the list \lean{S}
+of \file{lean/Witness87.lean} (checked by the generating script), as a set: Lean lists them in another order.
+{\small
+\begin{longtable}{>{\raggedleft}p{2.4em}@{\ \ }c@{\quad}p{0.78\textwidth}}
+\toprule $x$ & $\deg$ & neighbours in cyclic order\\ \midrule \endhead
+0 ($v$) & 5 & 1, 2, 3, 4, 5\\
+1 ($r_{0}$) & 5 & 0, 5, 75, 79, 2\\
+2 ($r_{1}$) & 7 & 0, 1, 79, 78, 71, 70, 3\\
+3 ($r_{2}$) & 9 & 0, 2, 70, 65, 62, 61, 60, 57, 4\\
+4 ($r_{3}$) & 6 & 0, 3, 57, 7, 8, 5\\
+5 ($r_{4}$) & 9 & 0, 4, 8, 47, 48, 49, 52, 75, 1\\
+6 & 7 & 7, 29, 24, 18, 10, 11, 12\\
+7 & 8 & 4, 57, 37, 29, 6, 12, 13, 8\\
+8 & 7 & 4, 7, 13, 14, 9, 47, 5\\
+9 & 10 & 8, 14, 15, 80, 85, 36, 41, 43, 45, 47\\
+10 & 7 & 6, 18, 17, 86, 83, 15, 11\\
+11 & 5 & 6, 10, 15, 16, 12\\
+12 & 5 & 6, 11, 16, 13, 7\\
+13 & 5 & 7, 12, 16, 14, 8\\
+14 & 5 & 8, 13, 16, 15, 9\\
+15 & 8 & 9, 14, 16, 11, 10, 83, 84, 80\\
+16 & 5 & 11, 15, 14, 13, 12\\
+17 & 5 & 10, 18, 20, 19, 86\\
+18 & 6 & 6, 24, 22, 20, 17, 10\\
+19 & 5 & 17, 20, 21, 23, 86\\
+20 & 5 & 17, 18, 22, 21, 19\\
+21 & 5 & 19, 20, 22, 25, 23\\
+22 & 6 & 18, 24, 26, 25, 21, 20\\
+23 & 6 & 19, 21, 25, 27, 30, 86\\
+24 & 6 & 6, 29, 28, 26, 22, 18\\
+25 & 5 & 21, 22, 26, 27, 23\\
+26 & 5 & 22, 24, 28, 27, 25\\
+27 & 6 & 23, 25, 26, 28, 31, 30\\
+28 & 6 & 24, 29, 32, 31, 27, 26\\
+29 & 6 & 6, 7, 37, 32, 28, 24\\
+30 & 10 & 23, 27, 31, 33, 35, 34, 85, 81, 82, 86\\
+31 & 5 & 27, 28, 32, 33, 30\\
+32 & 6 & 28, 29, 37, 38, 33, 31\\
+33 & 6 & 30, 31, 32, 38, 40, 35\\
+34 & 5 & 30, 35, 39, 36, 85\\
+35 & 6 & 30, 33, 40, 42, 39, 34\\
+36 & 5 & 9, 85, 34, 39, 41\\
+37 & 7 & 7, 57, 58, 56, 38, 32, 29\\
+38 & 6 & 32, 37, 56, 55, 40, 33\\
+39 & 5 & 34, 35, 42, 41, 36\\
+40 & 8 & 33, 38, 55, 54, 51, 44, 42, 35\\
+41 & 5 & 9, 36, 39, 42, 43\\
+42 & 6 & 35, 40, 44, 43, 41, 39\\
+43 & 6 & 9, 41, 42, 44, 46, 45\\
+44 & 6 & 40, 51, 50, 46, 43, 42\\
+45 & 5 & 9, 43, 46, 48, 47\\
+46 & 6 & 43, 44, 50, 49, 48, 45\\
+47 & 5 & 5, 8, 9, 45, 48\\
+48 & 5 & 5, 47, 45, 46, 49\\
+49 & 5 & 5, 48, 46, 50, 52\\
+50 & 6 & 44, 51, 53, 52, 49, 46\\
+51 & 5 & 40, 54, 53, 50, 44\\
+52 & 6 & 5, 49, 50, 53, 73, 75\\
+53 & 7 & 50, 51, 54, 72, 74, 73, 52\\
+54 & 8 & 40, 55, 63, 66, 68, 72, 53, 51\\
+55 & 8 & 38, 56, 59, 61, 62, 63, 54, 40\\
+56 & 5 & 37, 58, 59, 55, 38\\
+57 & 6 & 3, 60, 58, 37, 7, 4\\
+58 & 5 & 37, 57, 60, 59, 56\\
+59 & 5 & 55, 56, 58, 60, 61\\
+60 & 5 & 3, 61, 59, 58, 57\\
+61 & 5 & 3, 62, 55, 59, 60\\
+62 & 6 & 3, 65, 64, 63, 55, 61\\
+63 & 5 & 54, 55, 62, 64, 66\\
+64 & 5 & 62, 65, 67, 66, 63\\
+65 & 6 & 3, 70, 69, 67, 64, 62\\
+66 & 5 & 54, 63, 64, 67, 68\\
+67 & 5 & 64, 65, 69, 68, 66\\
+68 & 6 & 54, 66, 67, 69, 71, 72\\
+69 & 5 & 65, 70, 71, 68, 67\\
+70 & 5 & 2, 71, 69, 65, 3\\
+71 & 7 & 2, 78, 77, 72, 68, 69, 70\\
+72 & 6 & 53, 54, 68, 71, 77, 74\\
+73 & 5 & 52, 53, 74, 76, 75\\
+74 & 5 & 53, 72, 77, 76, 73\\
+75 & 6 & 1, 5, 52, 73, 76, 79\\
+76 & 6 & 73, 74, 77, 78, 79, 75\\
+77 & 5 & 71, 78, 76, 74, 72\\
+78 & 5 & 2, 79, 76, 77, 71\\
+79 & 5 & 1, 75, 76, 78, 2\\
+80 & 5 & 9, 15, 84, 81, 85\\
+81 & 5 & 30, 85, 80, 84, 82\\
+82 & 5 & 30, 81, 84, 83, 86\\
+83 & 5 & 10, 86, 82, 84, 15\\
+84 & 5 & 15, 83, 82, 81, 80\\
+85 & 6 & 9, 80, 81, 30, 34, 36\\
+86 & 7 & 10, 17, 19, 23, 30, 82, 83\\
+\bottomrule
+\end{longtable}}
+
+\paragraph{The twenty colourings.} The class $\mathcal S_{87}$ of the colouring in the data file, which is
+$t_{0}$; members in the order of the $20$-cycle of the switch graph (direction fixed by the generating script),
+colour names normalised as above.
+{\footnotesize
+\begin{longtable}{l@{\quad}l}
+\toprule $k$ & colours of vertices $1,2,\dots,86$ in $t_k$\\ \midrule \endhead
+0 & \texttt{abacddbabc bcdcdadbba dccabdabcd cdacbdabac cdabdccbad abcbdcdbac bcabddacbc daadcbcadc bcbaaa}\\
+1 & \texttt{abcaddbcbc badadcdbbc daccbdabad cdacbdcbac cdabdcabad abcbdadbca bacbddacba daadcbcadc bcbaaa}\\
+2 & \texttt{abcbddacbc abdadcdabc dbccadbabd cdacbdcbac cdabdcabad abcbdadbca bacbddacba daadcbcadc bcbaaa}\\
+3 & \texttt{abcdbdacdc abdabcbadc bdccabdabb cdacdbcbac cbadbcadab adcbdabdca bacbddacba daadcbcadc dcdaaa}\\
+4 & \texttt{abcdcdabdc abdabcbadc bdccabdabb cdacdbcbac cbadbcadab adcbdabdca bacbddacba daadbcbadc dcdaaa}\\
+5 & \texttt{abacdcdbcd abcabdbacd bcddabcabb dcadcbabad dbacbdacab acdbcdbcad bdabccadbd caacbdbacd cdcaaa}\\
+6 & \texttt{abcadadbcd cbcabdbccd baddcbacbb dacdabcbcd dbacbdacab acdbadbacd bdcbaacdbd caacbdbacd cdcaaa}\\
+7 & \texttt{abcbdadacd cbcbadaccd abddcabcba dacdbacbcd dabcadbcab acdbadabcd bdcbaacdbd caacbdbacd cdcbbb}\\
+8 & \texttt{abcdbabacd cdcdabaccb addbcabcda dacdbacbcd dabcaddcab acdbadabcd bdcbaacdbd caacdbdacd cdcbbb}\\
+9 & \texttt{abcdcababd cdcdababbc addcbacbda dacdbacbcd dacbaddbac abdbadabcd bdcbaacdbd caacdbdacd bdbccc}\\
+10 & \texttt{abacddbabc acdcdbdbba dccabdabcd cdacbdabac cdabdccbad abcbdcdbac bcabddacbc daadcbcadc bcbaaa}\\
+11 & \texttt{abcaddbcbc acdadbdbbc daccbdabad cdacbdcbac cdabdcabad abcbdadbca bacbddacba daadcbcadc bcbaaa}\\
+12 & \texttt{abcbddacbc acdadbdabc dbccadbabd cdacbdcbac cdabdcabad abcbdadbca bacbddacba daadcbcadc bcbaaa}\\
+13 & \texttt{abcdbdacdc acbabdbadc bdccabdabb cdacdbcbac cbadbcadab adcbdabdca bacbddacba daadcbcadc dcdaaa}\\
+14 & \texttt{abcdcdabdc abcabdbadc bdccabdabb cdacdbcbac cbadbcadab adcbdabdca bacbddacba daadbcbadc dcdaaa}\\
+15 & \texttt{abacdcdbcd abadbcbacd bcddabcabb dcadcbabad dbacbdacab acdbcdbcad bdabccadbd caacbdbacd cdcaaa}\\
+16 & \texttt{abcadadbcd cbcdbabccd baddcbacbb dacdabcbcd dbacbdacab acdbadbacd bdcbaacdbd caacbdbacd cdcaaa}\\
+17 & \texttt{abcbdadacd cbcdbaaccd abddcabcba dacdbacbcd dabcadbcab acdbadabcd bdcbaacdbd caacbdbacd cdcabb}\\
+18 & \texttt{abcdbabacd cdcdbaaccb addbcabcda dacdbacbcd dabcaddcab acdbadabcd bdcbaacdbd caacdbdacd cdcabb}\\
+19 & \texttt{abcdcababd bdcdcaabbc addcbacbda dacdbacbcd dacbaddbac abdbadabcd bdcbaacdbd caacdbdacd bdbacc}\\
+\bottomrule
+\end{longtable}}
+
+\paragraph{The switch table.} As for the $81$-vertex example.
+\begin{center}\small
+\begin{tabular}{r@{\quad}cccccc@{\quad}cc}
+\toprule $k$ & $ab$ & $ac$ & $ad$ & $bc$ & $bd$ & $cd$ & chains & rim-missing chain (cut)\\ \midrule
+0 & $t_{10}$\,{\scriptsize(2)} & $t_{1}$\,{\scriptsize(18)} & $t_{19}$\,{\scriptsize(16)} & -- & -- & --$^{\circ}$ & 9 & $ab$: $\{11,16\}$ (8)\\
+1 & $t_{2}$\,{\scriptsize(10)} & $t_{0}$\,{\scriptsize(18)} & -- & -- & -- & -- & 8 & --\\
+2 & $t_{1}$\,{\scriptsize(10)} & -- & --$^{\circ}$ & $t_{12}$\,{\scriptsize(2)} & $t_{3}$\,{\scriptsize(18)} & -- & 9 & $bc$: $\{12,16\}$ (8)\\
+3 & -- & -- & -- & $t_{4}$\,{\scriptsize(5)} & $t_{2}$\,{\scriptsize(18)} & -- & 8 & --\\
+4 & --$^{\circ}$ & $t_{5}$\,{\scriptsize(9)} & -- & $t_{3}$\,{\scriptsize(5)} & -- & $t_{14}$\,{\scriptsize(2)} & 9 & $cd$: $\{13,16\}$ (8)\\
+5 & -- & $t_{6}$\,{\scriptsize(21)} & $t_{4}$\,{\scriptsize(9)} & -- & -- & -- & 8 & --\\
+6 & $t_{7}$\,{\scriptsize(21)} & $t_{5}$\,{\scriptsize(21)} & $t_{16}$\,{\scriptsize(2)} & --$^{\circ}$ & -- & -- & 9 & $ad$: $\{14,16\}$ (8)\\
+7 & $t_{6}$\,{\scriptsize(21)} & -- & -- & -- & $t_{8}$\,{\scriptsize(14)} & -- & 8 & --\\
+8 & $t_{18}$\,{\scriptsize(3)} & -- & -- & $t_{9}$\,{\scriptsize(19)} & $t_{7}$\,{\scriptsize(14)} & --$^{\circ}$ & 9 & $ab$: $\{15,16,84\}$ (14)\\
+9 & -- & $t_{10}$\,{\scriptsize(13)} & -- & $t_{8}$\,{\scriptsize(19)} & -- & -- & 8 & --\\
+10 & $t_{0}$\,{\scriptsize(2)} & $t_{11}$\,{\scriptsize(16)} & $t_{9}$\,{\scriptsize(13)} & -- & -- & --$^{\circ}$ & 9 & $ab$: $\{11,16\}$ (8)\\
+11 & $t_{12}$\,{\scriptsize(8)} & $t_{10}$\,{\scriptsize(16)} & -- & -- & -- & -- & 8 & --\\
+12 & $t_{11}$\,{\scriptsize(8)} & -- & --$^{\circ}$ & $t_{2}$\,{\scriptsize(2)} & $t_{13}$\,{\scriptsize(16)} & -- & 9 & $bc$: $\{12,16\}$ (8)\\
+13 & -- & -- & -- & $t_{14}$\,{\scriptsize(7)} & $t_{12}$\,{\scriptsize(16)} & -- & 8 & --\\
+14 & --$^{\circ}$ & $t_{15}$\,{\scriptsize(11)} & -- & $t_{13}$\,{\scriptsize(7)} & -- & $t_{4}$\,{\scriptsize(2)} & 9 & $cd$: $\{13,16\}$ (8)\\
+15 & -- & $t_{16}$\,{\scriptsize(21)} & $t_{14}$\,{\scriptsize(11)} & -- & -- & -- & 8 & --\\
+16 & $t_{17}$\,{\scriptsize(18)} & $t_{15}$\,{\scriptsize(21)} & $t_{6}$\,{\scriptsize(2)} & --$^{\circ}$ & -- & -- & 9 & $ad$: $\{14,16\}$ (8)\\
+17 & $t_{16}$\,{\scriptsize(18)} & -- & -- & -- & $t_{18}$\,{\scriptsize(12)} & -- & 8 & --\\
+18 & $t_{8}$\,{\scriptsize(3)} & -- & -- & $t_{19}$\,{\scriptsize(20)} & $t_{17}$\,{\scriptsize(12)} & --$^{\circ}$ & 9 & $ab$: $\{15,16,84\}$ (14)\\
+19 & -- & $t_{0}$\,{\scriptsize(16)} & -- & $t_{18}$\,{\scriptsize(20)} & -- & -- & 8 & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The Kempe--Kittell certificate.} Removal order (vertex $0=v$ first; give the $i$-th vertex of the
+list the label~$i$): each listed vertex is the lowest-labelled vertex of degree at most~$5$ in the graph that
+remains, and also has minimum degree there. Re-inserting the vertices in the reverse order, each taking the first
+colour in the order $R,G,B,Y$ absent from its present neighbours, never meets four colours before~$v$ and gives
+the target colouring of $G_{87}-v$ below (character $i$ = colour of vertex~$i$), which lies in~$\mathcal S_{87}$
+(file \file{anc/certificate87_mindeg.txt}; replayed by \file{p3_tables.py}).
+{\footnotesize
+\begin{center}
+\begin{tabular}{l@{\quad}p{0.8\textwidth}}
+\toprule order & 0, 1, 79, 75, 2, 78, 76, 77, 73, 74, 52, 53, 72, 71, 70, 69, 68, 67, 65, 64, 66, 63, 62, 54, 51, 50, 49, 48, 46, 44, 5, 47, 45, 43, 61, 3, 4, 60, 59, 58, 57, 56, 55, 8, 38, 37, 40, 42, 41, 39, 35, 34, 36, 33, 32, 31, 9, 85, 80, 81, 84, 82, 83, 14, 15, 16, 13, 30, 12, 11, 7, 29, 28, 27, 26, 25, 23, 24, 6, 22, 21, 19, 20, 86, 10, 18, 17\\
+target & \texttt{GYBYRRGBYB GBRGRYRGYB RYBBGRYGYR BRGBYRBYGB BRGYRBGYGR GYBYRGRYBG YGBYRRGBYG RGGRBYBGRB YBYGGG}\\
+\bottomrule
+\end{tabular}
+\end{center}}
+
+\subsection{A verifier}\label{app:verifier}
+The program \file{pi_verify.py} (standard library, Python~$\ge3.8$; 256 lines) is one of the ancillary
+files, folder \file{anc/} of the repository~\cite{Repo} at \repocommit; its SHA-256, as in \file{anc/SHA256SUMS}, is
+\texttt{29fc2e7f\allowbreak 439017dd\allowbreak 349bb0e3\allowbreak fa60af69\allowbreak 503cafa4\allowbreak 38d4d3bc\allowbreak 03d46d69\allowbreak 5b4a5a16}. It is not printed here; it does the following, which is enough to
+implement the same checks independently.
+\begin{enumerate}
+\item \emph{Input.} A witness file of records, one per line: one line \texttt{V $n$}; one line \texttt{E $x$ $y$}
+per edge; one or more lines \texttt{C $t$ $\mathit{name}$ $s$}, each a colouring of $G-v$, where character $i$ of
+$s$ is the colour of vertex~$i$ ($i=1,\dots,n-1$) and the field $t$ is not used. Blank lines and lines beginning
+with \texttt{\#} are ignored. The deleted vertex is $v=0$.
+\item \emph{Well-formed input} (otherwise exit code~$2$): exactly one \texttt{V} line, with $n\ge4$; no other
+record types; no loop and no repeated edge; every vertex in $\{0,\dots,n-1\}$ and every such vertex on an edge;
+at least one colouring; every colouring a string of length $n-1$ over \texttt{a}, \texttt{b}, \texttt{c},
+\texttt{d}, so that no stray character can act as a fifth colour.
+\item $|E|=3n-6$.
+\item The ends of every edge have exactly two common neighbours, and for every vertex $x$ the link $G[N(x)]$ has
+at least three vertices, each with exactly two neighbours in it, and is connected (one cycle): a closed surface.
+\item $G$ is connected, and $n-|E|+F=2$, where $F$ is the number of triangles: the sphere
+(\S\ref{sec:lean}).
+\item $\deg v=5$; the ring is $N(v)$.
+\item Every listed colouring is proper on $G-v$; if one is not, exit code~$1$ before the class is computed.
+\item \emph{The class.} Colourings of $G-v$ are taken up to colour names (normalised by first occurrence along
+$1,\dots,n-1$). From the first listed colouring, breadth-first search over single Kempe changes: for each of the six
+pairs of colours and each connected component of the subgraph of $G-v$ induced by those two colours, exchange the
+two colours on that component and normalise. The class is the set of colourings reached when the search stops
+with nothing new; if it reaches the size limit (default $200{,}000$, option \texttt{-{}-limit}) first, print
+\texttt{INCONCLUSIVE} and exit with code~$3$.
+\item Every member of the class is proper and bad (four colours on $N(v)$); every listed colouring lies in the
+class; with \texttt{-{}-expect $N$}, the class has exactly $N$ members.
+\item \texttt{-{}-conn}: for every vertex set $S$ with $1\le|S|\le4$, $G-S$ is connected.
+\item \texttt{-{}-i6c}: the local tests of Lemma~\ref{lem:tests}: $n\ge7$, every edge in exactly two
+triangles, no induced $4$-cycle, and for every induced $5$-cycle some vertex off it adjacent to all five.
+\item \texttt{-{}-switchgraph}: the graph on the class joining two members that differ by one Kempe change
+which is not a renaming must be connected (its size, edges and, if one is found, a Hamiltonian cycle through the
+first listed colouring and the chords are printed for information).
+\item \texttt{-{}-full4col} \emph{file}: the file has one line \texttt{F $s$} (and optionally \texttt{V $n$} with
+the same $n$), $s$ a string of length $n$ over \texttt{a}--\texttt{d}, and $s$ is a proper colouring of all of~$G$
+(a positive control: $G$ is $4$-colourable); a malformed file gives exit code~$2$.
+\item \emph{Output.} Every failed check prints \texttt{FAIL:} and the reason on the error stream; at the end the
+exit code is $1$ if any check failed. Only if every check passes does it print the final line
+\texttt{ALL CHECKS PASSED} and exit with code~$0$.
+\end{enumerate}
+The controls of
+\file{anc/pi_verify_controls.py} run it on nine corrupted copies of the data (a colour digit \texttt{4} or
+\texttt{0} in place of a letter, code~$2$; one vertex recoloured so that the colouring is improper, $1$; one
+edge removed, $1$; one edge repeated, $2$; a colouring one character short, $2$; a class limit of~$5$, $3$; a
+wrong expected class size, $1$; an improper full colouring, $1$) and on the unchanged data ($0$).
+The adjacency lists and colourings printed in Appendices~\ref{app:81} and~\ref{app:87} suffice to re-implement
+these checks independently of the ancillary files, as an independent review did.

@@ -1,0 +1,20 @@
+t0 ['cd b1=1 cycle [6, 10, 12, 13, 14, 15] enclosed [11, 16] ring==cycle True']
+t1 all forests
+t2 ['ad b1=1 cycle [6, 7, 11, 13, 14, 15] enclosed [12, 16] ring==cycle True']
+t3 all forests
+t4 ['ab b1=1 cycle [7, 8, 11, 12, 14, 15] enclosed [13, 16] ring==cycle True']
+t5 all forests
+t6 ['bc b1=1 cycle [8, 9, 11, 12, 13, 15] enclosed [14, 16] ring==cycle True']
+t7 all forests
+t8 ['cd b1=1 cycle [9, 10, 11, 12, 13, 14] enclosed [15, 16] ring==cycle True']
+t9 all forests
+t10 ['cd b1=1 cycle [6, 10, 12, 13, 14, 15] enclosed [11, 16] ring==cycle True']
+t11 all forests
+t12 ['ad b1=1 cycle [6, 7, 11, 13, 14, 15] enclosed [12, 16] ring==cycle True']
+t13 all forests
+t14 ['ab b1=1 cycle [7, 8, 11, 12, 14, 15] enclosed [13, 16] ring==cycle True']
+t15 all forests
+t16 ['bc b1=1 cycle [8, 9, 11, 12, 13, 15] enclosed [14, 16] ring==cycle True']
+t17 all forests
+t18 ['cd b1=1 cycle [9, 10, 11, 12, 13, 14] enclosed [15, 16] ring==cycle True']
+t19 all forests

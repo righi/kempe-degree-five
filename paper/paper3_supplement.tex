@@ -1,0 +1,349 @@
+\documentclass[11pt]{article}
+\input{common_preamble}
+\usepackage{graphicx}
+\usepackage{tikz}
+
+\newcommand{\paperauthors}{Michael Amor Righi}
+\newcommand{\repourl}{\texttt{https://github.com/righi/kempe-degree-five}}
+\newcommand{\repocommit}{tag \texttt{v1}}
+\newcommand{\PI}{Paper~I}
+\makeatletter\newcommand{\settabletype}{\def\@captype{table}}\makeatother
+\newcommand{\statusline}[1]{\par\vspace{-0.4\topsep}\noindent{\small\itshape #1}\par\medskip}
+
+\newcommand{\col}[1]{\mathsf{#1}}
+
+\expandafter\def\csname pref@app:81\endcsname{B.1}
+\expandafter\def\csname pref@app:87\endcsname{B.2}
+\expandafter\def\csname pref@app:family\endcsname{C}
+\expandafter\def\csname pref@app:further\endcsname{F}
+\expandafter\def\csname pref@app:hand\endcsname{A}
+\expandafter\def\csname pref@app:kkfamily\endcsname{C.1}
+\expandafter\def\csname pref@app:kksources\endcsname{D}
+\expandafter\def\csname pref@app:related\endcsname{E}
+\expandafter\def\csname pref@app:tables\endcsname{B}
+\expandafter\def\csname pref@app:verifier\endcsname{B.3}
+\expandafter\def\csname pref@cor:anydegree\endcsname{5.3}
+\expandafter\def\csname pref@cor:kittell\endcsname{1.3}
+\expandafter\def\csname pref@cor:tilley\endcsname{1.2}
+\expandafter\def\csname pref@cor:xb\endcsname{6.5}
+\expandafter\def\csname pref@fig:cycle\endcsname{2}
+\expandafter\def\csname pref@fig:g87\endcsname{5}
+\expandafter\def\csname pref@fig:kempe\endcsname{1}
+\expandafter\def\csname pref@fig:patch\endcsname{3}
+\expandafter\def\csname pref@fig:replacement\endcsname{4}
+\expandafter\def\csname pref@fig:witness\endcsname{6}
+\expandafter\def\csname pref@lem:L1\endcsname{2.3}
+\expandafter\def\csname pref@lem:L2\endcsname{2.4}
+\expandafter\def\csname pref@lem:cells\endcsname{C.4}
+\expandafter\def\csname pref@lem:compress\endcsname{C.5}
+\expandafter\def\csname pref@lem:contacts\endcsname{C.1}
+\expandafter\def\csname pref@lem:cuts\endcsname{2.5}
+\expandafter\def\csname pref@lem:euler\endcsname{2.2}
+\expandafter\def\csname pref@lem:step\endcsname{C.2}
+\expandafter\def\csname pref@lem:tests\endcsname{3.3}
+\expandafter\def\csname pref@lem:tree\endcsname{2.6}
+\expandafter\def\csname pref@prop:87\endcsname{3.4}
+\expandafter\def\csname pref@prop:class\endcsname{4.2}
+\expandafter\def\csname pref@prop:graph\endcsname{3.1}
+\expandafter\def\csname pref@prop:kittell\endcsname{6.2}
+\expandafter\def\csname pref@prop:persist\endcsname{5.2}
+\expandafter\def\csname pref@prop:ring\endcsname{4.1}
+\expandafter\def\csname pref@rem:137\endcsname{F.3}
+\expandafter\def\csname pref@rem:67\endcsname{F.2}
+\expandafter\def\csname pref@rem:99\endcsname{F.1}
+\expandafter\def\csname pref@rem:locking\endcsname{F.4}
+\expandafter\def\csname pref@rem:readings\endcsname{6.1}
+\expandafter\def\csname pref@rem:tilley\endcsname{2.1}
+\expandafter\def\csname pref@sec:81\endcsname{3.1}
+\expandafter\def\csname pref@sec:87\endcsname{3.2}
+\expandafter\def\csname pref@sec:check\endcsname{8}
+\expandafter\def\csname pref@sec:conventions\endcsname{D}
+\expandafter\def\csname pref@sec:defs\endcsname{2}
+\expandafter\def\csname pref@sec:degrees\endcsname{5.1}
+\expandafter\def\csname pref@sec:errera\endcsname{D}
+\expandafter\def\csname pref@sec:examples\endcsname{3}
+\expandafter\def\csname pref@sec:further\endcsname{5}
+\expandafter\def\csname pref@sec:intro\endcsname{1}
+\expandafter\def\csname pref@sec:kittell\endcsname{6.1}
+\expandafter\def\csname pref@sec:kk\endcsname{6}
+\expandafter\def\csname pref@sec:kkalg\endcsname{6.2}
+\expandafter\def\csname pref@sec:lean\endcsname{B.4}
+\expandafter\def\csname pref@sec:open\endcsname{7}
+\expandafter\def\csname pref@sec:related\endcsname{1.1}
+\expandafter\def\csname pref@sec:shape\endcsname{G}
+\expandafter\def\csname pref@sec:stuck\endcsname{4}
+\expandafter\def\csname pref@tab:notation\endcsname{1}
+\expandafter\def\csname pref@thm:A\endcsname{1.1}
+\expandafter\def\csname pref@thm:B\endcsname{3.2}
+\expandafter\def\csname pref@thm:fami6c\endcsname{C.6}
+\expandafter\def\csname pref@thm:familyall\endcsname{5.1}
+\expandafter\def\csname pref@thm:famkempe\endcsname{C.3}
+\expandafter\def\csname pref@thm:kk\endcsname{6.3}
+\expandafter\def\csname pref@thm:kkfamily\endcsname{6.4}
+\expandafter\def\csname pref@thm:main\endcsname{3.2}
+\makeatletter
+\newcommand{\pref}[1]{\@ifundefined{pref@#1}{\PackageError{pref}{paper label #1 unknown}{}}{\csname pref@#1\endcsname}}
+\makeatother
+
+\title{Verification supplement to: A planar triangulation in which Kempe changes cannot always free a vertex of degree five}
+\author{\paperauthors}
+\date{15 December 2026\\[3pt] {\small Paper: doi:\,\texttt{10.5281/zenodo.25268019}}}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\section{Summary}\label{sec:summary}
+
+This supplement records how the statements of the paper ``A planar triangulation in which Kempe changes cannot always free a vertex of degree five'' were checked: by the Lean~4 kernel, by separately written programs, or by proof in the paper. Theorem, proposition, lemma, corollary, remark, figure and appendix numbers refer to the paper, except those of \S\ref{sec:removed}; ``paper~\S$n$'' is a section of the paper, and ``\S$n$'' alone is a section of this supplement.
+
+\paragraph{What the paper claims.} The paper constructs an internally $6$-connected planar triangulation $G$ on $87$ vertices with a vertex $v$ of degree~$5$ and a $4$-colouring of $G-v$ from which no sequence of Kempe changes frees a colour at~$v$ (Theorem~\pref{thm:A}). Up to colour names, Kempe changes reach exactly $20$ colourings, linked by single changes in a $20$-cycle with five chords, and each uses all four colours on the neighbours of~$v$. Hence $v$ is not D-resolvable (some colouring of $G-v$ cannot be turned by Kempe changes into one that extends to~$v$), contrary to a conjecture, a remark and a hypothesis of Tilley (2017): that every vertex of a planar graph is D-resolvable, that vertices of degree~$5$ are, and that every vertex of an internally $6$-connected triangulation is (Corollary~\pref{cor:tilley}). $G$ is a map of the kind Kittell (1935) reported he had failed to find, one on which all operations of his impasse group are possible (Corollary~\pref{cor:kittell}), and the Kempe--Kittell algorithm without its restart step can run forever, on each graph of an infinite family (Theorems~\pref{thm:familyall}, \pref{thm:kk} and~\pref{thm:kkfamily}). The examples are $4$-colourable and do not bear on the Four Colour Theorem.
+
+\paragraph{Claims and how they are verified.} In short form (Table~\ref{tab:status} in \S\ref{sec:brief} gives the full basis of each statement):
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.53\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+claim & how verified & where\\
+\midrule
+Thm.~\pref{thm:A}, Prop.~\pref{prop:87} ($G_{87}$) & Lean: finite conditions (counts, links, short separating cycles), closure, single class, badness; on paper: these give a $5$-connected, internally $6$-connected sphere triangulation; computed (several programs) & \S\S\ref{sec:brief}--\ref{sec:lean}, \ref{sec:check}; paper App.~\pref{sec:lean}\\
+Thm.~\pref{thm:main} ($G_{81}$) & (1) Lean (finite conditions) and computed; (2) Lean and App.~\pref{app:hand}; (3) Lean, App.~\pref{app:hand}, seven programs; former part (4) (\S\ref{sec:removed}) computed & \S\S\ref{sec:brief}--\ref{sec:lean}\\
+Props.~\pref{prop:graph}, \pref{prop:ring}, \pref{prop:class} & computed, several programs & \S\ref{sec:verify}\\
+Lemmas, Remark~\pref{rem:tilley}, Cors.~\pref{cor:tilley}, \pref{cor:kittell} & proved in the paper, given their premises & \S\ref{sec:brief}\\
+Prop.~\ref{sprop:family}; Thm.~\pref{thm:familyall} & computed by our own implementation of the construction; proved in App.~\pref{app:family}, given Thm.~\pref{thm:main}, the pattern of $\mathcal S_{81}$ (computed) and $k\le17$ (computed, two programs) & \S\S\ref{sec:brief}, \ref{sec:verify}\\
+Prop.~\pref{prop:persist}, Cor.~\pref{cor:anydegree} & proved in the paper; computed for $d=6,7$ (one program) & \S\ref{sec:verify}\\
+Prop.~\pref{prop:kittell} (Kittell) & (1) proved in the paper; (1)--(5) and Errera control computed, one implementation & \S\ref{sec:verify}\\
+Thm.~\pref{thm:kk}, Cors.~\pref{cor:xb}, \ref{scor:kk} & certificates computed; deduction on paper; closure Lean & \S\ref{sec:verify}\\
+Thm.~\pref{thm:kkfamily} & proved in App.~\pref{app:kkfamily}, given the certificate of $G_{87}$ and Thm.~\pref{thm:famkempe}; computed for $k\le60$ & \S\ref{sec:verify}\\
+App.~\pref{app:further} (Remarks) & computed, one implementation each; Remark~\pref{rem:67} also Lean & \S\ref{sec:verify}\\
+(N1)--(N6), lower bounds & used in no result & \S\ref{sec:heur}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Basis of the statements}\label{sec:brief}
+
+Table~\ref{tab:status} gives the basis of each statement; \S\S\ref{sec:verify}--\ref{sec:threats} give the programs, the exact scope of the Lean certificates and the threats to validity. ``Lean'' means checked by the Lean~4 kernel within the scope stated in \S\ref{sec:lean}; ``computed'' means an exact computation by the programs listed in \S\ref{sec:verify}; ``AI-refereed'' means re-derived by separate AI instances of one model family (Claude), not by a human, which is not peer review.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.7\textwidth}@{}}
+\toprule
+statement & basis\\
+\midrule
+Thm.~\pref{thm:A}, Prop.~\pref{prop:87} ($G_{87}$) & Lean: finite conditions (counts, links, short separating cycles), closure, single class, badness; on paper: these give a $5$-connected, internally $6$-connected sphere triangulation; computed (several programs, one of them ChatGPT's, as reported): the same, degrees, (4)\\
+Thm.~\pref{thm:main} ($G_{81}$) & (1) Lean (finite conditions, as above) and computed; (2) Lean and App.~\pref{app:hand}; (3) Lean, App.~\pref{app:hand}, seven programs; former part (4) (\S\ref{sec:removed}) computed. App.~\pref{app:hand} is checked by a program, not by a person\\
+Props.~\pref{prop:ring}, \pref{prop:class}, \pref{prop:graph} & computed, several programs (Prop.~\pref{prop:ring}: two, for both graphs); Prop.~\pref{prop:class} also readable from App.~\pref{app:81}; Birkhoff diamond counts (paper~\S\pref{sec:intro}): computed\\
+Lemmas of paper~\S\S\pref{sec:defs}, \pref{sec:87} and App.~\pref{app:family}; Remark~\pref{rem:tilley}; Cors.~\pref{cor:tilley}, \pref{cor:kittell} given their premises & proved in the paper; Lemma~\pref{lem:tree} also AI-refereed once and computed for every chain that misses the ring in the $480$ labelled members of each class ($G_{67}$, $G_{81}$, $G_{87}$)\\
+Prop.~\ref{sprop:family} & computed by our own implementation of the construction\\
+Thm.~\pref{thm:familyall}, Thms.~\pref{thm:famkempe}, \pref{thm:fami6c} & proved in App.~\pref{app:family}, given Thm.~\pref{thm:main}, the pattern of $\mathcal S_{81}$ (computed) and $k\le17$ (computed, two programs); the Kempe part follows ChatGPT's argument (an earlier form audited once), the cell-deletion argument is AI-refereed once\\
+Thm.~\pref{thm:kk}, Cors.~\pref{cor:xb}, \ref{scor:kk} & certificates computed ($G_{87}$: three replays, $G_{81}$: two); deduction on paper, AI-refereed once; closure Lean\\
+Thm.~\pref{thm:kkfamily} & proved in App.~\pref{app:kkfamily}, given the certificate of $G_{87}$ and Thm.~\pref{thm:famkempe}; AI-refereed once; computed for $k\le60$ (closure from scratch for $k\le6$); $k\le100$ by ChatGPT's own program, as reported, not run by us\\
+Prop.~\pref{prop:persist}, Cor.~\pref{cor:anydegree} & proved in the paper, AI-refereed once; computed for $d=6,7$ (one program)\\
+Prop.~\pref{prop:kittell} (Kittell) & (1) proved in the paper; (1)--(5) and Errera control computed, one implementation; Errera control not refereed\\
+App.~\pref{app:further} & computed, one implementation each: counts of colourings (unrefereed), Remark~\pref{rem:99} (a referee's program), Remark~\pref{rem:137} (one system, not refereed), no locked edge in Remark~\pref{rem:locking}; Remark~\pref{rem:67}: computed and Lean, not refereed; the weakening in Remark~\pref{rem:locking}: proved, the sets $\mathcal T_i$ computed\\
+(N1)--(N6), lower bounds (\S\ref{sec:heur}) & (N1) proved in \PI; (N2) conditional on five links, two AI-refereed twice, three unrefereed; (N3) due to a third model, conditional on (N2), AI-refereed once; (N4), (N5) conditional on (N3), (N4) AI-refereed once; (N6) AI-refereed once; lower bounds computed and conditional; used in no result\\
+\bottomrule
+\end{tabular}
+\caption{Basis of the statements of the paper.}\label{tab:status}
+\end{table}
+
+Table~\ref{tab:status} (\S\ref{sec:brief}) gives the basis of every statement. Paper proofs not marked otherwise there are proved in the paper; the dual form of Appendix~\pref{sec:shape} is classical~\cite[\S3]{Mohar06}; see~\PI~\cite[Lemma~4.3(4)]{PaperI}.
+
+\section{What each verification consists of}\label{sec:verify}
+
+The examples were checked by the following programs, all written and run by AI systems (\S\ref{sec:authorship}).
+\begin{itemize}
+\item[(a)] \emph{The search's own checkers} (Claude), which share code with the search.
+\item[(b)] An independent checker of $75$ lines by the author of the search, with no shared code: face tracing with $V-E+F=2$, a networkx planarity test, properness, and the class closure from scratch.
+\item[(c)] \emph{The verifier} \file{pi_verify.py} (standard library, Python~$\ge3.8$; specified in Appendix~\pref{app:verifier}). It validates its input (records \texttt{V}, \texttt{E}, \texttt{C} only; a simple graph with contiguous vertex numbers; every colouring a string over \texttt{a}--\texttt{d} of length $n-1$) and exits with code $1$ for a failed check, $2$ for malformed input and $3$ (\texttt{INCONCLUSIVE}) if the class-size limit is reached; it prints \texttt{ALL CHECKS PASSED} only on full success. With \texttt{-{}-conn} it tests all vertex sets of size $\le4$ as cuts; \texttt{-{}-i6c} adds the local tests of Lemma~\pref{lem:tests}, \texttt{-{}-switchgraph} the graph of single Kempe changes on the class, and \texttt{-{}-full4col} checks a proper $4$-colouring of the whole of~$G$ (a positive control: $G$ is $4$-colourable). \file{pi_verify_controls.py} checks that nine corrupted inputs are rejected with the right code and that the unchanged data are accepted.
+\item[(d)] An AI referee's programs \file{v81.py} and \file{struct81.py}: planarity (LR test), node connectivity $5$, the class ($20$ members, $50$ directed switch edges), and, in the dual representation, the Share component of the Tait image of $X_0$ ($20$ states, all of type~D; Appendix~\pref{sec:shape}).
+\item[(e)] ChatGPT's checker for $G_{81}$, seeded from $X_0$ alone and quotienting by colour names only at the end ($480$ labelled colourings); read as text, not run by us.
+\item[(f)] \emph{The Lean certificates} (\S\ref{sec:lean}).
+\item[(g)] The table generator \file{p3_tables.py}, which recomputes Propositions~\pref{prop:graph}, \pref{prop:class} and~\pref{prop:87} and Theorem~\pref{thm:main}(2)--(3), generates Appendix~\pref{app:tables}, and checks that the Lean data equal the printed tables; and \file{check_hand_certificate.py}, which checks the certificate of Appendix~\pref{app:hand} from that file and the edge list only.
+\end{itemize}
+
+\paragraph{Programs behind the statements.} \emph{Data.} The data of $G_{87}$ are ChatGPT's file, copied byte for byte into the ancillary files (SHA-256 in Appendix~\pref{app:87}): the $255$ edges and one colouring of $G_{87}-v$. The data of $G_{81}$ are Claude's file of $237$ edges and ten colourings. \emph{$G_{81}$.} Proposition~\pref{prop:graph}(1)--(2) and Theorem~\pref{thm:main}(1): five programs written separately, (b), (c), (d), (e), (g), with four methods for $5$-connectivity (separating short cycles, brute force over vertex sets of size $\le4$, networkx node connectivity, five vertex-disjoint paths for all $3{,}003$ non-adjacent pairs); the kernel rejects the \lean{i6c} theorem generated for $G_{81}$. Proposition~\pref{prop:graph}(3): (g), (d), ChatGPT's census and a referee's check of the tables. Theorem~\pref{thm:main}(3): seven programs, among them (b), (c), (d), (e), (g) and the Lean generator; former part (4) (\S\ref{sec:removed}): (d). Proposition~\pref{prop:class}: (g) and two structure programs; the number $25$ agrees with (d) and the degrees with (e). Proposition~\pref{prop:ring}: two short programs written separately, from the edge lists and the twenty colourings of Appendix~\pref{app:tables}, for both graphs; one of them is not in the repository; the result is also visible in the switch tables of Appendix~\pref{app:tables}, which were generated independently. \emph{$G_{87}$.} Proposition~\pref{prop:87}(1)--(3): ChatGPT's verifier (its results as reported; read, not run by us), our census of all $3$-, $4$- and $5$-cycles and the sizes of their sides together with (c), and (g), which also reproduces ChatGPT's SHA-256 of the sorted $480$ labelled colourings; (4): (g). \emph{Family.} Proposition~\ref{sprop:family}: our own implementation of the construction (closure from scratch, equality with the lifts, all $3$-, $4$- and $5$-cycles), for $k\le23$ and $k=40$; it also checks the pattern of case~I on $\mathcal S_{81}$ used in Theorem~\pref{thm:famkempe}; the tests (I1)--(I3) were run directly for $k\le30$ by a second program. Theorem~\pref{thm:kkfamily}: one program of ours, for $k\le60$, checks that both removal rules reproduce the order, that every pick has minimum degree at most~$5$, that no impasse occurs before $v$, that $v$ sees four colours, the colours of the cells, the remaining neighbours in the blocks, and that the reached colouring is the $k$-fold lift of a member of $\mathcal S_{81}$; for $k\le6$ it also closes the reached colouring under Kempe changes from scratch ($20$ colourings up to names, all bad). ChatGPT reports the same checks by its own program for $k\le100$; we did not run that program. \emph{Kempe--Kittell.} Both certificates were found by an AI referee's search. The one for $G_{87}$ is replayed by three programs, \file{kk_check.py}, \file{p3_tables.py} and an earlier replay program; the one for $G_{81}$ by the first two, and an earlier certificate (lowest-label rule only) by the third. The double-switch computation is the referee's. The deduction was AI-refereed once, on $G_{81}$, and applies verbatim to $G_{87}$. The restart experiments of Appendix~\pref{app:kksources} use one implementation and were not run on $G_{87}$. \emph{Kittell.} One implementation (group orders by \texttt{sympy}) checks Proposition~\pref{prop:kittell}(1) directly for all $480$ members, both conventions and all three readings; for (5) it computes $R$ in the triangulation (the dual path from the tail stub is traced through the faces of $G-v$, and one side of it is recoloured by the translation by the head class). Our reading of Kittell's text and the outputs are recorded in~\cite[lit\_paper3/KITTELL\_CHECK]{Notes}. The Errera control uses one implementation. \emph{Other.} One implementation each: the counts of colourings of $G_{81}-v$ (a frontier dynamic program, validated against brute force on four small triangulations); Remark~\pref{rem:99} (our check of ChatGPT's file); Remark~\pref{rem:137} (Claude's search); the Kempe-locking tests and the sets $\mathcal T_i$ of Remark~\pref{rem:locking} (random colourings and Kempe walks); Proposition~\pref{prop:persist} and Corollary~\pref{cor:anydegree} for $d=6,7$ on $G_{67}$ and $G_{87}$ (the same program counts the $50$ switches of Appendix~\pref{sec:shape} whose complement is disconnected); Lemma~\pref{lem:tree} and the counterexample to a single-cycle statement for chains that are not trees; the configurations of Remark~\pref{rem:99}. The Birkhoff diamond counts of paper~\S\pref{sec:intro} were computed. Remark~\pref{rem:67}: (c) with \texttt{-{}-conn}, Claude's census of short separating cycles, and Lean. The conclusions of (N1)--(N5) on the examples (\S\ref{sec:heur}): (d) and (g).
+
+\subsection{Notes on individual statements}\label{sec:notes}
+
+The following notes on individual statements, and on the appendices and remarks of the paper, complement Table~\ref{tab:status}.
+\begin{itemize}
+\item Theorem~\pref{thm:main}: (2) and (3) are proved in Appendix~\pref{app:hand} by a finite, search-free certificate whose checks can in principle be done by hand (they have been done by program), and checked by the Lean~4 kernel; the finite conditions behind (1) are kernel-checked as well, and all four parts (part (4) now in \S\ref{sec:removed}) are computed; see Table~\ref{tab:status}.
+\item Proposition~\ref{sprop:family}: computed by our own implementation of the construction; see Table~\ref{tab:status}.
+\item Proposition~\pref{prop:kittell}: part (1) is proved in Appendix~\pref{app:kksources}; (1)--(5) are computed; see Table~\ref{tab:status}.
+\item Theorem~\pref{thm:kk}: the certificates (Appendix~\pref{app:tables}) are replayed by separately written programs, and the deduction is in Appendix~\pref{app:kksources}; see Table~\ref{tab:status}.
+\item Appendix~\pref{app:hand}. It follows~\cite[witness81\_structure \S3]{Notes}. The program \file{check\_hand\_certificate.py} of the ancillary files performs these checks from the certificate file and the edge list; it counts ring checks per member ($20$) and both directions of each switch ($4{,}000$). We have not done them by hand.
+\item Appendix~\pref{app:family}: the Kempe part follows ChatGPT's argument~\cite[lock87/FAMILY]{Notes}.
+\item Remark~\pref{rem:99}: Our own check confirms that it is an internally $6$-connected triangulation with a class of exactly $80$, all bad, forming two $R$-cycles of length $40$. The example is not printed in the paper and not checked in Lean.
+\item Remark~\pref{rem:67}: The Lean kernel checks the same finite conditions for $G_{67}$ as for $G_{81}$: the finite conditions behind a $5$-connected triangulation of the sphere, and that the $20$ colourings are closed under Kempe changes, form one class and are all bad (scope in \S\ref{sec:lean}).
+\item Remark~\pref{rem:137}: They were found by a later run of Claude's search and are not printed here; their data are in the repository (Table~\ref{tab:where}).
+\end{itemize}
+
+\section{The Lean certificates}\label{sec:lean}
+
+This is the one place where the scope of the Lean certificates is stated in full. For each of $G_{67}$, $G_{81}$, $G_{87}$ the file \file{WitnessNN.lean} is produced by one generator from the witness file, which computes the class from the listed colourings. It imports only the Lean core library; every theorem is proved by \lean{decide +kernel} (no \lean{native\_decide}; axioms \lean{propext} and \lean{Classical.choice}; Lean~4 \texttt{v4.37.0-rc1}; $33$\,s, $41$\,s and $124$\,s). For $G=G_{87}$, $n=87$ (and likewise for the other two):
+\lean{witness87\_closed}: the $20$ listed colourings of $G-0$ are proper, pairwise distinct up to colour names, contain the listed colourings, each has four colours on $\{1,\dots,5\}$, and the set is closed under every single Kempe switch up to colour names;
+\lean{witness87\_triangulation}: $3n-6$ distinct edges, every edge in exactly two triangles, $N(0)=\{1,\dots,5\}$;
+\lean{witness87\_sphere}: $G$ is simple with $3n-6$ edges, connected, every vertex link $G[N(x)]$ is a single cycle through $N(x)$, and $G$ has $2n-4$ triangles; hence $G$ is a triangulation of the sphere (paper, Appendix~\pref{sec:lean});
+\lean{witness87\_conn5}: in addition no $3$-cycle or $4$-cycle separates; hence $G$ is $5$-connected (paper, Appendix~\pref{sec:lean});
+\lean{witness87\_oneclass}: the $20$ colourings, in an explicit order $t_0,\dots,t_{19}$ with $t_0$ the first listed colouring, are joined by $20$ explicit single Kempe changes (a colour pair and a vertex~$x$; the component of~$x$ is grown from~$x$ and checked to have no neighbour of either colour outside it), the $k$-th turning $t_k$ into $t_{k+1 \bmod 20}$ up to colour names; with \lean{witness87\_closed}, the $20$ colourings are exactly the Kempe class of~$t_0$;
+and, for $G_{87}$ only, \lean{witness87\_i6c}: no $3$-cycle or $4$-cycle separates, and every separating $5$-cycle leaves exactly two components, one of them a single vertex (all $3$-, $4$- and $5$-cycles enumerated in the kernel).
+Negative controls: the generator applied to $G_{81}$ yields an \lean{i6c} theorem that the kernel rejects (the pentagon $p_0\cdots p_4$); for \lean{oneClassOk}, copies with two members of the order swapped, one step with another colour pair, one step removed, or one member replaced by a $4$-colouring outside the class are all rejected, for each of the three graphs.
+\emph{Not certified:} (i) that the Boolean programs express these statements (bitmask code, read by inspection); (ii) that the Lean data are those of the witness files: this rests on the generator, and for $G_{81}$ and $G_{87}$ the Lean data were also compared with the printed tables, by (g) and, for $G_{81}$, by a referee's script, and for $G_{67}$ only the generator vouches for them; (iii) the short arguments from the checked conditions to ``triangulation of the sphere'' and ``$5$-connected'' (paper, Appendix~\pref{sec:lean}); (iv) for $G_{87}$, that a $5$-vertex cut of a $5$-connected sphere triangulation contains a separating $5$-cycle, so that \lean{witness87\_i6c} gives internal $6$-connectivity (Lemma~\pref{lem:cuts} and Proposition~\pref{prop:87}(2)); this step rests on argument and computation, and, as reported, on ChatGPT's programs; (v) the one-line argument that \lean{witness87\_closed} and \lean{witness87\_oneclass} (likewise for $G_{67}$ and $G_{81}$) together give ``exactly the Kempe class of~$t_0$''.
+
+\paragraph{Sphere and $5$-connectivity.} The argument from the conditions checked by \lean{sphereOk} and \lean{conn5Ok} to a triangulation of the sphere and to $5$-connectivity is given in the paper, Appendix~\pref{sec:lean} (details in \file{notes/lean_witness81/SPHERE_NOTES.md}). Kernel controls: \lean{sphereOk} rejects two octahedra glued at two points and an octahedron disjoint from a torus, both with $3n-6$ edges, and rejects a torus through the edge count.
+
+\section{Where each computation lives}\label{sec:where}
+
+Table~\ref{tab:where} lists, for each statement, the programs and records behind it. Paths are relative to the repository~\cite{Repo}: \file{anc/} holds the ancillary files of \S\ref{sec:anc}, \file{notes/} the project notes and audits~\cite{Notes} (by sub-folder), \file{paper/tools/} the table generator and the referee's checks of this paper, \file{lean/} the Lean files. Notes and audits record how a result was obtained; except for the family audit and the record of our reading of Kittell, the paper does not rely on them.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.64\textwidth}}
+\toprule
+statement & programs and records\\
+\midrule
+Proposition~\pref{prop:87} ($G_{87}$) & \file{notes/lock87/verify.py}, \file{README.md} (ChatGPT; read, not run); \file{notes/referee_witness87/i6c_check.py}, \file{NOTES.md}; \file{anc/pi_verify.py}; \file{paper/tools/p3_tables.py}\\
+Lean certificates & \file{lean/Witness81.lean}, \file{Witness87.lean}, \file{Witness67.lean} (copies in \file{anc/}); generator \file{notes/lean_witness81/gen.py}; runs in \file{notes/lean_witness81/}, \file{lean_witness87/}, \file{lean_witness67/NOTES.md}; sphere and $5$-connectivity: \file{notes/lean_witness81/SPHERE_NOTES.md}\\
+Construction of $G_{87}$, family $H_k$ (Prop.~\ref{sprop:family}, Thm.~\pref{thm:familyall}) & \file{notes/lock87/FAMILY.md} (ChatGPT); our rebuild \file{anc/fam_family.py} (\file{notes/referee_witness87/}, logs \file{fam_all23.log}, \file{fam_large.log}); audit \file{notes/referee_witness87/AUDIT_FAMILY.md}; referee of App.~\pref{app:family}: \file{paper/tools/referee_p3_appc/}\\
+Remark~\pref{rem:99} ($99$ vertices) & \file{notes/lock87/witness99.txt}; \file{notes/referee_witness87/AUDIT_FAMILY.md} \S\S3--4, \file{fam_rcycle.py}, \file{fam_rsst.py}\\
+Proposition~\pref{prop:graph} ($G_{81}$) & \file{anc/pi_verify.py}; \file{notes/quick_dec15/r3_indep.py}; \file{notes/referee_witness81/v81.py}, \file{struct81.py}, \file{AUDIT.md}; \file{notes/lock81/check.py}, \file{README.md} (ChatGPT); \file{paper/tools/referee_p3/check_tables.py}\\
+Theorem~\pref{thm:main}, Propositions~\pref{prop:class}, \pref{prop:ring}, App.~\pref{app:hand} & \file{paper/tools/referee_p3_r4/steps.py} (Proposition~\pref{prop:ring}); \file{notes/witness81_structure/} (\file{classes.py}, \file{xcycle.py}, \file{cert.py}, \file{NOTES.md} \S\S2--3); \file{anc/check_hand_certificate.py}; \file{paper/tools/p3_tables.py}; \file{paper/figs_p3/fig_p3_cycle_data.txt}\\
+Counts of colourings of $G_{81}-v$ & \file{notes/witness81_counts/}\\
+Remark~\pref{rem:67} ($67$ vertices) & \file{anc/witness67.txt} $=$ \file{notes/quick_dec15/r4_witness_m50.txt}; \file{notes/quick_dec15/NOTES.md}, cycle~64 (\file{r4_i6c.py}, \file{r3_indep.py})\\
+Search (\S\ref{sec:search}) & \file{notes/quick_dec15/NOTES.md}, cycles~49--55, 58, 64; \file{notes/referee_annulus/AUDIT.md} \S1\\
+(N2), (N3), (N4), (N6), lower bounds & (N2): \file{notes/vfree/}, \file{vf20/}, \file{newangle_dec14/}, and the project's internal registry of statements, which is not part of the repository (entries THM-MOD20, LEM-20K, THM-H-PLANARLAW); (N3): \file{notes/oracle_dec14/AUDIT2.md}; (N4) and a single cut of length~$8$: \file{notes/i6c_theory/NOTES.md} \S\S2--3, \file{AUDIT.md} \S\S2--3, \file{notes/referee_annulus/AUDIT_LONGER.md}, Claim~C (ChatGPT's form); (N6): \file{notes/referee_annulus/AUDIT.md}; lower bounds: \file{notes/planar_donly/}, \file{notes/patch5c/}, \file{AUDIT_LONGER.md}\\
+Theorem~\pref{thm:kk} & \file{notes/kempe_kittell/} (\file{replay.py}, certificates, \file{exp_forced_3000.out}); \file{notes/referee_kk/} (\file{kk_check.py}, \file{mindeg_search.py}, \file{AUDIT.md}); \file{anc/kk_check.py}; double switch: \file{paper/tools/referee_p3/double_switch.py}\\
+Theorem~\pref{thm:kkfamily}, Proposition~\pref{prop:persist}, Corollary~\pref{cor:anydegree}, Lemma~\pref{lem:tree} & \file{paper/tools/referee_chatgpt_review/} (\file{family_cert.py}, \file{persistence.py}, \file{dual_boundary.py} and their \file{.out} logs); \file{anc/fam_family.py}\\
+Proposition~\pref{prop:kittell}, Errera, Kempe-locking & \file{notes/lit_paper3/KITTELL_CHECK.md}; \file{anc/kit_ops.py}, \file{kit_check.py}, \file{kit_errera.py}, \file{kit_lock.py}\\
+$137$- and $142$-vertex examples (Remark~\pref{rem:137}) & \file{notes/quick_dec15/r4_witness_i6c_137.txt}, \file{r4_witness_i6c_notwin_142.txt}; \file{NOTES.md}, round~4\\
+\bottomrule
+\end{tabular}
+\caption{Where each computation lives (paths in the repository~\cite{Repo}).}\label{tab:where}
+\end{table}
+
+\section{Threats to validity, literature search and sources}\label{sec:threats}
+
+(1) The Lean certificates have the scope of \S\ref{sec:lean}; what they do not certify is listed there. (2) The hand proof of Appendix~\pref{app:hand} has been checked by a program, not by a person, and for $G_{87}$ it has been carried out only by program. (3) Theorem~\pref{thm:kk}, Theorem~\pref{thm:kkfamily}, Proposition~\pref{prop:persist} with Corollary~\pref{cor:anydegree}, and Lemma~\pref{lem:tree} have one AI referee each; Theorem~\pref{thm:kkfamily} is computed for $k\le60$ by one program of ours. (4) Appendix~\pref{app:family}: its Kempe part follows ChatGPT's argument, whose earlier form was audited once; the cell-deletion argument of Theorem~\pref{thm:fami6c} is new here and has one AI referee; Theorem~\pref{thm:familyall} also rests on two programs for $k\le17$. (5) The heuristics (N3), (N4), (N6) have one AI referee each and (N2) has unrefereed links; no result of the paper uses them. The lower bounds rest on one or two implementations. (6) Proposition~\pref{prop:kittell} depends on our reading of Kittell's definitions; the conclusion holds under each of the three readings of ``intersecting'' that we found, and the reading (H3) reproduces Kittell's statements on Errera's map, but the control rests on one implementation and has not been refereed. (7) Proposition~\pref{prop:ring} was computed by two short programs written separately from the same data, one of them not in the repository; it agrees with the switch tables, which were generated independently. (8) The statements listed as ``one implementation'' in \S\ref{sec:verify} have no second check. (9) The data of $G_{87}$ are ChatGPT's file; ChatGPT's own programs were read, not run, and their results are used only as reported. (10) Not every source was seen (Note on sources below).
+
+\paragraph{Literature search.} We found no source that exhibits a Kempe class of colourings of $G-v$ closed under all Kempe changes with no member extendable to~$v$. Our search used Semantic Scholar, OpenAlex, arXiv full-text queries, Crossref, MathWorld and the zbMATH Open API, including its cited-by queries (there Kittell~\cite{Kittell35} is cited only by~\cite{MorgensternShapiro91,XieBowling26}); MathSciNet was not accessible, and Whitney and Tutte~\cite{WhitneyTutte72} could not be seen. So the examples appear to be new, but this rests on a search by AI systems.
+
+\paragraph{Note on sources.} The bibliographic data of all entries were checked against Crossref, the publisher or the author's PDF. Read in full: Tilley~2017 (by an AI referee, who confirmed the page references); Xie--Bowling~2026 (by Claude; figures not examined); Gethner et al.~2009 (text layer, by Claude); Kittell~1935 (page images of the AMS scan, read twice by Claude). Read for the passages cited (our notes record a reading of the text but not of all of it): Hutchinson--Wagon~1998, Morgenstern--Shapiro~1991 and both papers of Tilley~2018 (text layer, by Claude), and Wagon~2002 (\S\S2--3, from the PDF text). Mohar~2006 is cited as a survey; our notes do not record which parts of it were read. All quotations are from these readings; the other entries are cited for their main results. Not seen: Errera's thesis~\cite{Errera21} (cited after Kittell) and Whitney--Tutte~1972~\cite{WhitneyTutte72}. Kempe (1879) and Heawood (1890) are mentioned by name only; Kempe's rule and the question attributed to Kittell in~\cite{HutchinsonWagon98} are quoted as reported by Hutchinson and Wagon.
+
+\section{Who did what}\label{sec:authorship}
+
+The paper's section ``Authorship and AI contributions'' states the authorship and the role of the AI systems; it is not repeated here. Besides the referee passes by separate instances of Claude described below, the author obtained two reviews of drafts of the paper, one by Gemini (Google) and one by ChatGPT (OpenAI); each point they raised was refereed by a Claude instance before it was adopted.
+
+\paragraph{Who did what.} Claude (Anthropic), in several instances: the $81$-, $67$-, $137$- and $142$-vertex examples and their search; the verifications (a)--(d), (f), (g), including the Lean certificates and the hardened verifier; both Kempe--Kittell certificates and the Kempe--Kittell argument; the literature search and the computations on Kittell's operations; the proofs of Appendix~\pref{app:family} as written in the paper, including the cell-deletion argument; Lemma~\pref{lem:tree}; Proposition~\pref{prop:ring} and its second program; the refereeing and the audits; and the drafting. ChatGPT (OpenAI): the $87$-vertex example; the family $H_k$ and the first form of its proof, including a sketch of the reduction to finitely many $k$; the $99$-vertex example; the verification (e); the reduction (N6) and the first form of (N4); the space-time Euler formula behind the mod-$20$ theorem in (N2) and one of its lemmas; and, in a review of 15 December 2026, Proposition~\pref{prop:persist}, Corollary~\pref{cor:anydegree} and the labellings of Theorem~\pref{thm:kkfamily} with a proof. That review also found that an earlier statement on dual cuts was false in general, which led to Lemma~\pref{lem:tree}. The parity theorem (N1) is from \PI{} (Claude, with an earlier special case due to ChatGPT); (N3) is due to a third model, as stated in the paper's section ``Authorship and AI contributions''.
+
+\paragraph{Credits and verification (summary).} The research and the drafting were carried out by AI systems directed by the author, who takes responsibility for the paper (\S\ref{sec:authorship}). $G_{81}$, $G_{67}$, the Kempe--Kittell certificates and most of the proofs as written in the paper are due to Claude (Anthropic); $G_{87}$, the family $H_k$, Proposition~\pref{prop:persist} with Corollary~\pref{cor:anydegree} and the labellings of Theorem~\pref{thm:kkfamily} are due to ChatGPT (OpenAI); \S\ref{sec:authorship} gives the details. Table~\ref{tab:status} (\S\ref{sec:brief}) records for each result whether it is proved on paper, checked by the Lean~4 kernel or computed by separately written programs; this supplement gives the details, including the exact scope of the Lean certificates, and \S\ref{sec:check} shows how to repeat the main checks.
+
+\section{Search heuristics and structural motivation}\label{sec:heur}
+
+The dual form of a colouring (the five-pole $F$, states, type~D, Tait images, Share components and the move $R$) is defined in the paper, Appendix~\pref{sec:shape}.
+
+\paragraph{The heuristics.} The statements of this section explain how the examples were found. None of them is proved in the paper, and none is used in any theorem, proposition or corollary; the search of \S\ref{sec:search} was restricted by conditions that a bad-only class $\mathcal K$ at a degree-$5$ vertex must satisfy if they are true. Their status is recorded in Table~\ref{tab:status}. Let $L$ be the image of $\mathcal K$ in the five-pole $F$ (paper, Appendix~\pref{sec:shape}), and $R$ the move that, at a D state with tail stub $i$, switches the two-coloured path of the tail and majority classes that starts at stub~$i$~\cite[Lemma~2.4]{PaperI}. The move $R$, and (N1) and (N2) below, concern single \emph{dual} switches, so they are statements about the graph of single dual switches on $L$, which is not the single-switch graph of Figure~\pref{fig:cycle}.
+\begin{itemize}
+\item[(N1)] $L$ is balanced: every closed walk in $L$ has an even number of role changes. Proved in \PI~\cite[Thm.~4.1, D-walk corollary]{PaperI}.
+\item[(N2)] $20$ divides $|\mathcal K|$. If $|\mathcal K|=20$, $R$ acts on $L$ as one $20$-cycle whose odd positions have no closed two-coloured cycle, and each even position has exactly one, whose switch gives the antipodal state. Conditional on five links.
+\item[(N3)] (Placement.) If $|\mathcal K|=20$, the five chains $S_0,\dots,S_4$ that miss the ring are trees through a common vertex $z$ whose neighbours $u_i$ satisfy $u_i\in S_j$ iff $i\equiv j\pmod5$; $\operatorname{dist}(z,\text{ring})\ge3$; and $|\Gamma_i|=2+\sum_{x\in S_i}(\deg x-2)$ (the edge count of the cut of a tree, which is one cycle by Lemma~\pref{lem:tree}). Conditional on (N2).
+\item[(N4)] (Cut lemma.) If moreover $\deg z=5$ and $G$ has minimum degree~$5$, then each $|\Gamma_i|$ is $8$ or at least $14$, and $|\Gamma_i|=8$ if and only if $S_i=\{z,u_i\}$ with $\deg u_i=5$. Conditional on (N3).
+\item[(N5)] If all five $|\Gamma_i|=8$, then $z,u_0,\dots,u_4$ and the vertices $p_i$ form the patch of Figure~\pref{fig:patch}, and $p_0\cdots p_4$ separates $\{z,u_0,\dots,u_4\}$ from $v$ and the ring; so $G$ is not internally $6$-connected. Conditional on (N3) and (N4); given those, the separation is elementary (each of the six inner vertices has degree~$5$ with all its faces in the patch, and the ring is at distance $\ge3$ from $z$).
+\item[(N6)] A triangulation of least order with a $20$-element bad-only class at a degree-$5$ vertex is $5$-connected, of minimum degree~$5$.
+\end{itemize}
+So, conditionally, an internally $6$-connected example with $|\mathcal K|=20$ and $\deg z=5$ must have a cut of length at least $14$. This is what $G_{87}$ realises, with the least such length: cuts $8,8,8,8,14$ (Proposition~\pref{prop:87}(4)); in $G_{81}$ all five cuts are $8$ and the patch is present. A single cut of length~$8$ does not by itself force the patch: around a centre with neighbour degrees $(5,6,6,6,6)$ there are radius-$2$ configurations with exactly one cut of length~$8$ (computed, local only). On both examples the conclusions of (N1)--(N4) hold (computed), and those of (N5) on $G_{81}$, whose five cuts are $8$; (N6) concerns least-order examples and cannot be checked on a given graph. (N1) is the first known planar instance of the D-walk corollary of~\PI{} on a D-only component.
+
+\paragraph{Lower bounds.} Exhaustive computations give conditional lower bounds: $|V(G)|\ge28$ for every $20$-element bad-only class (conditional on (N6)), and $|V(G)|\ge31$ for the kind with all cuts $8$; for internally $6$-connected examples we have only the census bound behind the first. The bounds and their conditions are stated in full in \S\ref{sec:search}.
+
+\subsection{How the examples were found}\label{sec:search}
+
+\paragraph{The $81$-vertex example.} Conditionally on (N3) and (N5), an example with all cuts $8$ is the same as a triangulated annulus between $p_0\cdots p_4$ and the ring with one $10$-letter word per vertex (its colours at $X_0,Y_0,\dots,X_4,Y_4$), such that the ten colourings are proper and have a prescribed profile of Kempe chains; the words come from $46$ strings with a pairwise adjacency rule. With $m$ interior vertices, $|V(G)|=m+17$. Exhaustive enumeration found no solution for small $m$, and local search between annuli fails (the few good annuli are isolated). The example was found by an exact search over \emph{shellings}: the disk is built from the patch by adding triangles on its boundary (the frontier), and a state records the words on the frontier and, for each of the ten colourings and each pair, the partition of the frontier into chains. With frontier length at most $8$ the target is unreachable ($8{,}221$ states); with $9$ a first solution with $m=999$ appeared, and reductions and local re-searches brought it to $m=64$, which is $G_{81}$. Run to completion at width~$9$, the search finds no solution with $m\le49$ and finds the $67$-vertex example of Remark~\pref{rem:67} at $m=50$. Every positive answer is replayed and checked by code that knows nothing of the search (\S\ref{sec:verify}). The same search restricted to $\Z_5$-symmetric annuli found a symmetric example with $102$ vertices; the symmetric search, run with period at most~$6$, found no smaller symmetric solution (computed; not refereed).
+
+\paragraph{The $87$-vertex example.} ChatGPT found $G_{87}$ by replacing the disk of paper~\S\pref{sec:87}, chosen so that the pentagon $p_0\cdots p_4$ stops separating while every Kempe change lifts. It is not known to be smallest.
+
+\paragraph{Lower bounds.} (Computed.) (1) No bad-only class exists at a degree-$5$ vertex of a $5$-connected triangulation with at most $27$ vertices, of any size, nor of a $4$-connected triangulation with at most $19$ vertices (\file{planar\_donly}: $6.75$ and $149.8$ million poles; two checkers agree on a sample of $74{,}914$; the C checker positively controlled on $29$ snark poles). (2) Hence, conditionally on (N6), every $20$-element bad-only class needs $|V(G)|\ge28$. (3) For the all-$8$ kind, a search over $5$-connected triangulations containing the patch (\file{patch5c}; one C implementation, compared with a Python checker on small orders) is complete for orders $28$--$30$ and gives $|V(G)|\ge31$, conditionally on (1), (N3), (N5) and a reduction due to ChatGPT (AI-refereed once). For internally $6$-connected examples we have only bound (1).
+
+\paragraph{Status of the heuristics.} Their proofs, where they exist, are in the project repository (Table~\ref{tab:where}) and have been checked only by AI referees or not at all; Table~\ref{tab:status} gives the status of each. Of the five links behind (N2), two are AI-refereed twice and three unrefereed. For (N3) the argument in the case used here was AI-refereed once; the full proof exists only as an unrefereed text of a third model (ChatGPT~6.3 Astra Pro, OpenAI, queried by the author on 14 December 2026; its replies were relayed as untrusted text) and the referee's audit of it. An earlier form of (N4) and the proof of (N6) are due to ChatGPT. That the conclusions of (N1)--(N5) hold on the examples was computed (\S\ref{sec:verify}).
+
+\section{Ancillary files}\label{sec:anc}
+
+The ancillary files are the folder \file{anc/} of the repository~\cite{Repo}, at \repocommit; \file{README.txt} there gives one line per file, the exact commands and their expected output, and \file{SHA256SUMS} the checksums. They are: the data \file{witness81.txt} ($G_{81}$ and its ten listed colourings), \file{witness87.txt} ($G_{87}$ and one colouring; ChatGPT's file, SHA-256 \texttt{72bdd757\dots c3c34}, full value in Appendix~\pref{app:87}) and \file{witness67.txt} (Remark~\pref{rem:67}), with \file{witnessNN_full4col.txt}, a proper $4$-colouring of the whole graph for each (the positive controls of \texttt{-{}-full4col}); the verifier \file{pi_verify.py} (\S\ref{sec:verify}(c) and Appendix~\pref{app:verifier}) and its controls \file{pi_verify_controls.py}; \file{run_all.sh}, every check for Theorem~\pref{thm:A} with one command (about $160$\,s); the Lean certificates \file{Witness81.lean}, \file{Witness87.lean}, \file{Witness67.lean} (core library only; five, six and five theorems; about $41$, $124$ and $33$\,s); \file{fam_family.py}, the generator of the family $H_k$, which also checks each $H_k$ (Proposition~\ref{sprop:family}); the Kempe--Kittell certificates \file{certificate81_mindeg.txt}, \file{certificate87_mindeg.txt}, their replay program \file{kk_check.py} and its controls; \file{kit_ops.py} (Kittell's operations, the readings (H1)--(H3), the move $R$), \file{kit_check.py} (Proposition~\pref{prop:kittell}; needs \texttt{sympy}), \file{kit_errera.py} (the Errera control; needs \texttt{networkx}) and \file{kit_lock.py} (the Kempe-locking tests of Remark~\pref{rem:locking}; some minutes); and the hand-check certificate \file{certificate81_hand.txt} of Appendix~\pref{app:hand} with its checker \file{check_hand_certificate.py}, which reads only that file and the edge list. The other programs use the Python standard library only and run in seconds to about a minute.
+
+\section{How to check this yourself}\label{sec:check}
+
+The ancillary files (\S\ref{sec:anc}) contain the data and the checkers; \file{README.txt} there lists every command with its expected output. Python~$\ge3.8$ is needed, and Lean~4 (\texttt{v4.37.0-rc1}, core library only) for the Lean files. The main commands, with the times of one run on our machine:
+\begin{enumerate}
+\item \texttt{python -I pi\_verify.py witness87.txt -{}-conn -{}-i6c -{}-switchgraph -{}-expect 20 -{}-full4col witness87\_full4col.txt} ($67$\,s; standard library): the triangulation, its connectivity and internal $6$-connectivity (local tests), the Kempe class ($20$ members, all bad), its switch graph ($20$ vertices, $25$ edges, the chords $0$--$10$, \dots, $8$--$18$), and a proper $4$-colouring of the whole of $G_{87}$. It prints \texttt{ALL CHECKS PASSED} and exits with code~$0$ only if every check passes; a failed check gives code~$1$, malformed input code~$2$, a reached class-size limit code~$3$. \texttt{pi\_verify\_controls.py} runs it on nine corrupted copies of the data and on the unchanged data. With \texttt{witness81.txt} or \texttt{witness67.txt} and without \texttt{-{}-i6c} it checks the other two examples; with \texttt{-{}-i6c} both fail, as they must.
+\item \texttt{lean Witness87.lean} ($124$\,s): exits with code~$0$ and no message when the kernel accepts all six theorems; \texttt{Witness81.lean} ($41$\,s) and \texttt{Witness67.lean} ($33$\,s) likewise.
+\item \texttt{python -I check\_hand\_certificate.py witness81.txt certificate81\_hand.txt} (about a second): the five checks of Appendix~\pref{app:hand}.
+\item \texttt{python -I kk\_check.py witness87.txt certificate87\_mindeg.txt} (about a second): replays the Kempe--Kittell certificate of Theorem~\pref{thm:kk}, with the same exit-code conventions; \texttt{kk\_check\_controls.py} runs it on corrupted and unchanged copies of the certificate.
+\item \texttt{sh run\_all.sh} ($159$\,s, under WSL; needs \texttt{python3}, \texttt{sha256sum} and \texttt{lean}): one command for Theorem~\pref{thm:A}, which runs the checksums and the commands above with their controls, prints \texttt{run\_all: ALL CHECKS PASSED} and exits with code~$0$ only if every step passed.
+\end{enumerate}
+
+\paragraph{Expected output.} As recorded in \file{README.txt} of the ancillary files. \file{pi_verify.py} prints, among others, the lines \texttt{V .. E .. 3V-6 .. degrees min/max ..}, \texttt{closed-surface triangulation: True F .. Euler 2}, \texttt{vertex cuts of size <=4: 0}, \texttt{deg v 5 link [1, 2, 3, 4, 5]}, \texttt{given colourings ..}, \texttt{Kempe class size 20}, \texttt{all proper: True\ \ all use 4 colours on link of v (none extends): True}, \texttt{given colourings inside class: ..}, \texttt{connected: True}, the \texttt{-{}-i6c}, \texttt{-{}-switchgraph} and \texttt{-{}-full4col} lines, and, as its last line, \texttt{ALL CHECKS PASSED}; a failed check prints \texttt{FAIL:} and the reason on the error stream. \file{pi_verify_controls.py} exits with code~$0$ iff all $10$ controls behave as expected (about $1$\,s). \file{kk_check.py} prints its \texttt{VERDICT} line and then \texttt{ALL CHECKS PASSED}; \file{kk_check_controls.py} prints each exit code and, as last line, \texttt{CONTROLS OK}. \file{run_all.sh} ends with the line \texttt{run\_all: ALL CHECKS PASSED}. Measured: $159$\,s in all (WSL, one run: Lean step about $110$--$124$\,s; verifier step under a minute in WSL, about $1$\,min on Windows).
+
+\section{Statements removed from the paper}\label{sec:removed}
+
+This section keeps, verbatim, the statements that were removed from the paper because a statement that remains in the paper contains them. Their numbers, \ref{sprop:family} and~\ref{scor:kk}, are numbers of this supplement. The basis of each is recorded in Table~\ref{tab:status}.
+
+\paragraph{Part (4) of Theorem~\pref{thm:main}.} Theorem~\pref{thm:main} of the paper had a fourth part, about the Kempe class $\mathcal K$ of $X_0$ in $G_{81}-v$, computed and not used in any other statement of the paper. The theorem was preceded by the sentence
+
+\noindent Item~(4) of the next theorem restates~(3) in the dual language of \PI{}: planar cubic five-poles, their $3$-edge-colourings (\emph{states}), and states of \emph{type~D}, which correspond to bad colourings; these notions are defined in Appendix~\pref{sec:shape} and are not used elsewhere in the main text.
+
+and its part (4) read:
+\begin{enumerate}\setcounter{enumi}{3}
+\item In the dual five-pole (Appendix~\pref{sec:shape}), the Tait images of the members of $\mathcal K$ form a Share component, that is, a Kempe class of states, of $20$ states of type~D.
+\end{enumerate}
+
+\paragraph{The family for small $k$.} The paper's \S\pref{sec:further} stated the following proposition before Theorem~\pref{thm:familyall}, which contains it. The proof of Theorem~\pref{thm:fami6c} uses its computation for $k\le17$.
+
+\begin{proposition}[a family\,\dag]\label{sprop:family}
+For $k=1,\dots,23$ and $k=40$, $H_k$ is an internally $6$-connected plane triangulation of minimum degree~$5$ in which $H_k-0$ has a Kempe class of exactly $20$ colourings, all bad, namely the lifts of $\mathcal S_{81}$; the cut lengths of its five chains that miss the ring are $8,8,8,8,8+6k$.
+\end{proposition}
+
+\paragraph{The Kempe--Kittell algorithm on $G_{87}$.} The paper's \S\pref{sec:kkalg} stated the following corollary after Theorem~\pref{thm:kk}, which contains it (its probability bound is Theorem~\pref{thm:kk}(a) with $N=87$); that Questions~1 and~2 of Hutchinson and Wagon remain open is stated in the paper's open problem~5.
+
+\begin{corollary}[the Kempe--Kittell algorithm\,\dag]\label{scor:kk}
+Run Kempe's inductive colouring on $G_{87}$: repeatedly remove the lowest-labelled vertex of degree at most~$5$, then put the vertices back in the reverse order, giving each the first available colour. There is a labelling under which $v$ is removed first and so put back last, no colour is available for it, and no sequence of Kempe changes of $G_{87}-v$, of any kind, makes a colour available; a uniformly random labelling is this one with probability $1/87!$, so this happens with probability at least $1/87!$. So on this labelling the restart-free version of the Kempe--Kittell algorithm, as described by Wagon~\cite[\S\S2--3]{Wagon02}, never halts, contrary to the conjecture stated there~\cite[\S3]{Wagon02}, and in algorithm KK of Hutchinson and Wagon~\cite{HutchinsonWagon98} the restart with a new random labelling is essential. The same holds on the $81$-vertex example (Theorem~\pref{thm:kk}). Questions~1 and~2 of Hutchinson and Wagon remain open.
+\end{corollary}
+
+\fussy
+\begin{thebibliography}{Paper~I}
+
+\bibitem[Paper~I]{PaperI}
+A parity theorem for Kempe walks in planar five-poles, and a snark conjecture whose planar case is the four-colour theorem. Companion manuscript of the same project, in preparation; theorem numbers as in its version of 15 December 2026.
+
+\bibitem[Repo]{Repo}
+Project repository, \repourl, \repocommit.
+
+\bibitem[Notes]{Notes}
+Project notes and referee audits, folder \file{notes/} of~\cite{Repo} (\repourl, \repocommit), cited by sub-folder (e.g.\ \file{quick_dec15/NOTES.md}, \file{lock87/FAMILY.md}, \file{referee_witness87/AUDIT_FAMILY.md}, \file{witness81_structure/NOTES.md}, \file{i6c_theory/AUDIT.md}, \file{oracle_dec14/AUDIT2.md}, \file{referee_annulus/AUDIT.md}).
+
+
+\bibitem{Errera21}
+A.~Errera, \emph{Du coloriage des cartes et de quelques questions d'analysis situs}, Thesis, Gauthier-Villars, Paris, 1921, 66~pp.
+
+\bibitem{HutchinsonWagon98}
+J.~P.~Hutchinson, S.~Wagon, Kempe revisited, \emph{Amer. Math. Monthly} 105(2) (1998) 170--174 (Unsolved Problems), doi:10.1080/00029890.1998.12004866.
+
+\bibitem{Kittell35}
+I.~Kittell, A group of operations on a partially colored map, \emph{Bull. Amer. Math. Soc.} 41(6) (1935) 407--413, doi:10.1090/S0002-9904-1935-06104-X.
+
+\bibitem{Mohar06}
+B.~Mohar, Kempe equivalence of colorings, in: \emph{Graph Theory in Paris}, Trends in Mathematics, Birkh\"auser, Basel, 2006, 287--297, doi:10.1007/978-3-7643-7400-6\_22.
+
+\bibitem{MorgensternShapiro91}
+C.~A.~Morgenstern, H.~D.~Shapiro, Heuristics for rapidly four-coloring large planar graphs, \emph{Algorithmica} 6 (1991) 869--891, doi:10.1007/BF01759077.
+
+\bibitem{Wagon02}
+S.~Wagon, A machine resolution of a four-color hoax, in: \emph{Proc. 14th Canadian Conference on Computational Geometry (CCCG 2002)} (S.~Wismath, ed.), University of Lethbridge, 2002, 174--185.
+
+\bibitem{WhitneyTutte72}
+H.~Whitney, W.~T.~Tutte, Kempe chains and the four colour problem, \emph{Utilitas Math.} 2 (1972) 241--281.
+
+\bibitem{XieBowling26}
+W.~Xie, A.~Bowling, To color the Errera map and its variations using four colors, \emph{J. Combin. Math. Combin. Comput.} 129 (2026) 113--130, doi:10.61091/jcmcc129-09.
+
+\end{thebibliography}
+
+\end{document}

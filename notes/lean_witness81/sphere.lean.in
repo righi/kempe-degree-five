@@ -1,0 +1,72 @@
+
+/-! ## Triangulation of the sphere, and 5-connectivity
+
+Proofs of the implications stated below: `replication/avenues/lean_witness81/SPHERE_NOTES.md`. -/
+
+/-- All vertices `{0, …, @NM1@}`. -/
+def allV : Nat := (1 <<< n) - 1
+
+/-- Three times the number of triangles (3-cliques) of `G`: the sum over the edges `xy` of the number of
+common neighbours of `x` and `y`. -/
+def triCount3 : Nat :=
+  edges.foldl (fun acc e => acc + popcount (n+1) (adjMasks.getD e.1 0 &&& adjMasks.getD e.2 0)) 0
+
+/-- The link of `x` is a single cycle through all of `N(x)`. The link of `x` in the 2-complex whose triangles
+are all 3-cliques of `G` is the induced graph `G[N(x)]` (its edges `yz` are exactly the triangles `xyz`).
+Checked: `N(x)` is nonempty, every `y ∈ N(x)` has exactly two neighbours in `N(x)`, and `G[N(x)]` is
+connected (growing from one vertex inside `N(x)` reaches all of `N(x)`). -/
+def linkCycle (x : Nat) : Bool :=
+  let A := adjMasks.getD x 0
+  !Nat.beq A 0 &&
+  (List.range n).all (fun y =>
+    cond (Nat.beq ((A >>> y) % 2) 1) (Nat.beq (popcount (n+1) (adjMasks.getD y 0 &&& A)) 2) true) &&
+  Nat.beq (grow A n (lowBit A)) A
+
+/-- (6) `G` is the 1-skeleton of a triangulation of the 2-sphere: `G` is a simple graph on `@N@` vertices with
+`@E@ = 3·@N@ − 6` edges (sorted, distinct, `x < y < @N@`; `adjMasks` are its neighbourhoods), `G` is connected,
+the link of every vertex is a single cycle (`linkCycle`), and `G` has `2·@N@ − 4` triangles.
+Then the complex `K` of all vertices, edges and 3-cliques is a closed connected surface with
+`χ(K) = V − E + F = 2`, hence `K ≅ S²` by the classification of closed surfaces. -/
+def sphereOk : Bool :=
+  Nat.beq edges.length (3 * n - 6) && edgesSorted edges &&
+  edges.all (fun e => Nat.blt e.1 e.2 && Nat.blt e.2 n) &&
+  adjMasks == (List.range n).map adjOf &&
+  Nat.beq (grow allV n (bit 0)) allV &&
+  (List.range n).all linkCycle &&
+  Nat.beq triCount3 (3 * (2 * n - 4))
+
+/-- (6) `G` is a triangulation of the sphere (see `sphereOk`). -/
+theorem @LOW@_sphere : sphereOk = true := by decide +kernel
+
+/-- `G − m` is connected (`m` a vertex set; `G − m` empty counts as connected). -/
+def noSep (m : Nat) : Bool :=
+  let R := allV ^^^ m
+  Nat.beq (grow R n (lowBit R)) R
+
+/-- `ext34 f s last mask len`: extend the path `s … last` (vertex set `mask`, `len` vertices, all `> s` except
+`s`) and call `noSep` on every cycle of length 3 or 4 closed by an edge back to `s`. Every 3- and 4-cycle of `G`
+is reached from its least vertex. -/
+def ext34 : Nat → Nat → Nat → Nat → Nat → Bool
+  | 0, _, _, _, _ => true
+  | f+1, s, last, mask, len =>
+    (adjLists.getD last []).all (fun y =>
+      cond (Nat.blt s y && Nat.beq ((mask >>> y) % 2) 0)
+        (let mask' := mask ||| bit y
+         let len' := len + 1
+         cond (Nat.ble 3 len' && Nat.beq ((adjMasks.getD y 0 >>> s) % 2) 1) (noSep mask') true &&
+         cond (Nat.blt len' 4) (ext34 f s y mask' len') true)
+        true)
+
+/-- (7) 5-connectivity: `sphereOk`, at least 6 vertices, the neighbour lists `adjLists` agree with `adjMasks`,
+and no cycle of length 3 or 4 separates `G`. For a triangulation of the sphere this implies that `G` has no
+vertex cut of size at most 4 (a minimal vertex cut of size at most 4 contains a separating 3- or 4-cycle;
+proof in `SPHERE_NOTES.md`), i.e. `G` is 5-connected. -/
+def conn5Ok : Bool :=
+  sphereOk && Nat.ble 6 n &&
+  adjLists.length == n && adjLists.all (fun l => l.all (fun y => Nat.blt y n)) &&
+  (List.range n).all (fun x =>
+    Nat.beq (adjMasks.getD x 0) ((adjLists.getD x []).foldl (fun a y => a ||| bit y) 0)) &&
+  (List.range n).all (fun s => ext34 3 s s (bit s) 1)
+
+/-- (7) `G` is 5-connected (see `conn5Ok`). -/
+theorem @LOW@_conn5 : conn5Ok = true := by decide +kernel

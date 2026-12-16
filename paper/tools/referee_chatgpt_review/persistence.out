@@ -1,0 +1,7 @@
+witness87.txt: base class 20 up to names, all bad True
+  d=6: |V|=88 |E|=258 (3n-6=258) deg v=6; class of extended colouring: 40 up to names; all bad True; every member restricts into the base class True; restrictions cover the base class True
+  d=7: |V|=89 |E|=261 (3n-6=261) deg v=7; class of extended colouring: 80 up to names; all bad True; every member restricts into the base class True; restrictions cover the base class True
+witness67.txt: base class 20 up to names, all bad True
+  d=6: |V|=68 |E|=198 (3n-6=198) deg v=6; class of extended colouring: 40 up to names; all bad True; every member restricts into the base class True; restrictions cover the base class True
+  d=7: |V|=69 |E|=201 (3n-6=201) deg v=7; class of extended colouring: 80 up to names; all bad True; every member restricts into the base class True; restrictions cover the base class True
+witness81, all chains of all 20 members: (type, #components of K-S) -> count: [(('meets ring', 1), 110), (('meets ring', 2), 50), (('misses ring', 1), 10)]

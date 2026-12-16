@@ -1,0 +1,55 @@
+
+/-! ## One Kempe class: a spanning cycle of single Kempe changes on `S` -/
+
+/-- An ordering `t_0, …, t_@NSM1@` of `S`: `t_k = S[tour[k]]`. `t_0` is the member equal to the first listed
+colouring up to colour names; the order is the Hamiltonian cycle of the switch graph found by `gen.py`. -/
+def tour : List Nat := @TOUR@
+
+/-- `steps[k] = (a, b, x)`: in `t_k`, switch the colours `a < b` on the component of `x`. -/
+def steps : List (Nat × Nat × Nat) := @STEPS@
+
+/-- The key (colouring up to colour names) of the result of one Kempe change of `c`: with `A`, `B` the
+classes of the colours `a`, `b` in `G − v`, `K` is grown from `{x}` inside `A ∪ B` by neighbourhood steps
+(so `G[K]` is connected and contains `x`), and is checked to be closed in `A ∪ B` (`N(K) ∩ (A ∪ B) ⊆ K`),
+so `K` is the whole connected component of `x` in the subgraph of `G − v` induced by the colours `a`, `b`.
+The colours `a`, `b` are swapped on `K`; the other two classes are unchanged. A malformed step (`a ≥ b`,
+`b ≥ 4`, `x` not of colour `a` or `b`, `K` not closed) gives `[]`, which is no key. -/
+def stepKey (c : List Nat) (a b x : Nat) : List Nat :=
+  let A := cls c a
+  let B := cls c b
+  let M := A ||| B
+  let K := grow M n (bit x)
+  cond (Nat.blt a b && Nat.blt b 4 && !Nat.beq (M &&& bit x) 0 && sub (nbhd K &&& M) K)
+    (sortN ((List.range 4).map (fun k =>
+      cond (Nat.beq k a) ((A ^^^ (A &&& K)) ||| (B &&& K))
+        (cond (Nat.beq k b) ((B ^^^ (B &&& K)) ||| (A &&& K)) (cls c k)))))
+    []
+
+/-- `tour` is a permutation of `0, …, @NSM1@`, there are @NS@ steps, and step `k` turns `t_k` into
+`t_{k+1 mod @NS@}` up to colour names. -/
+def oneClassOk : Bool :=
+  dataOk &&
+  sortN tour == List.range @NS@ && Nat.beq steps.length @NS@ &&
+  (List.range @NS@).all (fun k =>
+    let st := steps.getD k (0, 0, 0)
+    stepKey (S.getD (tour.getD k 0) []) st.1 st.2.1 st.2.2 == Skeys.getD (tour.getD ((k + 1) % @NS@) 0) [])
+
+/-- **@MOD@ (the @NS@ members of `S` form one Kempe class).**
+
+`oneClassOk = true` certifies, besides `dataOk` (in particular: the keys of the @NS@ members of `S` are pairwise
+distinct, that is, the members are pairwise distinct up to a permutation of the colour names, and each listed
+colouring equals a member up to colour names):
+* `tour` lists every index `0..@NSM1@` of `S` exactly once; write `t_k = S[tour[k]]`;
+* for every `k < @NS@`, with `steps[k] = (a, b, x)`: `x` is a vertex of `G − v` of colour `a` or `b` in `t_k`,
+  and swapping `a` and `b` on the connected component `K` of `x` in the subgraph of `G − v` induced by the
+  vertices of colour `a` or `b` gives a colouring equal to `t_{k+1 mod @NS@}` up to colour names.
+"Component" means: `K` is obtained from `{x}` by repeatedly adding neighbours (in `G`, vertex `v = 0`
+excluded) of colour `a` or `b`, so `G[K]` is connected, and `K` is checked to have no neighbour of colour
+`a` or `b` outside `K`; together, `K` is exactly the component of `x`.
+
+So the switch graph on `S` (single Kempe changes, colourings up to colour names) has a spanning cycle and is
+connected: every member of `S` is in the Kempe class of `t_0`. With `@LOW@_closed` (every single Kempe change
+of a member gives a member) the Kempe class of `t_0` is exactly `S`, @NS@ colourings up to colour names, all
+bad. Not certified here: that the Boolean program expresses this (read by inspection), and the
+correspondence of the Lean data with the witness text file (rests on `gen.py`). -/
+theorem @LOW@_oneclass : oneClassOk = true := by decide +kernel

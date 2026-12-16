@@ -1,0 +1,154 @@
+/-! ## Bitmask helpers (kernel-accelerated `Nat` operations only) -/
+
+/-- The singleton mask `{i}`. -/
+def bit (i : Nat) : Nat := 1 <<< i
+
+/-- `{1, …, @NM1@}`: the vertex set of `G − v`. -/
+def full : Nat := (1 <<< n) - 2
+
+/-- `{1, …, 5}`. -/
+def nbrV : Nat := (1 <<< 6) - 2
+
+/-- Number of set bits, with fuel. -/
+def popcount : Nat → Nat → Nat
+  | 0, _ => 0
+  | f+1, m => cond (Nat.beq m 0) 0 (m % 2 + popcount f (m >>> 1))
+
+/-- Neighbourhood mask of vertex `x` in `G`, computed from the edge list. -/
+def adjOf (x : Nat) : Nat :=
+  edges.foldl (fun acc e => cond (Nat.beq e.1 x) (acc ||| bit e.2) (cond (Nat.beq e.2 x) (acc ||| bit e.1) acc)) 0
+
+/-- `X ⊆ Y` for masks. -/
+def sub (X Y : Nat) : Bool := Nat.beq (X &&& Y) X
+
+/-- `nbhdAux ms c acc`: union of `ms[i]` over the set bits `i` of `c`. -/
+def nbhdAux : List Nat → Nat → Nat → Nat
+  | [], _, acc => acc
+  | m :: ms, c, acc => nbhdAux ms (c >>> 1) (cond (Nat.beq (c % 2) 1) (acc ||| m) acc)
+
+/-- `N(X)`: union of the `G`-neighbourhoods of the vertices in `X`. -/
+def nbhd (X : Nat) : Nat := nbhdAux adjMasks X 0
+
+/-- Grow `c` inside `M` by neighbourhood steps until it stops changing (fuelled). -/
+def grow (M : Nat) : Nat → Nat → Nat
+  | 0, c => c
+  | f+1, c =>
+    let c' := (c ||| nbhd c) &&& M
+    cond (Nat.beq c' c) c (grow M f c')
+
+/-- The lowest set bit of a nonzero mask, as a singleton mask. -/
+def lowBit (r : Nat) : Nat := r ^^^ (r &&& (r - 1))
+
+/-- `allComps M p f r`: `r` is a union of components of `G[M]` (`M ⊆ V(G − v)`); every component `K` of
+`G[M]` inside `r` is found as the closure of one of its vertices, is checked to be closed in `G[M]`
+(`N(K) ∩ M ⊆ K`, so `K` really is a whole component: it is connected by construction and closed by
+this test), and must satisfy `p K`. -/
+def allComps (M : Nat) (p : Nat → Bool) : Nat → Nat → Bool
+  | 0, r => Nat.beq r 0
+  | f+1, r =>
+    cond (Nat.beq r 0) true
+      (let K := grow M n (lowBit r)
+       sub (nbhd K &&& M) K && sub K r && p K && allComps M p f (r ^^^ K))
+
+/-! ## Colourings as colour classes -/
+
+/-- Colour class `k` of a colouring given as a list (entry 0, the vertex `v`, is ignored). -/
+def classAux : List Nat → Nat → Nat → Nat → Nat
+  | [], _, _, acc => acc
+  | c :: cs, k, i, acc => classAux cs k (i+1) (cond (Nat.beq c k && !Nat.beq i 0) (acc ||| bit i) acc)
+
+def cls (c : List Nat) (k : Nat) : Nat := classAux c k 0 0
+
+def insertSorted (x : Nat) : List Nat → List Nat
+  | [] => [x]
+  | y :: ys => cond (Nat.ble x y) (x :: y :: ys) (y :: insertSorted x ys)
+
+def sortN : List Nat → List Nat
+  | [] => []
+  | x :: xs => insertSorted x (sortN xs)
+
+/-- The colouring up to a permutation of colour names: its four colour classes, sorted as numbers.
+Two colourings have the same `key` iff one is obtained from the other by renaming colours. -/
+def key (c : List Nat) : List Nat := sortN [cls c 0, cls c 1, cls c 2, cls c 3]
+
+def nodup : List (List Nat) → Bool
+  | [] => true
+  | x :: xs => !xs.contains x && nodup xs
+
+/-! ## The checks -/
+
+/-- Data consistency: the adjacency masks are those of the edge list, `Skeys` lists the keys of `S`
+(so `S` has @NS@ distinct members up to colour names), and each of the @NLW@ listed colourings is in `S`
+up to colour names. -/
+def dataOk : Bool :=
+  adjMasks == (List.range n).map adjOf &&
+  Nat.beq listed.length @NL@ && listed.all (fun c => Nat.beq c.length n) &&
+  Nat.beq S.length @NS@ && S.all (fun c => Nat.beq c.length n) &&
+  S.map key == Skeys && nodup Skeys &&
+  listed.all (fun c => Skeys.contains (key c))
+
+/-- (1) the four classes partition `V(G − v)` (every vertex `1..@NM1@` gets exactly one colour in `{0,1,2,3}`)
+and each class is independent in `G`; (2) each class meets `{1,…,5}` (four distinct colours there). -/
+def memberOk : List Nat → Bool
+  | [A, B, C, D] =>
+    Nat.beq (A ||| B ||| C ||| D) full &&
+    Nat.beq (A &&& B) 0 && Nat.beq (A &&& C) 0 && Nat.beq (A &&& D) 0 &&
+    Nat.beq (B &&& C) 0 && Nat.beq (B &&& D) 0 && Nat.beq (C &&& D) 0 &&
+    [A, B, C, D].all (fun X => Nat.beq (nbhd X &&& X) 0) &&
+    [A, B, C, D].all (fun X => !Nat.beq (X &&& nbrV) 0)
+  | _ => false
+
+/-- Swap the classes `X`, `Y` on `K` and return the key of the result (`Z`, `W` untouched). -/
+def switchKey (X Y Z W K : Nat) : List Nat :=
+  sortN [(X ^^^ (X &&& K)) ||| (Y &&& K), (Y ^^^ (Y &&& K)) ||| (X &&& K), Z, W]
+
+/-- (3) for the colour pair `{X, Y}`: every component `K` of `G[X ∪ Y]` gives a switched colouring in `S`
+up to colour names. -/
+def pairClosed (X Y Z W : Nat) : Bool :=
+  allComps (X ||| Y) (fun K => Skeys.contains (switchKey X Y Z W K)) n (X ||| Y)
+
+/-- (3) for all six colour pairs of a member. -/
+def closedAt : List Nat → Bool
+  | [A, B, C, D] =>
+    pairClosed A B C D && pairClosed A C B D && pairClosed A D B C &&
+    pairClosed B C A D && pairClosed B D A C && pairClosed C D A B
+  | _ => false
+
+/-- (4) triangulation data: @N@ vertices, @E@ = 3·@N@ − 6 distinct edges `x < y < @N@`, every edge lies in exactly
+two triangles, and `N(v) = {1,…,5}`. (Not by itself a planarity certificate; see `sphereOk`, (6) below.
+Not used by (1)–(3).) -/
+def edgesSorted : List (Nat × Nat) → Bool
+  | e :: f :: es => (Nat.blt e.1 f.1 || (Nat.beq e.1 f.1 && Nat.blt e.2 f.2)) && edgesSorted (f :: es)
+  | _ => true
+
+def triangOk : Bool :=
+  Nat.beq edges.length (3 * n - 6) && edgesSorted edges &&
+  edges.all (fun e => Nat.blt e.1 e.2 && Nat.blt e.2 n) &&
+  edges.all (fun e => Nat.beq (popcount (n+1) (adjMasks.getD e.1 0 &&& adjMasks.getD e.2 0)) 2) &&
+  Nat.beq (adjMasks.getD 0 0) nbrV
+
+def closureCheck : Bool := dataOk && Skeys.all memberOk && Skeys.all closedAt
+
+/-- **@MOD@ (Kempe closure of an explicit @NS@-set).**
+
+Let `G` be the graph on vertices `0..@NM1@` with edge list `edges`, `v = 0`, and let `S` be the explicit list of
+@NS@ colourings (lists of @N@ numbers; entry `i` is the colour in `{0,1,2,3}` of vertex `i`, entry 0 ignored).
+`closureCheck = true` certifies:
+* the @NS@ members of `S` are pairwise distinct even up to renaming colours, and each of the @NLW@ colourings
+  `listed` from the witness file equals a member of `S` up to renaming colours;
+* (1) every member of `S` is a proper 4-colouring of `G − v` (vertices `1..@NM1@`; edges at `0` are ignored);
+* (2) every member uses four distinct colours on `{1,2,3,4,5}` (= `N(v)`, see `triangOk`);
+* (3) for every member `c`, every pair of colours `{a,b}`, and every connected component `K` of the subgraph
+  of `G − v` induced by the vertices of colour `a` or `b`, swapping `a` and `b` on `K` gives a colouring equal
+  to a member of `S` up to a permutation of the four colour names.
+In particular `S` is a union of Kempe classes; since `S` is the class of its first member as computed by
+`gen.py`, it is that Kempe class, and no member extends to `v` (by (2)).
+
+Not certified here: planarity of `G` (certified separately: `@LOW@_sphere`, `G` triangulates the 2-sphere),
+or that `S` is a single Kempe class (connectivity of the switch graph on `S`); neither is needed for the
+closure statement. Correspondence with the witness text file rests on `gen.py`, which copies it verbatim. -/
+theorem @LOW@_closed : closureCheck = true := by decide +kernel
+
+/-- (4) Triangulation data (see `triangOk`). -/
+theorem @LOW@_triangulation : triangOk = true := by decide +kernel
+

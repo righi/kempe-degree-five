@@ -1,0 +1,119 @@
+base 81: class 20 all bad True
+base pattern (distinct PQVY, link pattern PVQPVPVQ, U in {V,Y}) over class: {(True, True, True)}
+--- k = 1
+identical to witness87 edge set: True 255 255
+lifted seed equals witness87 seed up to names: True
+triangulation ok/n/E/F/Euler/mindeg: (True, 87, 255, 170, 2, 5)  deg u=15: 8 (claim 5+3k = 8 )
+cycles (count, separating, separating isolating 1 vertex): {3: (170, 0, 0), 4: (255, 0, 0), 5: (554, 44, 44)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 8)]
+--- k = 2
+triangulation ok/n/E/F/Euler/mindeg: (True, 93, 273, 182, 2, 5)  deg u=15: 11 (claim 5+3k = 11 )
+cycles (count, separating, separating isolating 1 vertex): {3: (182, 0, 0), 4: (273, 0, 0), 5: (596, 50, 50)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 11)]
+--- k = 3
+triangulation ok/n/E/F/Euler/mindeg: (True, 99, 291, 194, 2, 5)  deg u=15: 14 (claim 5+3k = 14 )
+cycles (count, separating, separating isolating 1 vertex): {3: (194, 0, 0), 4: (291, 0, 0), 5: (638, 56, 56)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 14)]
+--- k = 4
+triangulation ok/n/E/F/Euler/mindeg: (True, 105, 309, 206, 2, 5)  deg u=15: 17 (claim 5+3k = 17 )
+cycles (count, separating, separating isolating 1 vertex): {3: (206, 0, 0), 4: (309, 0, 0), 5: (680, 62, 62)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 17)]
+--- k = 5
+triangulation ok/n/E/F/Euler/mindeg: (True, 111, 327, 218, 2, 5)  deg u=15: 20 (claim 5+3k = 20 )
+cycles (count, separating, separating isolating 1 vertex): {3: (218, 0, 0), 4: (327, 0, 0), 5: (722, 68, 68)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 20)]
+--- k = 6
+triangulation ok/n/E/F/Euler/mindeg: (True, 117, 345, 230, 2, 5)  deg u=15: 23 (claim 5+3k = 23 )
+cycles (count, separating, separating isolating 1 vertex): {3: (230, 0, 0), 4: (345, 0, 0), 5: (764, 74, 74)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 23)]
+--- k = 7
+triangulation ok/n/E/F/Euler/mindeg: (True, 123, 363, 242, 2, 5)  deg u=15: 26 (claim 5+3k = 26 )
+cycles (count, separating, separating isolating 1 vertex): {3: (242, 0, 0), 4: (363, 0, 0), 5: (806, 80, 80)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 26)]
+--- k = 8
+triangulation ok/n/E/F/Euler/mindeg: (True, 129, 381, 254, 2, 5)  deg u=15: 29 (claim 5+3k = 29 )
+cycles (count, separating, separating isolating 1 vertex): {3: (254, 0, 0), 4: (381, 0, 0), 5: (848, 86, 86)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 29)]
+--- k = 9
+triangulation ok/n/E/F/Euler/mindeg: (True, 135, 399, 266, 2, 5)  deg u=15: 32 (claim 5+3k = 32 )
+cycles (count, separating, separating isolating 1 vertex): {3: (266, 0, 0), 4: (399, 0, 0), 5: (890, 92, 92)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 32)]
+--- k = 10
+triangulation ok/n/E/F/Euler/mindeg: (True, 141, 417, 278, 2, 5)  deg u=15: 35 (claim 5+3k = 35 )
+cycles (count, separating, separating isolating 1 vertex): {3: (278, 0, 0), 4: (417, 0, 0), 5: (932, 98, 98)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 35)]
+--- k = 11
+triangulation ok/n/E/F/Euler/mindeg: (True, 147, 435, 290, 2, 5)  deg u=15: 38 (claim 5+3k = 38 )
+cycles (count, separating, separating isolating 1 vertex): {3: (290, 0, 0), 4: (435, 0, 0), 5: (974, 104, 104)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 38)]
+--- k = 12
+triangulation ok/n/E/F/Euler/mindeg: (True, 153, 453, 302, 2, 5)  deg u=15: 41 (claim 5+3k = 41 )
+cycles (count, separating, separating isolating 1 vertex): {3: (302, 0, 0), 4: (453, 0, 0), 5: (1016, 110, 110)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 41)]
+--- k = 13
+triangulation ok/n/E/F/Euler/mindeg: (True, 159, 471, 314, 2, 5)  deg u=15: 44 (claim 5+3k = 44 )
+cycles (count, separating, separating isolating 1 vertex): {3: (314, 0, 0), 4: (471, 0, 0), 5: (1058, 116, 116)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 44)]
+--- k = 14
+triangulation ok/n/E/F/Euler/mindeg: (True, 165, 489, 326, 2, 5)  deg u=15: 47 (claim 5+3k = 47 )
+cycles (count, separating, separating isolating 1 vertex): {3: (326, 0, 0), 4: (489, 0, 0), 5: (1100, 122, 122)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 47)]
+--- k = 15
+triangulation ok/n/E/F/Euler/mindeg: (True, 171, 507, 338, 2, 5)  deg u=15: 50 (claim 5+3k = 50 )
+cycles (count, separating, separating isolating 1 vertex): {3: (338, 0, 0), 4: (507, 0, 0), 5: (1142, 128, 128)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 50)]
+--- k = 16
+triangulation ok/n/E/F/Euler/mindeg: (True, 177, 525, 350, 2, 5)  deg u=15: 53 (claim 5+3k = 53 )
+cycles (count, separating, separating isolating 1 vertex): {3: (350, 0, 0), 4: (525, 0, 0), 5: (1184, 134, 134)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 53)]
+--- k = 17
+triangulation ok/n/E/F/Euler/mindeg: (True, 183, 543, 362, 2, 5)  deg u=15: 56 (claim 5+3k = 56 )
+cycles (count, separating, separating isolating 1 vertex): {3: (362, 0, 0), 4: (543, 0, 0), 5: (1226, 140, 140)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 56)]
+--- k = 18
+triangulation ok/n/E/F/Euler/mindeg: (True, 189, 561, 374, 2, 5)  deg u=15: 59 (claim 5+3k = 59 )
+cycles (count, separating, separating isolating 1 vertex): {3: (374, 0, 0), 4: (561, 0, 0), 5: (1268, 146, 146)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 59)]
+--- k = 19
+triangulation ok/n/E/F/Euler/mindeg: (True, 195, 579, 386, 2, 5)  deg u=15: 62 (claim 5+3k = 62 )
+cycles (count, separating, separating isolating 1 vertex): {3: (386, 0, 0), 4: (579, 0, 0), 5: (1310, 152, 152)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 62)]
+--- k = 20
+triangulation ok/n/E/F/Euler/mindeg: (True, 201, 597, 398, 2, 5)  deg u=15: 65 (claim 5+3k = 65 )
+cycles (count, separating, separating isolating 1 vertex): {3: (398, 0, 0), 4: (597, 0, 0), 5: (1352, 158, 158)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 65)]
+--- k = 21
+triangulation ok/n/E/F/Euler/mindeg: (True, 207, 615, 410, 2, 5)  deg u=15: 68 (claim 5+3k = 68 )
+cycles (count, separating, separating isolating 1 vertex): {3: (410, 0, 0), 4: (615, 0, 0), 5: (1394, 164, 164)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 68)]
+--- k = 22
+triangulation ok/n/E/F/Euler/mindeg: (True, 213, 633, 422, 2, 5)  deg u=15: 71 (claim 5+3k = 71 )
+cycles (count, separating, separating isolating 1 vertex): {3: (422, 0, 0), 4: (633, 0, 0), 5: (1436, 170, 170)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 71)]
+--- k = 23
+triangulation ok/n/E/F/Euler/mindeg: (True, 219, 651, 434, 2, 5)  deg u=15: 74 (claim 5+3k = 74 )
+cycles (count, separating, separating isolating 1 vertex): {3: (434, 0, 0), 4: (651, 0, 0), 5: (1478, 176, 176)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 74)]

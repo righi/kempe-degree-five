@@ -1,0 +1,21 @@
+base 81: class 20 all bad True
+base pattern (distinct PQVY, link pattern PVQPVPVQ, U in {V,Y}) over class: {(True, True, True)}
+--- k = 10
+triangulation ok/n/E/F/Euler/mindeg: (True, 141, 417, 278, 2, 5)  deg u=15: 35 (claim 5+3k = 35 )
+cycles (count, separating, separating isolating 1 vertex): {3: (278, 0, 0), 4: (417, 0, 0), 5: (932, 98, 98)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 35)]
+--- k = 23
+triangulation ok/n/E/F/Euler/mindeg: (True, 219, 651, 434, 2, 5)  deg u=15: 74 (claim 5+3k = 74 )
+cycles (count, separating, separating isolating 1 vertex): {3: (434, 0, 0), 4: (651, 0, 0), 5: (1478, 176, 176)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 74)]
+--- k = 40
+triangulation ok/n/E/F/Euler/mindeg: (True, 321, 957, 638, 2, 5)  deg u=15: 125 (claim 5+3k = 125 )
+cycles (count, separating, separating isolating 1 vertex): {3: (638, 0, 0), 4: (957, 0, 0), 5: (2192, 278, 278)}
+class size 20 all bad True all proper True | lifts of 20 base states == class: True
+z=16 degree 5 neighbour degrees [('11', 5), ('12', 5), ('13', 5), ('14', 5), ('15', 125)]
+
+real	0m1.537s
+user	0m0.030s
+sys	0m0.030s

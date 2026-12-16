@@ -1,0 +1,31 @@
+(A) concentric example, degree-4 cap:
+  n=10 m=24 (3n-6=24) planar=True simple=True -> maximal planar = simple plane triangulation
+  deg v = 4 ring ['y0', 'y1', 'y2', 'y3']
+  colouring of G-v proper: True
+  ab-chain ['x0', 'x1', 'x2', 'x3'] misses ring: True | components of K-S: 2 | dual cut: 12 edges, 2 component(s), 2-regular True
+  separating triangles: 0  min degree: 4
+(A) degree-5 variant (face v y0 y1 subdivided by w, c(w)=a):
+  n=11 m=27 (3n-6=27) planar=True simple=True -> maximal planar = simple plane triangulation
+  deg v = 5 ring ['w', 'y0', 'y1', 'y2', 'y3']
+  colouring of G-v proper: True
+  ab-chain ['x0', 'x1', 'x2', 'x3'] misses ring: True | components of K-S: 2 | dual cut: 12 edges, 2 component(s), 2-regular True
+  ab-chain ['w'] misses ring: False | components of K-S: 1 | dual cut: 3 edges, 1 component(s), 2-regular True
+  separating triangles: 1  min degree: 3
+(B) witness67.txt: labelled class 480 (= 20 up to names), all bad True; ring-missing chain occurrences 240; failures 0
+    chain [11, 16]: cut length 8, induced tree True, components of K-S 1, dual-cut components 1, 2-regular True  (x48)
+    chain [12, 16]: cut length 8, induced tree True, components of K-S 1, dual-cut components 1, 2-regular True  (x48)
+    chain [13, 16]: cut length 8, induced tree True, components of K-S 1, dual-cut components 1, 2-regular True  (x48)
+    chain [14, 16]: cut length 8, induced tree True, components of K-S 1, dual-cut components 1, 2-regular True  (x48)
+    chain [15, 16]: cut length 8, induced tree True, components of K-S 1, dual-cut components 1, 2-regular True  (x48)
+(B) witness81.txt: labelled class 480 (= 20 up to names), all bad True; ring-missing chain occurrences 240; failures 0
+    chain [11, 16]: cut length 8, induced tree True, components of K-S 1, dual-cut components 1, 2-regular True  (x48)
+    chain [12, 16]: cut length 8, induced tree True, components of K-S 1, dual-cut components 1, 2-regular True  (x48)
+    chain [13, 16]: cut length 8, induced tree True, components of K-S 1, dual-cut components 1, 2-regular True  (x48)
+    chain [14, 16]: cut length 8, induced tree True, components of K-S 1, dual-cut components 1, 2-regular True  (x48)
+    chain [15, 16]: cut length 8, induced tree True, components of K-S 1, dual-cut components 1, 2-regular True  (x48)
+(B) witness87.txt: labelled class 480 (= 20 up to names), all bad True; ring-missing chain occurrences 240; failures 0
+    chain [11, 16]: cut length 8, induced tree True, components of K-S 1, dual-cut components 1, 2-regular True  (x48)
+    chain [12, 16]: cut length 8, induced tree True, components of K-S 1, dual-cut components 1, 2-regular True  (x48)
+    chain [13, 16]: cut length 8, induced tree True, components of K-S 1, dual-cut components 1, 2-regular True  (x48)
+    chain [14, 16]: cut length 8, induced tree True, components of K-S 1, dual-cut components 1, 2-regular True  (x48)
+    chain [15, 16, 84]: cut length 14, induced tree True, components of K-S 1, dual-cut components 1, 2-regular True  (x48)

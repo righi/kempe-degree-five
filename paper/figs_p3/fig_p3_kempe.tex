@@ -1,0 +1,106 @@
+\documentclass[tikz,border=2mm]{standalone}
+\usetikzlibrary{shapes.geometric,patterns,calc,arrows.meta}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% four colours: distinguished by fill, by shape and (where large enough) by the letter
+\definecolor{colA}{HTML}{F0E442}% a: yellow circle
+\definecolor{colB}{HTML}{56B4E9}% b: sky-blue square
+\definecolor{colC}{HTML}{D55E00}% c: vermillion diamond
+\definecolor{colD}{HTML}{3B3B98}% d: dark-blue triangle
+\tikzset{
+  ka/.style={circle,draw=black,fill=colA,inner sep=0pt,minimum size=#1},
+  kb/.style={rectangle,draw=black,fill=colB,inner sep=0pt,minimum size=0.86*#1},
+  kc/.style={diamond,draw=black,fill=colC,inner sep=0pt,minimum size=1.15*#1,text=white},
+  kd/.style={regular polygon,regular polygon sides=3,draw=black,fill=colD,inner sep=0pt,minimum size=1.3*#1,text=white},
+}
+
+\begin{document}
+\begin{tikzpicture}[font=\small]
+\draw[black!35,dash pattern=on 1pt off 1.5pt] (0.000,0.1) circle (4.6);
+\draw[black!45,line width=0.6pt] (0.000,0.000) -- (0.000,1.450);
+\draw[black!45,line width=0.6pt] (0.000,0.000) -- (-1.379,0.448);
+\draw[black!45,line width=0.6pt] (0.000,0.000) -- (-0.852,-1.173);
+\draw[black!45,line width=0.6pt] (0.000,0.000) -- (0.852,-1.173);
+\draw[black!45,line width=0.6pt] (0.000,0.000) -- (1.379,0.448);
+\draw[black!45,line width=0.6pt] (0.000,1.450) -- (-1.379,0.448);
+\draw[black!45,line width=0.6pt] (-1.379,0.448) -- (-0.852,-1.173);
+\draw[black!45,line width=0.6pt] (-0.852,-1.173) -- (0.852,-1.173);
+\draw[black!45,line width=0.6pt] (0.852,-1.173) -- (1.379,0.448);
+\draw[black!45,line width=0.6pt] (1.379,0.448) -- (0.000,1.450);
+\draw[line width=2.6pt,black] (-1.379,0.448) -- (-2.260,1.896);
+\draw[line width=2.6pt,black] (-2.260,1.896) -- (2.260,1.896);
+\draw[line width=2.6pt,black] (2.260,1.896) -- (1.379,0.448);
+\draw[black!45,line width=0.6pt] (0.000,1.450) -- (-2.260,1.896);
+\draw[black!45,line width=0.6pt] (0.000,1.450) -- (2.260,1.896);
+\draw[line width=2.6pt,black,dash pattern=on 5pt off 2.5pt] (0.852,-1.173) -- (1.616,-2.225);
+\draw[line width=2.6pt,black,dash pattern=on 5pt off 2.5pt] (1.616,-2.225) -- (3.026,-2.539);
+\draw[black!45,line width=0.6pt] (-0.852,-1.173) -- (-0.495,-2.807);
+\draw[black!45,line width=0.6pt] (0.852,-1.173) -- (-0.495,-2.807);
+\draw[black!45,line width=0.6pt] (-0.495,-2.807) -- (1.616,-2.225);
+\draw[black!45,line width=0.6pt] (-0.495,-2.807) -- (3.026,-2.539);
+\node[circle,draw,fill=white,minimum size=7mm,inner sep=0pt] at (0.000,0.000) {$v$};
+\node[ka=6.5mm,font=\bfseries] at (0.000,1.450) {a};
+\node[kb=6.5mm,font=\bfseries] at (-1.379,0.448) {b};
+\node[ka=6.5mm,font=\bfseries] at (-0.852,-1.173) {a};
+\node[kc=6.5mm,font=\bfseries] at (0.852,-1.173) {c};
+\node[kd=6.5mm,font=\bfseries] at (1.379,0.448) {d};
+\node[kd=6.5mm,font=\bfseries] at (-2.260,1.896) {d};
+\node[kb=6.5mm,font=\bfseries] at (2.260,1.896) {b};
+\node[kb=6.5mm,font=\bfseries] at (1.616,-2.225) {b};
+\node[kc=6.5mm,font=\bfseries] at (3.026,-2.539) {c};
+\node[kd=6.5mm,font=\bfseries] at (-0.495,-2.807) {d};
+\node[font=\footnotesize] at (-0.578,1.298) {$r_0$};
+\node[font=\footnotesize] at (-1.413,-0.149) {$r_1$};
+\node[font=\footnotesize] at (-0.295,-1.390) {$r_2$};
+\node[font=\footnotesize] at (1.231,-0.711) {$r_3$};
+\node[font=\footnotesize] at (1.056,0.951) {$r_4$};
+\node[align=center] at (0.000,-5.3) {before: ring $a\,b\,a\,c\,d$, no colour free at $v$};
+\draw[black!35,dash pattern=on 1pt off 1.5pt] (11.000,0.1) circle (4.6);
+\draw[black!45,line width=0.6pt] (11.000,0.000) -- (11.000,1.450);
+\draw[black!45,line width=0.6pt] (11.000,0.000) -- (9.621,0.448);
+\draw[black!45,line width=0.6pt] (11.000,0.000) -- (10.148,-1.173);
+\draw[black!45,line width=0.6pt] (11.000,0.000) -- (11.852,-1.173);
+\draw[black!45,line width=0.6pt] (11.000,0.000) -- (12.379,0.448);
+\draw[black!45,line width=0.6pt] (11.000,1.450) -- (9.621,0.448);
+\draw[black!45,line width=0.6pt] (9.621,0.448) -- (10.148,-1.173);
+\draw[black!45,line width=0.6pt] (10.148,-1.173) -- (11.852,-1.173);
+\draw[black!45,line width=0.6pt] (11.852,-1.173) -- (12.379,0.448);
+\draw[black!45,line width=0.6pt] (12.379,0.448) -- (11.000,1.450);
+\draw[line width=2.6pt,black] (9.621,0.448) -- (8.740,1.896);
+\draw[line width=2.6pt,black] (8.740,1.896) -- (13.260,1.896);
+\draw[line width=2.6pt,black] (13.260,1.896) -- (12.379,0.448);
+\draw[black!45,line width=0.6pt] (11.000,1.450) -- (8.740,1.896);
+\draw[black!45,line width=0.6pt] (11.000,1.450) -- (13.260,1.896);
+\draw[line width=2.6pt,black,dash pattern=on 5pt off 2.5pt] (11.852,-1.173) -- (12.616,-2.225);
+\draw[line width=2.6pt,black,dash pattern=on 5pt off 2.5pt] (12.616,-2.225) -- (14.026,-2.539);
+\draw[black!45,line width=0.6pt] (10.148,-1.173) -- (10.505,-2.807);
+\draw[black!45,line width=0.6pt] (11.852,-1.173) -- (10.505,-2.807);
+\draw[black!45,line width=0.6pt] (10.505,-2.807) -- (12.616,-2.225);
+\draw[black!45,line width=0.6pt] (10.505,-2.807) -- (14.026,-2.539);
+\node[kc=7mm,font=\bfseries] at (11.000,0.000) {c};
+\node[ka=6.5mm,font=\bfseries] at (11.000,1.450) {a};
+\node[kb=6.5mm,font=\bfseries] at (9.621,0.448) {b};
+\node[ka=6.5mm,font=\bfseries] at (10.148,-1.173) {a};
+\node[kb=6.5mm,font=\bfseries] at (11.852,-1.173) {b};
+\node[kd=6.5mm,font=\bfseries] at (12.379,0.448) {d};
+\node[kd=6.5mm,font=\bfseries] at (8.740,1.896) {d};
+\node[kb=6.5mm,font=\bfseries] at (13.260,1.896) {b};
+\node[kc=6.5mm,font=\bfseries] at (12.616,-2.225) {c};
+\node[kb=6.5mm,font=\bfseries] at (14.026,-2.539) {b};
+\node[kd=6.5mm,font=\bfseries] at (10.505,-2.807) {d};
+\node[font=\footnotesize] at (10.422,1.298) {$r_0$};
+\node[font=\footnotesize] at (9.587,-0.149) {$r_1$};
+\node[font=\footnotesize] at (10.705,-1.390) {$r_2$};
+\node[font=\footnotesize] at (12.231,-0.711) {$r_3$};
+\node[font=\footnotesize] at (12.056,0.951) {$r_4$};
+\node[align=center] at (11.000,-5.3) {after switching the dashed $bc$-chain:\\ring $a\,b\,a\,b\,d$, colour $c$ free at $v$};
+\draw[-{Latex[length=3.5mm]},line width=1.1pt] (4.85,0.1) -- (6.15,0.1);
+\node[font=\footnotesize,align=center] at (0,3.65) {$bd$-chain from $r_1$ reaches $r_4$\\(switching it keeps 4 colours)};
+\node[font=\footnotesize,align=left,anchor=west] at (2.3,-3.75) {$bc$-chain from $r_3$\\misses $r_1$};
+\node[anchor=west,font=\small] at (16.050,1.600) {colours};
+\node[ka=4.5mm,font=\scriptsize\bfseries] at (16.400,0.950) {a};
+\node[kb=4.5mm,font=\scriptsize\bfseries] at (16.400,0.300) {b};
+\node[kc=4.5mm,font=\scriptsize\bfseries] at (16.400,-0.350) {c};
+\node[kd=4.5mm,font=\scriptsize\bfseries] at (16.400,-1.000) {d};
+\end{tikzpicture}
+\end{document}

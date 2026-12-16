@@ -1,0 +1,4 @@
+# proper 4-colouring of the whole graph G of witness87.txt (vertex 0 included), found by full4col.py (DSATUR backtracking)
+# F s: character i of s is the colour of vertex i, i = 0..86. Check: python -I pi_verify.py witness87.txt --full4col witness87_full4col.txt
+V 87
+F bdacacacbadcbacbdabcdbaaccdbabcdcaabcabdcbacbbddabaddcbacbdbadbcdaacdbdcabdacbdbdadacbb

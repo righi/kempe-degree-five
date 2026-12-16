@@ -1,0 +1,47 @@
+
+/-! ## Internal 6-connectivity (5-connectivity plus the 5-cycle condition) -/
+
+/-- Sizes of the connected components of `G[M]` contained in `r` (fuelled). -/
+def compSizes (M : Nat) : Nat → Nat → List Nat
+  | 0, _ => []
+  | f+1, r =>
+    cond (Nat.beq r 0) []
+      (let K := grow M n (lowBit r)
+       popcount (n+1) K :: compSizes M f (r ^^^ K))
+
+/-- A cycle of length `len` with vertex set `m` is acceptable: for `len = 3, 4` it does not separate `G`
+(the complement is connected); for `len = 5` the complement is connected or consists of exactly two
+components one of which is a single vertex. -/
+def cycOk (len m : Nat) : Bool :=
+  let R := ((1 <<< n) - 1) ^^^ m
+  match compSizes R n R with
+  | [_] => true
+  | [a, b] => Nat.beq len 5 && (Nat.beq a 1 || Nat.beq b 1)
+  | _ => false
+
+/-- `ext f s last mask len`: extend the path `s … last` (vertex set `mask`, `len` vertices, all `> s` except `s`)
+by up to `f` further vertices, and call `cycOk` on every cycle of length 3, 4, 5 closed up by an edge back to `s`.
+Every cycle with least vertex `s` is found (in both directions). -/
+def ext : Nat → Nat → Nat → Nat → Nat → Bool
+  | 0, _, _, _, _ => true
+  | f+1, s, last, mask, len =>
+    (adjLists.getD last []).all (fun y =>
+      cond (Nat.blt s y && Nat.beq ((mask >>> y) % 2) 0)
+        (let mask' := mask ||| bit y
+         let len' := len + 1
+         cond (Nat.ble 3 len' && Nat.beq ((adjMasks.getD y 0 >>> s) % 2) 1) (cycOk len' mask') true &&
+         cond (Nat.blt len' 5) (ext f s y mask' len') true)
+        true)
+
+/-- (5) `G` has no separating triangle or 4-cycle, and every separating 5-cycle isolates exactly one vertex
+(enumerating every cycle of length 3, 4, 5 by bounded depth-first search from its least vertex, as in
+`referee_witness87/i6c_check.py`). Together with the neighbour lists matching `adjMasks`. -/
+def i6cOk : Bool :=
+  adjLists.length == n && adjLists.all (fun l => l.all (fun y => Nat.blt y n)) &&
+  (List.range n).all (fun x => Nat.beq (nbhdAux adjMasks (1 <<< x) 0) (((adjLists.getD x []).foldl (fun a y => a ||| bit y) 0))) &&
+  (List.range n).all (fun s => ext 4 s s (bit s) 1)
+
+/-- (5) internal 6-connectivity data (see `i6cOk`). With `@LOW@_sphere` and `@LOW@_conn5` (`G` is a
+5-connected triangulation of the sphere) this gives internal 6-connectivity in the cycle form used in the paper;
+the passage from separating cycles to arbitrary vertex cuts of size 5 is not formalised here. -/
+theorem @LOW@_i6c : i6cOk = true := by decide +kernel

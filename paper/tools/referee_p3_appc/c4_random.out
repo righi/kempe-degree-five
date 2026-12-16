@@ -1,0 +1,13 @@
+(False, 'cut3', (False, True, True)) 11
+(False, 'n<6', (False, True, True)) 11
+(False, 'n<6', (True, True, True)) 8
+(True, 'cut3', (False, False, False)) 854
+(True, 'cut3', (False, False, True)) 904
+(True, 'cut3', (False, True, False)) 101
+(True, 'cut3', (False, True, True)) 1654
+(True, 'cut4', (True, False, False)) 415
+(True, 'cut4', (True, False, True)) 18
+(True, 'cut5', (True, True, False)) 71
+(True, 'i6c', (True, True, True)) 953
+graphs with n>=7: 4970 mismatches: 0
+i6c (brute) with n>=7: 953

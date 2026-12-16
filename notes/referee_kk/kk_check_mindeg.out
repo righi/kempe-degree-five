@@ -1,0 +1,8 @@
+G: n=81 m=237 planar triangulation, min degree 5, deg v=5
+(1) lowest-label deg<=5 rule reproduces certificate order: True | v removed first: True
+    picks that are also of minimum degree: 81/81; first non-min pick: []
+(2) greedy re-insertion of G-v: no impasse (Kempe/Kittell never invoked); equals TARGET: True
+    colours on N(v) when v is reached: ['G', 'Y', 'B', 'Y', 'R'] distinct: 4
+(3) labelled Kempe class: 480 colourings = 20 up to colour names; X_0 in it: True; all with 4 colours on N(v): True
+    repeated colour on N(v) is {'separated'} (Gethner: Gadget 51 always succeeds, so must be "separated")
+VERDICT(code): reached colouring lies in a switch-closed set with no colouring extendable to v
