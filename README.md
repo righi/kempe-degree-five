@@ -1,6 +1,6 @@
 # A planar triangulation in which Kempe changes cannot always free a vertex of degree five
 
-Michael Amor Righi. Preprint, version 2, 16 December 2026 (version 1: 16 December 2026). DOI of all versions: [10.5281/zenodo.25268018](https://doi.org/10.5281/zenodo.25268018); version 1: [10.5281/zenodo.25268019](https://doi.org/10.5281/zenodo.25268019).
+Michael Amor Righi. Preprint, version 2, 16 December 2026 (version 1: 16 December 2026). DOI of version 2: [10.5281/zenodo.25299597](https://doi.org/10.5281/zenodo.25299597); all versions: [10.5281/zenodo.25268018](https://doi.org/10.5281/zenodo.25268018); version 1: [10.5281/zenodo.25268019](https://doi.org/10.5281/zenodo.25268019).
 
 Version 2 adds Corollary 1.4: the examples solve a problem posed by W. T. Tutte (Proc. London Math. Soc. 1948, received 1945); it also corrects a pointer to the companion paper and redraws Figure 1. No other statement changed. The tag `v1` keeps version 1.
 
