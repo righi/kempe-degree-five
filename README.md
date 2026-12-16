@@ -1,6 +1,6 @@
 # A planar triangulation in which Kempe changes cannot always free a vertex of degree five
 
-Michael Amor Righi. Preprint, 15 December 2026. DOI: [10.5281/zenodo.25268019](https://doi.org/10.5281/zenodo.25268019).
+Michael Amor Righi. Preprint, 16 December 2026. DOI: [10.5281/zenodo.25268019](https://doi.org/10.5281/zenodo.25268019).
 
 This repository holds the paper, its verification supplement, the files needed to check the results, and the project notes the two documents cite.
 

@@ -1,0 +1,29 @@
+G81 printed order: {'lowest_label_rule_reproduces': True, 'mindeg_rule_reproduces': True, 'every_pick_min_and_le5': True, 'impasse': 0, 'proper_full': False} | first-fit target equals TARGET: True
+G G81 order with last two swapped (15,11): {'lowest_label_rule_reproduces': True, 'mindeg_rule_reproduces': True, 'every_pick_min_and_le5': True, 'impasse': None, 'proper_full': True}
+   colours 0..5: BGYRGR | equals review string: True | length 81
+   removal degrees at the last 3 steps: [(10, 2, 2), (15, 1, 1), (11, 0, 0)]
+G87 printed order: {'lowest_label_rule_reproduces': True, 'mindeg_rule_reproduces': True, 'every_pick_min_and_le5': True, 'impasse': 0, 'proper_full': False} | impasse at v expected
+F G87 printed order, vertex 36 coloured B instead of first fit: {'lowest_label_rule_reproduces': True, 'mindeg_rule_reproduces': True, 'every_pick_min_and_le5': True, 'impasse': None, 'proper_full': True}
+   at 36: [(36, 'coloured nbrs', [(85, 'G'), (9, 'Y')], 'free', ['R', 'B'], 'first-fit', 'R', 'chosen', 'B')]
+   ring 1..5: YRGYG v: B
+H/I G87 modified window (positions 45-53): {'lowest_label_rule_reproduces': True, 'mindeg_rule_reproduces': True, 'every_pick_min_and_le5': True, 'impasse': None, 'proper_full': True}
+   (vertex, removed degree, min degree) at positions 45-53: [(41, 4, 4), (42, 3, 3), (39, 3, 3), (36, 3, 3), (34, 3, 3), (40, 3, 3), (35, 2, 2), (38, 3, 3), (37, 3, 3)]
+   colours 0..5: BYRGYG | equals review string: True
+   review printed complete order equals ours: True
+   87-numbering: N(36) = [9, 34, 39, 41, 85] | N(85=L) = [9, 30, 34, 36, 80, 81] | position of q=9: 57
+k=1 N=87 | failing order: rules+mindeg+impasse-at-v True | modified window: True ring/v YRGYG/B | blue-at-36: ok True ring/v YRGYG/B
+k=2 N=93 | failing order: rules+mindeg+impasse-at-v True | modified window: True ring/v YRGYG/B | blue-at-36: ok True ring/v YRGYG/B
+k=3 N=99 | failing order: rules+mindeg+impasse-at-v True | modified window: True ring/v YRGYG/B | blue-at-36: ok True ring/v YRGYG/B
+k=4 N=105 | failing order: rules+mindeg+impasse-at-v True | modified window: True ring/v YRGYG/B | blue-at-36: ok True ring/v YRGYG/B
+k=5 N=111 | failing order: rules+mindeg+impasse-at-v True | modified window: True ring/v YRGYG/B | blue-at-36: ok True ring/v YRGYG/B
+k=10 N=141 | failing order: rules+mindeg+impasse-at-v True | modified window: True ring/v YRGYG/B | blue-at-36: ok True ring/v YRGYG/B
+k=20 N=201 | failing order: rules+mindeg+impasse-at-v True | modified window: True ring/v YRGYG/B | blue-at-36: ok True ring/v YRGYG/B
+k=30 N=261 | failing order: rules+mindeg+impasse-at-v True | modified window: True ring/v YRGYG/B | blue-at-36: ok True ring/v YRGYG/B
+k=40 N=321 | failing order: rules+mindeg+impasse-at-v True | modified window: True ring/v YRGYG/B | blue-at-36: ok True ring/v YRGYG/B
+k=50 N=381 | failing order: rules+mindeg+impasse-at-v True | modified window: True ring/v YRGYG/B | blue-at-36: ok True ring/v YRGYG/B
+k=60 N=441 | failing order: rules+mindeg+impasse-at-v True | modified window: True ring/v YRGYG/B | blue-at-36: ok True ring/v YRGYG/B
+k=70 N=501 | failing order: rules+mindeg+impasse-at-v True | modified window: True ring/v YRGYG/B | blue-at-36: ok True ring/v YRGYG/B
+k=80 N=561 | failing order: rules+mindeg+impasse-at-v True | modified window: True ring/v YRGYG/B | blue-at-36: ok True ring/v YRGYG/B
+k=90 N=621 | failing order: rules+mindeg+impasse-at-v True | modified window: True ring/v YRGYG/B | blue-at-36: ok True ring/v YRGYG/B
+k=100 N=681 | failing order: rules+mindeg+impasse-at-v True | modified window: True ring/v YRGYG/B | blue-at-36: ok True ring/v YRGYG/B
+ALL k=1..100: failing order reproduces True; modified window succeeds under both rules True; blue-at-36 succeeds True

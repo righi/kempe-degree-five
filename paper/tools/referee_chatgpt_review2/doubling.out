@@ -1,0 +1,10 @@
+G87 chain: d=6 |class| up to names = 40 (20*2^(d-5) = 40) all bad True, every member uses 4 colours True
+G87 chain: d=7 |class| up to names = 80 (20*2^(d-5) = 80) all bad True, every member uses 4 colours True
+G87 chain: d=8 |class| up to names = 160 (20*2^(d-5) = 160) all bad True, every member uses 4 colours True
+G87 chain: d=9 |class| up to names = 320 (20*2^(d-5) = 320) all bad True, every member uses 4 colours True
+G87 spread: d=6 |class| up to names = 40 (20*2^(d-5) = 40) all bad True, every member uses 4 colours True
+G87 spread: d=7 |class| up to names = 80 (20*2^(d-5) = 80) all bad True, every member uses 4 colours True
+G87 spread: d=8 |class| up to names = 160 (20*2^(d-5) = 160) all bad True, every member uses 4 colours True
+G87 spread: d=9 |class| up to names = 320 (20*2^(d-5) = 320) all bad True, every member uses 4 colours True
+random graphs: {'graphs': 2995, 'classes': 2720, 'ok': 2720, 'doubled_exactly': 2416, 'with_2col_members': 304, 'with_3col_member_no_2col': 799, 'multi_class_graphs': 1, 'fail': 0}
+classes with no 2-coloured member that doubled exactly: 2416 of 2416 (+ classes with 2-coloured members do not double)

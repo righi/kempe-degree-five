@@ -1,0 +1,12 @@
+G81: N(11) [6, 10, 12, 15, 16] N(12) [6, 7, 11, 13, 16] N(13) [7, 8, 12, 14, 16] N(16) [11, 12, 13, 14, 15]
+     degrees 11,12,13,16: [5, 5, 5, 5] | 11~10 True 11~15 True 16~15 True
+H_1: N(x) unchanged for x in {11,12,13,16}: True; degrees [5, 5, 5, 5]
+H_2: N(x) unchanged for x in {11,12,13,16}: True; degrees [5, 5, 5, 5]
+H_3: N(x) unchanged for x in {11,12,13,16}: True; degrees [5, 5, 5, 5]
+H_6: N(x) unchanged for x in {11,12,13,16}: True; degrees [5, 5, 5, 5]
+H_10: N(x) unchanged for x in {11,12,13,16}: True; degrees [5, 5, 5, 5]
+proper 4-colourings of C5: 240 | using 4 colours: 120 | using exactly 3: 120
+witness81.txt labelled members 480 distinct ring colourings 120 multiplicities {4} all use 4 colours True
+witness87.txt labelled members 480 distinct ring colourings 120 multiplicities {4} all use 4 colours True
+witness81.txt Birkhoff diamonds (4 degree-5 vertices on two adjacent faces): 10 containing v=0: 0
+witness87.txt Birkhoff diamonds (4 degree-5 vertices on two adjacent faces): 9 containing v=0: 0
