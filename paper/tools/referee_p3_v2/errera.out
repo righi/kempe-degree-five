@@ -1,0 +1,8 @@
+colourings up to names 100
+type II 60
+orient 1 g==h count 20 outdeg in typeII Counter({1: 40, 0: 20})
+ cycles length 20: 1
+  Q4 regions [16] 10001000100010001000
+orient -1 g==h count 20 outdeg in typeII Counter({1: 40, 0: 20})
+ cycles length 20: 1
+  Q4 regions [16] 10001000100010001000

@@ -1,0 +1,35 @@
+anc/witness81.txt | class size 20 | all type II: True
+lambda-circuit (orientation F_m = r_m) from t_0: length 20 | covers class: True
+ring words t_0..t_4: ['abacd', 'abcad', 'abcbd', 'abcdb', 'abcdc']
+listed X_j = t_{12j}, Y_j = t_{12j+1}: True
+k | apex r | norm r | dyad chains | |g| |h| | #Lambda | lambda(t_k) | step(Prop 4.1(2)) | alpha(LR exch.) chain | heawood | rev-orient lambda
+t_0 | r_1 | r_2,r_0 | 2 | 18 23 | 1 | t_1 (apex +3) | = lambda | h (=lambda) | True | t_19 | OK
+t_1 | r_4 | r_0,r_3 | 2 | 31 10 | 1 | t_2 (apex +3) | = lambda | h (=lambda) | True | t_0 | OK
+t_2 | r_2 | r_3,r_1 | 2 | 21 18 | 1 | t_3 (apex +3) | = lambda | h (=lambda) | True | t_1 | OK
+t_3 | r_0 | r_1,r_4 | 2 | 34 5 | 1 | t_4 (apex +3) | = lambda | h (=lambda) | True | t_2 | OK
+t_4 | r_3 | r_4,r_2 | 2 | 31 9 | 1 | t_5 (apex +3) | = lambda | h (=lambda) | True | t_3 | OK
+t_5 | r_1 | r_2,r_0 | 2 | 21 19 | 1 | t_6 (apex +3) | = lambda | h (=lambda) | True | t_4 | OK
+t_6 | r_4 | r_0,r_3 | 2 | 22 19 | 1 | t_7 (apex +3) | = lambda | h (=lambda) | True | t_5 | OK
+t_7 | r_2 | r_3,r_1 | 2 | 14 25 | 1 | t_8 (apex +3) | = lambda | h (=lambda) | True | t_6 | OK
+t_8 | r_0 | r_1,r_4 | 2 | 23 15 | 1 | t_9 (apex +3) | = lambda | h (=lambda) | True | t_7 | OK
+t_9 | r_3 | r_4,r_2 | 2 | 13 27 | 1 | t_10 (apex +3) | = lambda | h (=lambda) | True | t_8 | OK
+t_10| r_1 | r_2,r_0 | 2 | 16 25 | 1 | t_11 (apex +3) | = lambda | h (=lambda) | True | t_9 | OK
+t_11| r_4 | r_0,r_3 | 2 | 33 8 | 1 | t_12 (apex +3) | = lambda | h (=lambda) | True | t_10 | OK
+t_12| r_2 | r_3,r_1 | 2 | 23 16 | 1 | t_13 (apex +3) | = lambda | h (=lambda) | True | t_11 | OK
+t_13| r_0 | r_1,r_4 | 2 | 32 7 | 1 | t_14 (apex +3) | = lambda | h (=lambda) | True | t_12 | OK
+t_14| r_3 | r_4,r_2 | 2 | 29 11 | 1 | t_15 (apex +3) | = lambda | h (=lambda) | True | t_13 | OK
+t_15| r_1 | r_2,r_0 | 2 | 23 17 | 1 | t_16 (apex +3) | = lambda | h (=lambda) | True | t_14 | OK
+t_16| r_4 | r_0,r_3 | 2 | 24 17 | 1 | t_17 (apex +3) | = lambda | h (=lambda) | True | t_15 | OK
+t_17| r_2 | r_3,r_1 | 2 | 12 27 | 1 | t_18 (apex +3) | = lambda | h (=lambda) | True | t_16 | OK
+t_18| r_0 | r_1,r_4 | 2 | 21 17 | 1 | t_19 (apex +3) | = lambda | h (=lambda) | True | t_17 | OK
+t_19| r_3 | r_4,r_2 | 2 | 15 25 | 1 | t_0 (apex +3) | = lambda | h (=lambda) | True | t_18 | OK
+every step is a lambda-operation with Lambda = {g(Z)} (the only admissible Lambda), apex +3, one circuit: True
+regions R with Q^4 V(R) = V(R): [16] | number 1
+  V(16) = 00100010001000100010
+  ring V(r_0) = 00010000100001000010
+  ring V(r_1) = 10000100001000010000
+  ring V(r_2) = 00100001000010000100
+  ring V(r_3) = 00001000010000100001
+  ring V(r_4) = 01000010000100001000
+minimal period of V(R) over all regions: {4: 1, 5: 19, 10: 55, 20: 5}
+regions never in an apex class: 0

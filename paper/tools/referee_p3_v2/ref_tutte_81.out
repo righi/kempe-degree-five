@@ -1,0 +1,14 @@
+class size 20
+all type II: True
+orient 1 circuit length 20 covers class True nchains [2] |g|,|h| at t0 18 23
+orient -1 circuit length 20 covers class True nchains [2] |g|,|h| at t0 15 25
+reverse orientation = reversed circuit: True
+0 abacd
+1 abcad
+2 abcbd
+3 abcdb
+4 abcdc
+periods [(4, 1), (5, 19), (10, 55), (20, 5)]
+Q^4V=V regions: [16] ['00100010001000100010']
+never apex class: []
+16 nbrs [11, 12, 13, 14, 15]

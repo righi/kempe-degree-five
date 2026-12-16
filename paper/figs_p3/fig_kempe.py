@@ -49,14 +49,14 @@ print('fig_kempe: proper before and after; chains as drawn; crossings %d; min ve
 assert cr == 0
 
 LAB = {'r%d' % i: 'r_%d' % i for i in range(5)}
-SHIFT = 11.0
+SHIFT = 11.8
 T = [PREAMBLE, r'\begin{document}', r'\begin{tikzpicture}[font=\small]']
 
 
 def panel(col, dx, chains_, vcol, title):
     out = []
     P = lambda k: '(%.3f,%.3f)' % (POS[k][0] + dx, POS[k][1])
-    out.append(r'\draw[black!35,dash pattern=on 1pt off 1.5pt] (%.3f,0.1) circle (4.6);' % dx)
+    out.append(r'\draw[black!35,dash pattern=on 1pt off 1.5pt] (%.3f,0.1) circle (4.95);' % dx)
     for a, b in EDGES:
         style = 'black!45,line width=0.6pt'
         for comp, st in chains_:
@@ -75,7 +75,7 @@ def panel(col, dx, chains_, vcol, title):
         ang = math.degrees(math.atan2(y, x)) + 24
         out.append(r'\node[font=\footnotesize] at (%.3f,%.3f) {$%s$};' % (0.98 * math.cos(math.radians(ang)) * r + dx,
                                                                          0.98 * math.sin(math.radians(ang)) * r, nm))
-    out.append(r'\node[align=center] at (%.3f,-5.3) {%s};' % (dx, title))
+    out.append(r'\node[align=center] at (%.3f,-5.55) {%s};' % (dx, title))
     return out
 
 
@@ -85,11 +85,11 @@ T += panel(BEFORE, 0.0, [(BD, BDstyle), (SW, BCstyle)], None,
            r'before: ring $a\,b\,a\,c\,d$, no colour free at $v$')
 T += panel(AFTER, SHIFT, [(BD, BDstyle), (SW, BCstyle)], 'c',
            r'after switching the dashed $bc$-chain:\\ring $a\,b\,a\,b\,d$, colour $c$ free at $v$')
-T.append(r'\draw[-{Latex[length=3.5mm]},line width=1.1pt] (4.85,0.1) -- (%.2f,0.1);' % (SHIFT - 4.85))
+T.append(r'\draw[-{Latex[length=3.5mm]},line width=1.1pt] (5.25,0.1) -- (%.2f,0.1);' % (SHIFT - 5.25))
 # chain annotations
-T.append(r'\node[font=\footnotesize,align=center] at (0,3.65) {$bd$-chain from $r_1$ reaches $r_4$\\(switching it keeps 4 colours)};')
-T.append(r'\node[font=\footnotesize,align=left,anchor=west] at (2.3,-3.75) {$bc$-chain from $r_3$\\misses $r_1$};')
-T.append(legend(SHIFT + 5.2, 1.6, '4.5mm', title='colours', dy=0.65))
+T.append(r'\node[font=\footnotesize,align=center] at (0,2.85) {$bd$-chain from $r_1$ reaches $r_4$\\(switching it keeps 4 colours)};')
+T.append(r'\node[font=\footnotesize,align=center,anchor=north] at (1.3,-3.1) {$bc$-chain from $r_3$\\misses $r_1$};')
+T.append(legend(SHIFT + 5.6, 1.6, '4.5mm', title='colours', dy=0.65))
 T += [r'\end{tikzpicture}', r'\end{document}', '']
 src = '\n'.join(T).replace(r'\usetikzlibrary{shapes.geometric,patterns,calc}', r'\usetikzlibrary{shapes.geometric,patterns,calc,arrows.meta}')
 open(os.path.join(HERE, 'fig_p3_kempe.tex'), 'w', newline='\n').write(src)
