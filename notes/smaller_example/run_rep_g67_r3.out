@@ -1,0 +1,5 @@
+seed ../quick_dec15/r4_witness_m50.txt n=67: 105 separating induced cycles (L<=6) with v outside, 2526 distinct candidates
+candidate orders: [(7, 1), (8, 1), (9, 4), (10, 12), (11, 38), (12, 169), (61, 5), (62, 6), (63, 29), (64, 134), (65, 503), (66, 1624)]
+range 2313..2526: 213 candidates
+  tested 200
+done: 213 candidates tested, 0 keep a bad-only class

@@ -1,0 +1,3 @@
+seed ../quick_dec15/r4_witness_m50.txt n=67 rs=1
+NBHD con: 185 candidates, 0 keep a bad-only class
+NBHD flip: 185 candidates, 0 keep a bad-only class

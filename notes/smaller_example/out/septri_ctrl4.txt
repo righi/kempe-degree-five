@@ -1,0 +1,6 @@
+FAIL n=7 v=1 T=(0, 2, 6, 4) 7 bcdef,afgc,abgd,acge,adgf,aegb,bfedc
+FAIL n=7 v=1 T=(0, 2, 6, 5) 7 bcdef,afgc,abgd,acge,adgf,aegb,bfedc
+FAIL n=7 v=1 T=(0, 3, 6, 5) 7 bcdef,afgc,abgd,acge,adgf,aegb,bfedc
+n=7 done: (class, T) pairs tested so far 24, failures 21
+n=8 done: (class, T) pairs tested so far 148, failures 121
+n=9 done: (class, T) pairs tested so far 787, failures 627

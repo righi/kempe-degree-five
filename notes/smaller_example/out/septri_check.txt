@@ -1,0 +1,4 @@
+n=7 done: (class, T) pairs tested so far 40, failures 0
+n=8 done: (class, T) pairs tested so far 225, failures 0
+n=9 done: (class, T) pairs tested so far 1253, failures 0
+n=10 done: (class, T) pairs tested so far 7955, failures 0

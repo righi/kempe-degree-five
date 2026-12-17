@@ -1,0 +1,2 @@
+input graphs 102232, NOT internally 6-connected 52742; the following line counts only those
+graphs 52742, pairs (G, v) with deg v = 5: 1007267, bad colourings 1072223842, locked 201250733 (pairs with a locked colouring: 984110, largest number at one pair 1768), locked with all switch neighbours locked 1460170, colourings in bad-only classes 0

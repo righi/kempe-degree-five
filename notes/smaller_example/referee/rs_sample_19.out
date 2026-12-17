@@ -1,0 +1,5 @@
+sample n=19 prob=0.002 seed=11 lines=9106
+rs_kempe:
+graphs 9106, pairs (G, v) with deg v = 5: 46633, colourings 13411301, classes 54479, bad colourings 6244312, locked 1053636, locked with all switch neighbours locked 860, colourings in bad-only classes 0 (pairs with one: 0)
+sm_n32 P:
+graphs 9106, pairs (G, v) with deg v = 5: 46633, bad colourings 6244312, locked 1053636 (pairs with a locked colouring: 38648, largest number at one pair 440), locked with all switch neighbours locked 860, colourings in bad-only classes 0

@@ -1,0 +1,1 @@
+graphs 517347, pairs (G, v) with deg v = 5: 2757437, bad colourings 513545681, locked 87323264 (pairs with a locked colouring: 2337409, largest number at one pair 2036), locked with all switch neighbours locked 73672, colourings in bad-only classes 0

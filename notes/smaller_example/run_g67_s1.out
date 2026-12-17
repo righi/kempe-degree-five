@@ -1,0 +1,4 @@
+seed ../quick_dec15/r4_witness_m50.txt n=67 rs=1
+n=67: 185 new contraction candidates (evals so far 0)
+stuck at n=67
+end: best n=67, evaluations 209

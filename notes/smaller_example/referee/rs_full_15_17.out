@@ -1,0 +1,3 @@
+graphs 6244, pairs (G, v) with deg v = 5: 26654, colourings 2137826, classes 29071, bad colourings 983192, locked 163066, locked with all switch neighbours locked 180, colourings in bad-only classes 0 (pairs with one: 0)
+graphs 30926, pairs (G, v) with deg v = 5: 138627, colourings 15314559, classes 153764, bad colourings 7072063, locked 1174112, locked with all switch neighbours locked 960, colourings in bad-only classes 0 (pairs with one: 0)
+graphs 158428, pairs (G, v) with deg v = 5: 743702, colourings 113102568, classes 839028, bad colourings 52487251, locked 8789195, locked with all switch neighbours locked 8208, colourings in bad-only classes 0 (pairs with one: 0)

@@ -1,0 +1,4 @@
+BAD-ONLY: graph 1 (n = 67), vertex 0: 20 colourings in bad-only classes; bad 29342458 locked 7162666
+  67 bcdef,ackjf,abk†‡Œ˜¡d,ac¡¢£e,ad£š‘‚f,abj€‚e,hrƒ„klm,grstinm,htz€jon,bkpoi€f,bjplg„†c,gkpqm,glqnh,hioqm,ijpqn,jklqo,lmnop,gƒ~yush,hruvt,hizxvs,rywvs,stxwu,uy{xv,tz|{wv,ruw{}~,itx|‚€,wy}|x,xz}{,y{|~,ry}‰ˆ…ƒ,|Š‰~},f‚zij,z‚Š|,ez€f,gr~…„,gƒ…†k,~ƒ„†‡ˆ,ck„…‡,cŒˆ…†,~‰‹Œ‡…,~Š‹ˆ,’‹‰,ˆ‰Š’”–—Œ,c‡ˆ‹—˜,e‚,Š,e‘,Š’“‘,eš•“,Š‹”“,‘•”’,‹’“•–,‘šœ›™–”“,‹”•™—,‹Œ˜™–,cŒ—™›,•›˜—–,e‘•œŸ£,•™˜œ,•šŸ›,c¡ ›˜,›œŸ ,š£¢ œ,¡¢Ÿ,cd¢ ,d¡ Ÿ£,d¢Ÿše
+    class sizes: 20
+graphs 1, pairs (G, v) with deg v = 5: 35, bad colourings 896147040, locked 193396564 (pairs with a locked colouring: 35, largest number at one pair 8925096), locked with all switch neighbours locked 710007, colourings in bad-only classes 20

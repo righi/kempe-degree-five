@@ -1,0 +1,6 @@
+c4 20 slices 444..479 wall 810 s
+m5 18 mode P mod 2 wall 18 s
+m5 19 mode P mod 8 wall 138 s
+m5 20 mode P mod 48 wall 1060 s
+m5 29 mode N mod 64 wall 1442 s
+m5 21 mode P mod 192 wall 4065 s
