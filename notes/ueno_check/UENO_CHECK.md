@@ -157,3 +157,7 @@ His reduction core at n = 9 is 3,042 types, and the n = 10 run is estimated at a
 - Thm 4.1 was checked with the colour identification a,b,c,d = 0,1,2,3 in F_2².
 - The capping result concerns only the classes reached from restricted members.
 - Comp. 4.6 was reproduced as Betti numbers and mod-p ranks, not as a full Smith normal form.
+
+## Follow-up (17 Dec 2026)
+
+`MONODROMY.md`: the cover H_B(C) and its monodromy group for G_67, G_81, G_87 and the family H_k (dihedral of order 8, non-regular, the twisted model E_4), and the 99-vertex persistent class in `../lock87/witness99.txt` (80 colourings up to names, M of cycle type (8,8), so M^4 != 1; Question 4.11). Independently checked in `referee/REFEREE_MONODROMY.md`.

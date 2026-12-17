@@ -1,0 +1,285 @@
+Gamma: 120 words, 480 edges, simple 8-regular True, labels reverse-consistent True, connected True
+
+===== witness67.txt =====
+  G: N=67, E=195 (3N-6=195), triangles=130 (2N-4=130), simplicial sphere: True
+  B = N(v) induced 5-cycle in G-v: True
+  disk G-v: n = 61 interior vertices, 125 triangles (2N-4-5 = 125 = 2n+3 = 125)
+  (1) every 3-cycle of G-v a face: True (all triangles of G are faces); min interior deg 5
+  (2) boundary degrees in G-v [4, 9, 5, 8, 5]; min interior degree 5; all >= 4: True
+  (3) T = G has no separating triangle: True
+  (4) odd-degree interior vertices (odd wheels => not 3-colourable): 41; two vertex-disjoint odd wheels at (6, 14) => not 4-critical: True
+  (5) degree identity sum(5-deg b_i)+sum(6-deg u) = 11
+  --- orientation [1, 2, 3, 4, 5]
+    boundary b0..b4 = [1, 2, 3, 4, 5]
+    seed full: True, word (0, 1, 0, 2, 3)
+    |C| labelled = 480, up to colour names = 20, non-full members = 0, S4-closed: True
+    covering check: bad = 0, lifted edge-ends = 3840 (8|C| = 3840), interior exchanges = 240
+    H_B(C): 480 vertices, 1920 edges, components = 1
+    Thm 3.3: R F = id: True; F-cycle lengths {20: 24}; sgn(F|C) = 1
+    |Q| = 4; |C| = 120|Q|: True
+    M = pi^-1 F^5 on Q: cycle type (4,); M^4 = 1: True
+    lambda-circuits (R-orbits on C/S4): lengths {20: 1}
+    Thm 3.6: parity rule violations = 0 (over all directed exchanges; 240 interior)
+    J mod 2 on Q: [0, 0, 1, 1]; M swaps parity: True
+    fundamental loops: 361; non-trivial: 230
+    monodromy group |G| = 8; transitive: True; M in G: True
+    abelian: False; cycle types: {(2, 2): 3, (4,): 2, (1, 1, 1, 1): 1, (2, 1, 1): 2}
+    point stabiliser order 2; regular: False
+      stabiliser = [[(0,), (1,), (2,), (3,)], [(0,), (1,), (2, 3)]]; normal: False
+    centre order 2: [[(0, 1), (2, 3)], [(0,), (1,), (2,), (3,)]]
+    deck group (centraliser in Sym(Q)) order 2, abelian True, exponent<=2 True; elements [[(0,), (1,), (2,), (3,)], [(0, 1), (2, 3)]]
+      M^2 = [(0, 1), (2, 3)]; M = [(0, 2, 1, 3)]
+    non-trivial block systems: 1; minimal: 1 with block sizes [2]
+    Tutte parity classes form a block system: True; systems = [[[0, 1], [2, 3]]]
+    derived subgroup order: 2
+    loop abacd -> abadc -> abcdc -> abdcd -> abacd: monodromy [(0, 1), (2,), (3,)]; fixed points 2; non-trivial True; net type-change z = 0
+    Gamma_0 (type-0, type-preserving) loops: 24 words; group order 2; [[(0,), (1,), (2,), (3,)], [(0,), (1,), (2, 3)]]
+    E_4 isomorphic over Gamma to H_B(C): True; |G(E_4)| = 8
+    D_4 (Ueno Thm 4.7) isomorphic over Gamma to H_B(C): False; |G(D_4)| = 4
+  --- orientation [1, 5, 4, 3, 2]
+    boundary b0..b4 = [1, 5, 4, 3, 2]
+    seed full: True, word (0, 3, 2, 0, 1)
+    |C| labelled = 480, up to colour names = 20, non-full members = 0, S4-closed: True
+    covering check: bad = 0, lifted edge-ends = 3840 (8|C| = 3840), interior exchanges = 240
+    H_B(C): 480 vertices, 1920 edges, components = 1
+    Thm 3.3: R F = id: True; F-cycle lengths {20: 24}; sgn(F|C) = 1
+    |Q| = 4; |C| = 120|Q|: True
+    M = pi^-1 F^5 on Q: cycle type (4,); M^4 = 1: True
+    lambda-circuits (R-orbits on C/S4): lengths {20: 1}
+    Thm 3.6: parity rule violations = 0 (over all directed exchanges; 240 interior)
+    J mod 2 on Q: [1, 1, 0, 0]; M swaps parity: True
+    fundamental loops: 361; non-trivial: 230
+    monodromy group |G| = 8; transitive: True; M in G: True
+    abelian: False; cycle types: {(2, 2): 3, (4,): 2, (1, 1, 1, 1): 1, (2, 1, 1): 2}
+    point stabiliser order 2; regular: False
+      stabiliser = [[(0,), (1,), (2,), (3,)], [(0,), (1,), (2, 3)]]; normal: False
+    centre order 2: [[(0, 1), (2, 3)], [(0,), (1,), (2,), (3,)]]
+    deck group (centraliser in Sym(Q)) order 2, abelian True, exponent<=2 True; elements [[(0,), (1,), (2,), (3,)], [(0, 1), (2, 3)]]
+      M^2 = [(0, 1), (2, 3)]; M = [(0, 2, 1, 3)]
+    non-trivial block systems: 1; minimal: 1 with block sizes [2]
+    Tutte parity classes form a block system: True; systems = [[[0, 1], [2, 3]]]
+    derived subgroup order: 2
+    loop abacd -> abadc -> abcdc -> abdcd -> abacd: monodromy [(0,), (1,), (2, 3)]; fixed points 2; non-trivial True; net type-change z = 0
+    Gamma_0 (type-0, type-preserving) loops: 24 words; group order 2; [[(0,), (1,), (2,), (3,)], [(0, 1), (2,), (3,)]]
+    E_4 isomorphic over Gamma to H_B(C): True; |G(E_4)| = 8
+    D_4 (Ueno Thm 4.7) isomorphic over Gamma to H_B(C): False; |G(D_4)| = 4
+
+===== witness81.txt =====
+  G: N=81, E=237 (3N-6=237), triangles=158 (2N-4=158), simplicial sphere: True
+  B = N(v) induced 5-cycle in G-v: True
+  disk G-v: n = 75 interior vertices, 153 triangles (2N-4-5 = 153 = 2n+3 = 153)
+  (1) every 3-cycle of G-v a face: True (all triangles of G are faces); min interior deg 5
+  (2) boundary degrees in G-v [4, 6, 8, 5, 8]; min interior degree 5; all >= 4: True
+  (3) T = G has no separating triangle: True
+  (4) odd-degree interior vertices (odd wheels => not 3-colourable): 45; two vertex-disjoint odd wheels at (6, 14) => not 4-critical: True
+  (5) degree identity sum(5-deg b_i)+sum(6-deg u) = 11
+  --- orientation [1, 2, 3, 4, 5]
+    boundary b0..b4 = [1, 2, 3, 4, 5]
+    seed full: True, word (0, 1, 0, 2, 3)
+    |C| labelled = 480, up to colour names = 20, non-full members = 0, S4-closed: True
+    covering check: bad = 0, lifted edge-ends = 3840 (8|C| = 3840), interior exchanges = 240
+    H_B(C): 480 vertices, 1920 edges, components = 1
+    Thm 3.3: R F = id: True; F-cycle lengths {20: 24}; sgn(F|C) = 1
+    |Q| = 4; |C| = 120|Q|: True
+    M = pi^-1 F^5 on Q: cycle type (4,); M^4 = 1: True
+    lambda-circuits (R-orbits on C/S4): lengths {20: 1}
+    Thm 3.6: parity rule violations = 0 (over all directed exchanges; 240 interior)
+    J mod 2 on Q: [0, 0, 1, 1]; M swaps parity: True
+    fundamental loops: 361; non-trivial: 230
+    monodromy group |G| = 8; transitive: True; M in G: True
+    abelian: False; cycle types: {(2, 2): 3, (4,): 2, (1, 1, 1, 1): 1, (2, 1, 1): 2}
+    point stabiliser order 2; regular: False
+      stabiliser = [[(0,), (1,), (2,), (3,)], [(0,), (1,), (2, 3)]]; normal: False
+    centre order 2: [[(0, 1), (2, 3)], [(0,), (1,), (2,), (3,)]]
+    deck group (centraliser in Sym(Q)) order 2, abelian True, exponent<=2 True; elements [[(0,), (1,), (2,), (3,)], [(0, 1), (2, 3)]]
+      M^2 = [(0, 1), (2, 3)]; M = [(0, 2, 1, 3)]
+    non-trivial block systems: 1; minimal: 1 with block sizes [2]
+    Tutte parity classes form a block system: True; systems = [[[0, 1], [2, 3]]]
+    derived subgroup order: 2
+    loop abacd -> abadc -> abcdc -> abdcd -> abacd: monodromy [(0, 1), (2,), (3,)]; fixed points 2; non-trivial True; net type-change z = 0
+    Gamma_0 (type-0, type-preserving) loops: 24 words; group order 2; [[(0,), (1,), (2,), (3,)], [(0,), (1,), (2, 3)]]
+    E_4 isomorphic over Gamma to H_B(C): True; |G(E_4)| = 8
+    D_4 (Ueno Thm 4.7) isomorphic over Gamma to H_B(C): False; |G(D_4)| = 4
+  --- orientation [1, 5, 4, 3, 2]
+    boundary b0..b4 = [1, 5, 4, 3, 2]
+    seed full: True, word (0, 3, 2, 0, 1)
+    |C| labelled = 480, up to colour names = 20, non-full members = 0, S4-closed: True
+    covering check: bad = 0, lifted edge-ends = 3840 (8|C| = 3840), interior exchanges = 240
+    H_B(C): 480 vertices, 1920 edges, components = 1
+    Thm 3.3: R F = id: True; F-cycle lengths {20: 24}; sgn(F|C) = 1
+    |Q| = 4; |C| = 120|Q|: True
+    M = pi^-1 F^5 on Q: cycle type (4,); M^4 = 1: True
+    lambda-circuits (R-orbits on C/S4): lengths {20: 1}
+    Thm 3.6: parity rule violations = 0 (over all directed exchanges; 240 interior)
+    J mod 2 on Q: [1, 1, 0, 0]; M swaps parity: True
+    fundamental loops: 361; non-trivial: 230
+    monodromy group |G| = 8; transitive: True; M in G: True
+    abelian: False; cycle types: {(2, 2): 3, (4,): 2, (1, 1, 1, 1): 1, (2, 1, 1): 2}
+    point stabiliser order 2; regular: False
+      stabiliser = [[(0,), (1,), (2,), (3,)], [(0,), (1,), (2, 3)]]; normal: False
+    centre order 2: [[(0, 1), (2, 3)], [(0,), (1,), (2,), (3,)]]
+    deck group (centraliser in Sym(Q)) order 2, abelian True, exponent<=2 True; elements [[(0,), (1,), (2,), (3,)], [(0, 1), (2, 3)]]
+      M^2 = [(0, 1), (2, 3)]; M = [(0, 2, 1, 3)]
+    non-trivial block systems: 1; minimal: 1 with block sizes [2]
+    Tutte parity classes form a block system: True; systems = [[[0, 1], [2, 3]]]
+    derived subgroup order: 2
+    loop abacd -> abadc -> abcdc -> abdcd -> abacd: monodromy [(0,), (1,), (2, 3)]; fixed points 2; non-trivial True; net type-change z = 0
+    Gamma_0 (type-0, type-preserving) loops: 24 words; group order 2; [[(0,), (1,), (2,), (3,)], [(0, 1), (2,), (3,)]]
+    E_4 isomorphic over Gamma to H_B(C): True; |G(E_4)| = 8
+    D_4 (Ueno Thm 4.7) isomorphic over Gamma to H_B(C): False; |G(D_4)| = 4
+
+===== witness87.txt =====
+  G: N=87, E=255 (3N-6=255), triangles=170 (2N-4=170), simplicial sphere: True
+  B = N(v) induced 5-cycle in G-v: True
+  disk G-v: n = 81 interior vertices, 165 triangles (2N-4-5 = 165 = 2n+3 = 165)
+  (1) every 3-cycle of G-v a face: True (all triangles of G are faces); min interior deg 5
+  (2) boundary degrees in G-v [4, 6, 8, 5, 8]; min interior degree 5; all >= 4: True
+  (3) T = G has no separating triangle: True
+  (4) odd-degree interior vertices (odd wheels => not 3-colourable): 49; two vertex-disjoint odd wheels at (6, 14) => not 4-critical: True
+  (5) degree identity sum(5-deg b_i)+sum(6-deg u) = 11
+  --- orientation [1, 2, 3, 4, 5]
+    boundary b0..b4 = [1, 2, 3, 4, 5]
+    seed full: True, word (0, 1, 0, 2, 3)
+    |C| labelled = 480, up to colour names = 20, non-full members = 0, S4-closed: True
+    covering check: bad = 0, lifted edge-ends = 3840 (8|C| = 3840), interior exchanges = 240
+    H_B(C): 480 vertices, 1920 edges, components = 1
+    Thm 3.3: R F = id: True; F-cycle lengths {20: 24}; sgn(F|C) = 1
+    |Q| = 4; |C| = 120|Q|: True
+    M = pi^-1 F^5 on Q: cycle type (4,); M^4 = 1: True
+    lambda-circuits (R-orbits on C/S4): lengths {20: 1}
+    Thm 3.6: parity rule violations = 0 (over all directed exchanges; 240 interior)
+    J mod 2 on Q: [0, 0, 1, 1]; M swaps parity: True
+    fundamental loops: 361; non-trivial: 230
+    monodromy group |G| = 8; transitive: True; M in G: True
+    abelian: False; cycle types: {(2, 2): 3, (4,): 2, (1, 1, 1, 1): 1, (2, 1, 1): 2}
+    point stabiliser order 2; regular: False
+      stabiliser = [[(0,), (1,), (2,), (3,)], [(0,), (1,), (2, 3)]]; normal: False
+    centre order 2: [[(0, 1), (2, 3)], [(0,), (1,), (2,), (3,)]]
+    deck group (centraliser in Sym(Q)) order 2, abelian True, exponent<=2 True; elements [[(0,), (1,), (2,), (3,)], [(0, 1), (2, 3)]]
+      M^2 = [(0, 1), (2, 3)]; M = [(0, 2, 1, 3)]
+    non-trivial block systems: 1; minimal: 1 with block sizes [2]
+    Tutte parity classes form a block system: True; systems = [[[0, 1], [2, 3]]]
+    derived subgroup order: 2
+    loop abacd -> abadc -> abcdc -> abdcd -> abacd: monodromy [(0, 1), (2,), (3,)]; fixed points 2; non-trivial True; net type-change z = 0
+    Gamma_0 (type-0, type-preserving) loops: 24 words; group order 2; [[(0,), (1,), (2,), (3,)], [(0,), (1,), (2, 3)]]
+    E_4 isomorphic over Gamma to H_B(C): True; |G(E_4)| = 8
+    D_4 (Ueno Thm 4.7) isomorphic over Gamma to H_B(C): False; |G(D_4)| = 4
+  --- orientation [1, 5, 4, 3, 2]
+    boundary b0..b4 = [1, 5, 4, 3, 2]
+    seed full: True, word (0, 3, 2, 0, 1)
+    |C| labelled = 480, up to colour names = 20, non-full members = 0, S4-closed: True
+    covering check: bad = 0, lifted edge-ends = 3840 (8|C| = 3840), interior exchanges = 240
+    H_B(C): 480 vertices, 1920 edges, components = 1
+    Thm 3.3: R F = id: True; F-cycle lengths {20: 24}; sgn(F|C) = 1
+    |Q| = 4; |C| = 120|Q|: True
+    M = pi^-1 F^5 on Q: cycle type (4,); M^4 = 1: True
+    lambda-circuits (R-orbits on C/S4): lengths {20: 1}
+    Thm 3.6: parity rule violations = 0 (over all directed exchanges; 240 interior)
+    J mod 2 on Q: [1, 1, 0, 0]; M swaps parity: True
+    fundamental loops: 361; non-trivial: 230
+    monodromy group |G| = 8; transitive: True; M in G: True
+    abelian: False; cycle types: {(2, 2): 3, (4,): 2, (1, 1, 1, 1): 1, (2, 1, 1): 2}
+    point stabiliser order 2; regular: False
+      stabiliser = [[(0,), (1,), (2,), (3,)], [(0,), (1,), (2, 3)]]; normal: False
+    centre order 2: [[(0, 1), (2, 3)], [(0,), (1,), (2,), (3,)]]
+    deck group (centraliser in Sym(Q)) order 2, abelian True, exponent<=2 True; elements [[(0,), (1,), (2,), (3,)], [(0, 1), (2, 3)]]
+      M^2 = [(0, 1), (2, 3)]; M = [(0, 2, 1, 3)]
+    non-trivial block systems: 1; minimal: 1 with block sizes [2]
+    Tutte parity classes form a block system: True; systems = [[[0, 1], [2, 3]]]
+    derived subgroup order: 2
+    loop abacd -> abadc -> abcdc -> abdcd -> abacd: monodromy [(0,), (1,), (2, 3)]; fixed points 2; non-trivial True; net type-change z = 0
+    Gamma_0 (type-0, type-preserving) loops: 24 words; group order 2; [[(0,), (1,), (2,), (3,)], [(0, 1), (2,), (3,)]]
+    E_4 isomorphic over Gamma to H_B(C): True; |G(E_4)| = 8
+    D_4 (Ueno Thm 4.7) isomorphic over Gamma to H_B(C): False; |G(D_4)| = 4
+
+===== witness99.txt =====
+  G: N=99, E=291 (3N-6=291), triangles=194 (2N-4=194), simplicial sphere: True
+  B = N(v) induced 5-cycle in G-v: True
+  disk G-v: n = 93 interior vertices, 189 triangles (2N-4-5 = 189 = 2n+3 = 189)
+  (1) every 3-cycle of G-v a face: True (all triangles of G are faces); min interior deg 5
+  (2) boundary degrees in G-v [4, 6, 8, 5, 8]; min interior degree 5; all >= 4: True
+  (3) T = G has no separating triangle: True
+  (4) odd-degree interior vertices (odd wheels => not 3-colourable): 57; two vertex-disjoint odd wheels at (6, 14) => not 4-critical: True
+  (5) degree identity sum(5-deg b_i)+sum(6-deg u) = 11
+  --- orientation [1, 2, 3, 4, 5]
+    boundary b0..b4 = [1, 2, 3, 4, 5]
+    seed full: True, word (0, 1, 0, 2, 3)
+    |C| labelled = 1920, up to colour names = 80, non-full members = 0, S4-closed: True
+    covering check: bad = 0, lifted edge-ends = 15360 (8|C| = 15360), interior exchanges = 1536
+    H_B(C): 1920 vertices, 7680 edges, components = 1
+    Thm 3.3: R F = id: True; F-cycle lengths {40: 48}; sgn(F|C) = 1
+    |Q| = 16; |C| = 120|Q|: True
+    M = pi^-1 F^5 on Q: cycle type (8, 8); M^4 = 1: False
+    lambda-circuits (R-orbits on C/S4): lengths {40: 2}
+    Thm 3.6: parity rule violations = 0 (over all directed exchanges; 1536 interior)
+    J mod 2 on Q: [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]; M swaps parity: True
+    fundamental loops: 361; non-trivial: 259
+    monodromy group |G| = 2048; transitive: True; M in G: True
+    abelian: False; element orders: {1: 1, 2: 431, 4: 1232, 8: 384}
+    point stabiliser order 128; regular: False
+    centre order 4: [[(0, 3), (1, 2), (4, 7), (5, 6), (8, 11), (9, 10), (12, 15), (13, 14)], [(0,), (1,), (2,), (3,), (4,), (5,), (6,), (7,), (8,), (9,), (10,), (11,), (12,), (13,), (14,), (15,)], [(0, 2), (1, 3), (4, 6), (5, 7), (8, 10), (9, 11), (12, 14), (13, 15)], [(0, 1), (2, 3), (4, 5), (6, 7), (8, 9), (10, 11), (12, 13), (14, 15)]]
+    deck group (centraliser in Sym(Q)) order 4, abelian True, exponent<=2 True; elements 
+    non-trivial block systems: 4; minimal: 3 with block sizes [2, 2, 2]
+    Tutte parity classes form a block system: True; systems = 
+    derived subgroup order: 128
+    loop abacd -> abadc -> abcdc -> abdcd -> abacd: monodromy [(0, 4), (1, 5), (2, 6), (3, 7), (8,), (9,), (10,), (11,), (12, 13), (14, 15)]; fixed points 4; non-trivial True; net type-change z = 0
+    Gamma_0 (type-0, type-preserving) loops: 24 words; group order 2; [[(0,), (1,), (2,), (3,), (4,), (5,), (6,), (7,), (8,), (9,), (10,), (11,), (12,), (13,), (14,), (15,)], [(0,), (1,), (2,), (3,), (4,), (5,), (6,), (7,), (8, 12), (9, 13), (10, 14), (11, 15)]]
+    E_16 isomorphic over Gamma to H_B(C): False; |G(E_16)| = 32
+    D_16 (Ueno Thm 4.7) isomorphic over Gamma to H_B(C): False; |G(D_16)| = 16
+    deck quotient: 4 sheets; |G| = 8; isomorphic to E_4: True; M-image cycle type (4,)
+  --- orientation [1, 5, 4, 3, 2]
+    boundary b0..b4 = [1, 5, 4, 3, 2]
+    seed full: True, word (0, 3, 2, 0, 1)
+    |C| labelled = 1920, up to colour names = 80, non-full members = 0, S4-closed: True
+    covering check: bad = 0, lifted edge-ends = 15360 (8|C| = 15360), interior exchanges = 1536
+    H_B(C): 1920 vertices, 7680 edges, components = 1
+    Thm 3.3: R F = id: True; F-cycle lengths {40: 48}; sgn(F|C) = 1
+    |Q| = 16; |C| = 120|Q|: True
+    M = pi^-1 F^5 on Q: cycle type (8, 8); M^4 = 1: False
+    lambda-circuits (R-orbits on C/S4): lengths {40: 2}
+    Thm 3.6: parity rule violations = 0 (over all directed exchanges; 1536 interior)
+    J mod 2 on Q: [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]; M swaps parity: True
+    fundamental loops: 361; non-trivial: 263
+    monodromy group |G| = 2048; transitive: True; M in G: True
+    abelian: False; element orders: {1: 1, 2: 431, 4: 1232, 8: 384}
+    point stabiliser order 128; regular: False
+    centre order 4: [[(0, 3), (1, 2), (4, 7), (5, 6), (8, 11), (9, 10), (12, 15), (13, 14)], [(0,), (1,), (2,), (3,), (4,), (5,), (6,), (7,), (8,), (9,), (10,), (11,), (12,), (13,), (14,), (15,)], [(0, 2), (1, 3), (4, 6), (5, 7), (8, 10), (9, 11), (12, 14), (13, 15)], [(0, 1), (2, 3), (4, 5), (6, 7), (8, 9), (10, 11), (12, 13), (14, 15)]]
+    deck group (centraliser in Sym(Q)) order 4, abelian True, exponent<=2 True; elements 
+    non-trivial block systems: 4; minimal: 3 with block sizes [2, 2, 2]
+    Tutte parity classes form a block system: True; systems = 
+    derived subgroup order: 128
+    loop abacd -> abadc -> abcdc -> abdcd -> abacd: monodromy [(0,), (1,), (2,), (3,), (4,), (5,), (6,), (7,), (8, 12), (9, 13), (10, 14), (11, 15)]; fixed points 8; non-trivial True; net type-change z = 0
+    Gamma_0 (type-0, type-preserving) loops: 24 words; group order 2; [[(0,), (1,), (2,), (3,), (4,), (5,), (6,), (7,), (8,), (9,), (10,), (11,), (12,), (13,), (14,), (15,)], [(0, 4), (1, 5), (2, 6), (3, 7), (8,), (9,), (10,), (11,), (12,), (13,), (14,), (15,)]]
+    E_16 isomorphic over Gamma to H_B(C): False; |G(E_16)| = 32
+    D_16 (Ueno Thm 4.7) isomorphic over Gamma to H_B(C): False; |G(D_16)| = 16
+    deck quotient: 4 sheets; |G| = 8; isomorphic to E_4: True; M-image cycle type (4,)
+
+===== cross-graph isomorphism over Gamma (same base point, same tree) =====
+  witness67.txt [1, 2, 3, 4, 5] vs witness67.txt [1, 5, 4, 3, 2] (4-sheet level): True
+  witness67.txt [1, 2, 3, 4, 5] vs witness81.txt [1, 2, 3, 4, 5] (4-sheet level): True
+  witness67.txt [1, 2, 3, 4, 5] vs witness81.txt [1, 5, 4, 3, 2] (4-sheet level): True
+  witness67.txt [1, 2, 3, 4, 5] vs witness87.txt [1, 2, 3, 4, 5] (4-sheet level): True
+  witness67.txt [1, 2, 3, 4, 5] vs witness87.txt [1, 5, 4, 3, 2] (4-sheet level): True
+  witness67.txt [1, 2, 3, 4, 5] vs witness99.txt [1, 2, 3, 4, 5] (4-sheet level): True
+  witness67.txt [1, 2, 3, 4, 5] vs witness99.txt [1, 5, 4, 3, 2] (4-sheet level): True
+  witness67.txt [1, 5, 4, 3, 2] vs witness81.txt [1, 2, 3, 4, 5] (4-sheet level): True
+  witness67.txt [1, 5, 4, 3, 2] vs witness81.txt [1, 5, 4, 3, 2] (4-sheet level): True
+  witness67.txt [1, 5, 4, 3, 2] vs witness87.txt [1, 2, 3, 4, 5] (4-sheet level): True
+  witness67.txt [1, 5, 4, 3, 2] vs witness87.txt [1, 5, 4, 3, 2] (4-sheet level): True
+  witness67.txt [1, 5, 4, 3, 2] vs witness99.txt [1, 2, 3, 4, 5] (4-sheet level): True
+  witness67.txt [1, 5, 4, 3, 2] vs witness99.txt [1, 5, 4, 3, 2] (4-sheet level): True
+  witness81.txt [1, 2, 3, 4, 5] vs witness81.txt [1, 5, 4, 3, 2] (4-sheet level): True
+  witness81.txt [1, 2, 3, 4, 5] vs witness87.txt [1, 2, 3, 4, 5] (4-sheet level): True
+  witness81.txt [1, 2, 3, 4, 5] vs witness87.txt [1, 5, 4, 3, 2] (4-sheet level): True
+  witness81.txt [1, 2, 3, 4, 5] vs witness99.txt [1, 2, 3, 4, 5] (4-sheet level): True
+  witness81.txt [1, 2, 3, 4, 5] vs witness99.txt [1, 5, 4, 3, 2] (4-sheet level): True
+  witness81.txt [1, 5, 4, 3, 2] vs witness87.txt [1, 2, 3, 4, 5] (4-sheet level): True
+  witness81.txt [1, 5, 4, 3, 2] vs witness87.txt [1, 5, 4, 3, 2] (4-sheet level): True
+  witness81.txt [1, 5, 4, 3, 2] vs witness99.txt [1, 2, 3, 4, 5] (4-sheet level): True
+  witness81.txt [1, 5, 4, 3, 2] vs witness99.txt [1, 5, 4, 3, 2] (4-sheet level): True
+  witness87.txt [1, 2, 3, 4, 5] vs witness87.txt [1, 5, 4, 3, 2] (4-sheet level): True
+  witness87.txt [1, 2, 3, 4, 5] vs witness99.txt [1, 2, 3, 4, 5] (4-sheet level): True
+  witness87.txt [1, 2, 3, 4, 5] vs witness99.txt [1, 5, 4, 3, 2] (4-sheet level): True
+  witness87.txt [1, 5, 4, 3, 2] vs witness99.txt [1, 2, 3, 4, 5] (4-sheet level): True
+  witness87.txt [1, 5, 4, 3, 2] vs witness99.txt [1, 5, 4, 3, 2] (4-sheet level): True
+  witness99.txt [1, 2, 3, 4, 5] vs witness99.txt [1, 5, 4, 3, 2] (4-sheet level): True

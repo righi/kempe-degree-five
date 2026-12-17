@@ -1,0 +1,49 @@
+file ../lock87/witness99.txt N 99 E 291 disk interior vertices n = 93
+HOLDS every triangle of G is a face (#triangles = 2N-4)  #triangles 194
+boundary b_0..b_4 (counterclockwise = induced by the face orientation) = [1, 5, 4, 3, 2]
+labelled Kempe class |C| = 1920  classes mod S4: 80
+HOLDS C persistent (every member full on B)
+HOLDS Lemma 3.1 (p.10): boundary traces of bichromatic components = table (3.1) at every member
+HOLDS Theorem 3.2 (p.11): exactly 8 boundary-meeting exchanges, 8 distinct boundary words, at every member
+HOLDS Theorem 3.2: Gamma simple, 8-regular, 480 edges, connected  edges 480
+HOLDS Theorem 3.2: boundary restriction H_B(C) -> Gamma is a covering (local bijection at every member)
+H_B(C) components: [1920]  (Thm 3.2: each divisible by 120; Thm 3.6: by 240)
+HOLDS Theorem 3.3 (p.12): F permutation of C with inverse R, trace of F's component = {b_(i+2)}
+HOLDS Theorem 3.3: every phi-orbit on the 120 words has length 20  {20}
+F cycle lengths on C: {40: 48}  sgn(F|C) = 1
+HOLDS Theorem 3.3: |C| = 120|Q|  |Q| = 16
+HOLDS Theorem 3.3: M = pi^-1 F^5 is a permutation of Q  M cycle type [8, 8]
+HOLDS Theorem 3.3: F^20|Q = M^4
+HOLDS Theorem 3.3: F-cycle structure = 6 gcd(4,l) cycles of length 5 lcm(4,l) per M-cycle; sgn = 1
+FAILS FLATNESS M^4 = 1 (Question 4.11/9.2, open in the paper)
+HOLDS Corollary 3.9 (p.18): every M-cycle even and >= 4; |C| >= 480; 240 | |C|
+HOLDS Lemma 3.8/Thm 3.7 (Tutte): R-orbit mod S4 (a lambda-circuit) has length 5*l, divisible by 10, not 10  length 40
+HOLDS Theorem 3.6 (p.14-15): an exchange in C changes J mod 2 iff it changes boundary type  (16896 directed exchanges)
+HOLDS Theorem 3.6: interior exchanges preserve J mod 2  (1536 interior directed exchanges)
+HOLDS Theorem 3.6: M interchanges the two parity parts of Q  parities on Q Counter({1: 8, 0: 8})
+HOLDS Theorem 3.6: every component of H_B(C) has order divisible by 240
+H_B(C) connected; integer lift z (type-preserving 0, type i->i+2 +1): cycle values generate 10Z; z mod 10 injective on every fibre: False  => H_B(C) = D_2 of Theorem 4.7 iff g = 5*|Q|
+monodromy group of H_B(C) -> Gamma on the fibre over w0: order 2048 (a regular 4-sheeted cover such as D_4 of Thm 4.7 would give order 4)
+HOLDS Theorem 4.1 (p.19): sigma_G(c) = (-1)^(n+m-3) s_5(c|B) on all of C  E_int 281 = 3n+2 281; sign on C: Counter({1: 960, -1: 960})
+HOLDS Theorem 4.1 on a random Kempe walk outside C (from the full 4-colouring of G)  0 colourings, 0 non-full
+HOLDS Def 6.3: own signature compatible with own pattern; Cor 6.5 (p.34): Y_{C,k,S}(psi) independent of compatible psi
+signature type sums Y_S per excluded label k: {1: {('single diag', 1): 320, ('double B', -1): 320}, 2: {('double B', -1): 320, ('single diag', 1): 320}, 3: {('double B', -1): 320, ('single diag', 1): 320}}
+HOLDS Cor 6.5: Y_S independent of k
+F0 F2 F4 = 1920 0 0;  Ns Nb YA Pa Pb = 320 320 0 0 0
+HOLDS Prop 6.10 (p.40) identities: 12Nb=2F0+F2, 6Ns=Nfull, 6Pa=Nnf, Nfull=6Nb+3YA, Nnf=6Pb+3YA, YA=(F2+2F4)/6
+HOLDS Lemma 6.9 (p.38): sealed <=> joint type BB (all members sealed)
+HOLDS Theorem 6.2 FK-C (p.31): fibre sizes constant per type and (q,t) = (alpha+beta_i, alpha+beta_(j+1)+beta_(j+2))  q = [16, 16, 16, 16, 16], t = [0, 0, 0, 0, 0], alpha = 32, beta = [-16, -16, -16, -16, -16], gamma = [0.0, 0.0, 0.0, 0.0, 0.0], defect D = -32.0
+HOLDS Cor 6.14 (p.44): sum U_i = sum V_i and 48 | F2
+HOLDS Prop 6.19: Y_A >= 8 in mixed classes  not applicable (class not mixed; Y_A = 0 as Prop 6.11 requires for a full-only class)
+HOLDS Theorem 6.13 (p.43): F, Q' map A_i into B_(i+2)  |A_i| = [384, 384, 384, 384, 384], |B_i| = [384, 384, 384, 384, 384]
+HOLDS Theorem 6.16 (p.45): sigma_i = P'F = RQ' is a fixed-point-free involution on A_i
+HOLDS Thm 5.4(1) (p.27): every 3-cycle of the disk is a face; no interior vertex of degree 3  min interior degree 5
+HOLDS Lemma 5.3 / Thm 5.4(2): boundary degrees >= 4 (in the disk)  boundary degrees [4, 8, 5, 8, 6]
+HOLDS Thm 5.4(3): T (= G, cone = v) has no separating triangle
+HOLDS Thm 5.4(4a): G - v not 3-colourable (a triangulated disk is 3-colourable iff all interior degrees are even)  57 odd interior vertices
+HOLDS Thm 5.4(4b): G - v not 4-critical (two disjoint odd wheels: deleting an edge of one leaves the other)  odd wheels at (6, 14)
+HOLDS Thm 5.4(5): degree identity = 11  value 11
+HOLDS Thm 5.4(6): |C| >= 480 and 240 | |C|; >= 480 sealed colourings
+FAILS (*) of Section 7.1 (p.49): q_i <= t_(i+1)+t_(i+3)+t_(i+4)  q = [16, 16, 16, 16, 16], t = [0, 0, 0, 0, 0]
+HOLDS Conjecture 7.1 (gap, p.48): persistent or full fraction <= 3/4  full fraction = 1920/1920 = 1, persistent alternative
+HOLDS Thm 5.4 'smallest example has n >= 10' (Computation 8.1)  n = 93

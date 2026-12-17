@@ -1,0 +1,18 @@
+l = 4: parameter sets reproducing the H_B(C) of G_67/G_81/G_87/H_k (invariant 642e5a8ad017f4fd): 8
+   {'U': 0, 'a': 1, 'b': 1, 'V': 2, 'W': 2, 'Z': 2}
+   {'U': 0, 'a': 1, 'b': 3, 'V': 0, 'W': 0, 'Z': 0}
+   {'U': 0, 'a': 3, 'b': 1, 'V': 0, 'W': 0, 'Z': 0}
+   {'U': 0, 'a': 3, 'b': 3, 'V': 2, 'W': 2, 'Z': 2}
+   {'U': 2, 'a': 1, 'b': 1, 'V': 2, 'W': 2, 'Z': 2}
+   {'U': 2, 'a': 1, 'b': 3, 'V': 0, 'W': 0, 'Z': 0}
+   {'U': 2, 'a': 3, 'b': 1, 'V': 0, 'W': 0, 'Z': 0}
+   {'U': 2, 'a': 3, 'b': 3, 'V': 2, 'W': 2, 'Z': 2}
+   first hit: squares (4.4) lift closed: True (840 corner instances); return M on the fibre (x -> F^5, colours relabelled, x unchanged by the colour action): cycle type [4]
+twisted model E_4 with {'U': 0, 'a': 1, 'b': 3, 'V': 0, 'W': 0, 'Z': 0}: monodromy order 8 (dihedral would be 8), transitive True, regular False
+   E_4: squares (4.4) lift closed: True (840 corner instances); return M on the fibre (x -> F^5, colours relabelled, x unchanged by the colour action): cycle type [4]
+twisted model E_6 with {'U': 0, 'a': 1, 'b': 5, 'V': 0, 'W': 0, 'Z': 0}: monodromy order 12 (dihedral would be 12), transitive True, regular False
+   E_6: squares (4.4) lift closed: True (840 corner instances); return M on the fibre (x -> F^5, colours relabelled, x unchanged by the colour action): cycle type [6]
+twisted model E_8 with {'U': 0, 'a': 1, 'b': 7, 'V': 0, 'W': 0, 'Z': 0}: monodromy order 16 (dihedral would be 16), transitive True, regular False
+   E_8: squares (4.4) lift closed: True (840 corner instances); return M on the fibre (x -> F^5, colours relabelled, x unchanged by the colour action): cycle type [8]
+twisted model E_16 with {'U': 0, 'a': 1, 'b': 15, 'V': 0, 'W': 0, 'Z': 0}: monodromy order 32 (dihedral would be 32), transitive True, regular False
+   E_16: squares (4.4) lift closed: True (840 corner instances); return M on the fibre (x -> F^5, colours relabelled, x unchanged by the colour action): cycle type [16]

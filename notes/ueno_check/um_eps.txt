@@ -1,0 +1,18 @@
+fundamental cycles: 361  eps nontrivial on 146  eta nontrivial on 84
+[computed] eta = (number of type-changing edges) mod 2 on every cycle: True
+[computed] eta = sum of a function of the edge label (op names, 6 labels) mod 2: True
+[computed] eps = sum of a function of the edge label (op names, 6 labels) mod 2: True
+[computed] eta = sum of a function of the edge label (op names + end types, 30 labels) mod 2: True
+[computed] eps = sum of a function of the edge label (op names + end types, 30 labels) mod 2: True
+fundamental cycles: 361  eps nontrivial on 146  eta nontrivial on 84
+[computed] eta = (number of type-changing edges) mod 2 on every cycle: True
+[computed] eta = sum of a function of the edge label (op names, 6 labels) mod 2: True
+[computed] eps = sum of a function of the edge label (op names, 6 labels) mod 2: True
+[computed] eta = sum of a function of the edge label (op names + end types, 30 labels) mod 2: True
+[computed] eps = sum of a function of the edge label (op names + end types, 30 labels) mod 2: True
+fundamental cycles: 361  eps nontrivial on 146  eta nontrivial on 84
+[computed] eta = (number of type-changing edges) mod 2 on every cycle: True
+[computed] eta = sum of a function of the edge label (op names, 6 labels) mod 2: True
+[computed] eps = sum of a function of the edge label (op names, 6 labels) mod 2: True
+[computed] eta = sum of a function of the edge label (op names + end types, 30 labels) mod 2: True
+[computed] eps = sum of a function of the edge label (op names + end types, 30 labels) mod 2: True
