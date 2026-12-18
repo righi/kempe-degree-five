@@ -1,8 +1,8 @@
 # A planar triangulation in which Kempe changes cannot always free a vertex of degree five
 
-Michael Amor Righi. Preprint, version 2, 16 December 2026 (version 1: 16 December 2026). DOI of version 2: [10.5281/zenodo.25299597](https://doi.org/10.5281/zenodo.25299597); all versions: [10.5281/zenodo.25268018](https://doi.org/10.5281/zenodo.25268018); version 1: [10.5281/zenodo.25268019](https://doi.org/10.5281/zenodo.25268019).
+Michael Amor Righi. Preprint, version 3, 17 December 2026 (version 2 and version 1: 16 December 2026). DOI of version 3: [10.5281/zenodo.25365237](https://doi.org/10.5281/zenodo.25365237); all versions: [10.5281/zenodo.25268018](https://doi.org/10.5281/zenodo.25268018); version 2: [10.5281/zenodo.25299597](https://doi.org/10.5281/zenodo.25299597); version 1: [10.5281/zenodo.25268019](https://doi.org/10.5281/zenodo.25268019).
 
-Version 2 adds Corollary 1.4: the examples solve a problem posed by W. T. Tutte (Proc. London Math. Soc. 1948, received 1945); it also corrects a pointer to the companion paper and redraws Figure 1. No other statement changed. The tag `v1` keeps version 1.
+Version 3 cites the concurrent work of S. Ueno (Zenodo, doi:10.5281/zenodo.25260635), whose persistent classes are our bad-only classes, and adds an acknowledgement: Ueno independently verified the class sizes, persistence and boundary-covering data of G_67, G_81 and G_87. No mathematical statement changed. Version 2 adds Corollary 1.4: the examples solve a problem posed by W. T. Tutte (Proc. London Math. Soc. 1948, received 1945); it also corrects a pointer to the companion paper and redraws Figure 1. No other statement changed. The tags `v1` and `v2` keep the earlier versions.
 
 This repository holds the paper, its verification supplement, the files needed to check the results, and the project notes the two documents cite.
 

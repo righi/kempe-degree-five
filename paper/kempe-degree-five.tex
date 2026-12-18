@@ -5,7 +5,7 @@
 
 \newcommand{\paperauthors}{Michael Amor Righi}
 \newcommand{\repourl}{\texttt{https://github.com/righi/kempe-degree-five}}
-\newcommand{\repocommit}{tag \texttt{v2}}
+\newcommand{\repocommit}{tag \texttt{v3}}
 \newcommand{\PI}{Paper~I}
 \makeatletter\newcommand{\settabletype}{\def\@captype{table}}\makeatother
 \newcommand{\statusline}[1]{\par\vspace{-0.4\topsep}\noindent{\small\itshape #1}\par\medskip}
@@ -15,7 +15,7 @@
 
 \title{A planar triangulation in which Kempe changes cannot always free a vertex of degree five}
 \author{\paperauthors}
-\date{16 December 2026 (version 2)\\[3pt] {\small doi:\,\texttt{10.5281/zenodo.25299597} (all versions: \texttt{10.5281/zenodo.25268018})}}
+\date{17 December 2026 (version 3)\\[3pt] {\small doi:\,\texttt{10.5281/zenodo.25365237} (all versions: \texttt{10.5281/zenodo.25268018})}}
 
 \begin{document}
 \maketitle
@@ -96,6 +96,8 @@ Tutte~\cite{Tutte48} considers a map $M$ on the sphere with a pentagon $P$ and t
 Besides Tilley's paper~\cite{Tilley17} and its expository companion~\cite{Tilley18MI}, we found no paper that proves, refutes or independently tests Tilley's conjecture; the citation databases we consulted (Semantic Scholar, OpenAlex) list only later work co-authored by Tilley.
 
 A configuration is called \emph{D-reducible} if no non-empty set of ring colourings that do not extend into it is \emph{consistent}: closed under Kempe changes in the sense that, for each member and each pairing of the four colours, some planar pattern of Kempe chains on the ring keeps every resulting switch inside the set. The patterns may be chosen independently for each member and pairing, so they need not come from a single planar graph outside the ring; D-reducibility uses only the ring and planarity. That a vertex of degree~$5$ is not D-reducible is classical: the bad colourings of the $5$-ring contain a consistent set. Tilley writes ``It is well known that a vertex of degree 5 in a planar graph is not $D$-reducible''~\cite[abstract]{Tilley17} and ``Mathematicians say that a vertex of degree 5 cannot be proved reducible''~\cite[p.~51]{Tilley18MI}. D-resolvability asks whether one particular exterior realises such an obstruction, and our contribution is a planar exterior of the $5$-ring that does. Further related work (Kempe equivalence, the classical stalling examples, Kittell, Kempe-locking) is discussed in Appendix~\ref{app:related}. Such a Kempe class of colourings of $G-v$, closed under all Kempe changes with no member extendable to~$v$, is exactly what Tutte's Problem of 1945 asks for~\cite[p.~138]{Tutte48} (for $v$ of degree~$5$; Corollary~\ref{cor:tutte}). We know of no source that exhibits one: in the classical examples of Errera and Kittell the Kempe class contains colourings that extend to~$v$ (for Errera's map Tutte says so himself~\cite[p.~149]{Tutte48}; see also Appendix~\ref{sec:errera}). So the examples appear to be new. We know of no earlier solution of Tutte's Problem: none of the works citing~\cite{Tutte48} that we could see reports one, but not all of them were seen (Verification supplement, \S6).
+
+\paragraph{Concurrent work.} Independently and concurrently, Ueno~\cite{Ueno26} studied Kempe dynamics at a vertex of degree~$5$ through boundary coverings and fibre relations. His \emph{persistent} classes are our bad-only classes; he counts labelled colourings, so his sizes are $24$ times ours. Ueno has checked with his own code that $G_{67}$, $G_{81}$ and $G_{87}$ have persistent classes of exactly $480$ labelled colourings, which answers his Questions~4.10 and~9.1 positively and shows that his lower bound $|C|\ge480$ is attained. For the class of $80$ of Remark~\ref{rem:99}, our own computations give his normalised return map $M=\pi^{-1}F^5$ (his Theorem~3.3) of cycle type $(8,8)$, so $M^4\ne1$, which would answer his Question~4.11 (repeated as Question~9.2) negatively; this has not yet been checked by him and is not one of the verified statements of this paper (repository, \file{notes/ueno_check/}).
 
 \section{Preliminaries}\label{sec:defs}
 
@@ -444,6 +446,10 @@ Theorem~\ref{thm:A} is checked in part by the Lean~4 kernel: the finite conditio
 \texttt{lean Witness87.lean}\hfill($124$\,s; Lean~4 \texttt{v4.37.0-rc1}, core library only)}}\end{center}
 \noindent The verifier prints \texttt{ALL CHECKS PASSED} and exits with code~$0$ only if every check passes; \texttt{lean Witness87.lean} exits with code~$0$ and no message when the kernel accepts all six theorems; \texttt{run\_all.sh} prints \texttt{run\_all: ALL CHECKS PASSED} and exits with code~$0$ only if every step passed. The data, the programs and the Lean files are the ancillary files of this paper, also in the folder \file{anc/} of the repository~\cite{Repo} (\repourl, \repocommit); \file{README.txt} there lists every command with its expected output (Verification supplement, \S\S9--10).
 
+\section*{Acknowledgements}
+
+I thank Shinnosuke Ueno for independently verifying, with his own code, the class sizes, persistence and boundary-covering data of $G_{67}$, $G_{81}$ and $G_{87}$.
+
 \section*{Authorship and AI contributions}
 
 The author directed the project, set its goals, verification standards and constraints, obtained and supplied several of the sources cited, decided what was run and reported, and takes responsibility for the paper. Claude (Anthropic) and ChatGPT (OpenAI) worked in parallel to conduct the research, develop the proofs and programs, and draft the manuscript.
@@ -519,6 +525,9 @@ J.~A.~Tilley, Using Kempe exchanges to disentangle Kempe chains, \emph{Math. Int
 
 \bibitem{Tutte48}
 W.~T.~Tutte, On the four-colour conjecture, \emph{Proc. London Math. Soc.} (2) 50 (1948) 137--149 (received 27 November 1945), doi:10.1112/plms/s2-50.2.137.
+
+\bibitem{Ueno26}
+S.~Ueno, Boundary coverings, fiber relations, and a gap conjecture in pentagonal Kempe dynamics, manuscript, version 1.1.0, Zenodo, 2026, doi:10.5281/zenodo.25260635.
 
 \bibitem{Wagon02}
 S.~Wagon, A machine resolution of a four-color hoax, in: \emph{Proc. 14th Canadian Conference on Computational Geometry (CCCG 2002)} (S.~Wismath, ed.), University of Lethbridge, 2002, 174--185.
