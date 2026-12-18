@@ -2,7 +2,7 @@
 \usetikzlibrary{shapes.geometric,patterns,calc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-% four colours: distinguished by fill, by shape and (where large enough) by the letter
+% four colors: distinguished by fill, by shape and (where large enough) by the letter
 \definecolor{colA}{HTML}{F0E442}% a: yellow circle
 \definecolor{colB}{HTML}{56B4E9}% b: sky-blue square
 \definecolor{colC}{HTML}{D55E00}% c: vermillion diamond
@@ -41,59 +41,59 @@
 \draw[line width=0.9pt,dash pattern=on 4pt off 2.5pt,black!70] (4.755,1.545) -- (-4.755,-1.545);
 \draw[line width=0.9pt,dash pattern=on 4pt off 2.5pt,black!70] (4.755,-1.545) -- (-4.755,1.545);
 \draw[line width=0.9pt,dash pattern=on 4pt off 2.5pt,black!70] (2.939,-4.045) -- (-2.939,4.045);
-\node[fill=white,inner sep=1pt,font=\small,rotate=90.0] at (0.000,2.600) {$\{z,u_0\}$};
-\node[fill=white,inner sep=1pt,font=\small,rotate=54.0] at (1.528,2.103) {$\{z,u_1\}$};
-\node[fill=white,inner sep=1pt,font=\small,rotate=18.0] at (2.473,0.803) {$\{z,u_2\}$};
-\node[fill=white,inner sep=1pt,font=\small,rotate=-18.0] at (2.473,-0.803) {$\{z,u_3\}$};
-\node[fill=white,inner sep=1pt,font=\small,rotate=-54.0] at (1.528,-2.103) {$\{z,u_4,84\}$};
-\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=9mm,font=\normalsize] (t0) at (0.000,5.000) {$t_{0}$};
-\node[font=\large,inner sep=1pt] at (0.000,6.350) {$\mathsf{abacd}$};
-\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=9mm,font=\normalsize] (t1) at (1.545,4.755) {$t_{1}$};
-\node[font=\large,inner sep=1pt] at (1.962,6.039) {$\mathsf{abcad}$};
-\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=9mm,font=\normalsize] (t2) at (2.939,4.045) {$t_{2}$};
-\node[font=\large,inner sep=1pt] at (3.732,5.137) {$\mathsf{abcbd}$};
-\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=9mm,font=\normalsize] (t3) at (4.045,2.939) {$t_{3}$};
-\node[font=\large,inner sep=1pt] at (5.137,3.732) {$\mathsf{abcdb}$};
-\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=9mm,font=\normalsize] (t4) at (4.755,1.545) {$t_{4}$};
-\node[font=\large,inner sep=1pt] at (6.039,1.962) {$\mathsf{abcdc}$};
-\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=9mm,font=\normalsize] (t5) at (5.000,0.000) {$t_{5}$};
-\node[font=\large,inner sep=1pt] at (6.350,0.000) {$\mathsf{abacd}$};
-\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=9mm,font=\normalsize] (t6) at (4.755,-1.545) {$t_{6}$};
-\node[font=\large,inner sep=1pt] at (6.039,-1.962) {$\mathsf{abcad}$};
-\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=9mm,font=\normalsize] (t7) at (4.045,-2.939) {$t_{7}$};
-\node[font=\large,inner sep=1pt] at (5.137,-3.732) {$\mathsf{abcbd}$};
-\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=9mm,font=\normalsize] (t8) at (2.939,-4.045) {$t_{8}$};
-\node[font=\large,inner sep=1pt] at (3.732,-5.137) {$\mathsf{abcdb}$};
-\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=9mm,font=\normalsize] (t9) at (1.545,-4.755) {$t_{9}$};
-\node[font=\large,inner sep=1pt] at (1.962,-6.039) {$\mathsf{abcdc}$};
-\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=9mm,font=\normalsize] (t10) at (0.000,-5.000) {$t_{10}$};
-\node[font=\large,inner sep=1pt] at (0.000,-6.350) {$\mathsf{abacd}$};
-\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=9mm,font=\normalsize] (t11) at (-1.545,-4.755) {$t_{11}$};
-\node[font=\large,inner sep=1pt] at (-1.962,-6.039) {$\mathsf{abcad}$};
-\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=9mm,font=\normalsize] (t12) at (-2.939,-4.045) {$t_{12}$};
-\node[font=\large,inner sep=1pt] at (-3.732,-5.137) {$\mathsf{abcbd}$};
-\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=9mm,font=\normalsize] (t13) at (-4.045,-2.939) {$t_{13}$};
-\node[font=\large,inner sep=1pt] at (-5.137,-3.732) {$\mathsf{abcdb}$};
-\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=9mm,font=\normalsize] (t14) at (-4.755,-1.545) {$t_{14}$};
-\node[font=\large,inner sep=1pt] at (-6.039,-1.962) {$\mathsf{abcdc}$};
-\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=9mm,font=\normalsize] (t15) at (-5.000,-0.000) {$t_{15}$};
-\node[font=\large,inner sep=1pt] at (-6.350,-0.000) {$\mathsf{abacd}$};
-\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=9mm,font=\normalsize] (t16) at (-4.755,1.545) {$t_{16}$};
-\node[font=\large,inner sep=1pt] at (-6.039,1.962) {$\mathsf{abcad}$};
-\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=9mm,font=\normalsize] (t17) at (-4.045,2.939) {$t_{17}$};
-\node[font=\large,inner sep=1pt] at (-5.137,3.732) {$\mathsf{abcbd}$};
-\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=9mm,font=\normalsize] (t18) at (-2.939,4.045) {$t_{18}$};
-\node[font=\large,inner sep=1pt] at (-3.732,5.137) {$\mathsf{abcdb}$};
-\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=9mm,font=\normalsize] (t19) at (-1.545,4.755) {$t_{19}$};
-\node[font=\large,inner sep=1pt] at (-1.962,6.039) {$\mathsf{abcdc}$};
-\node[anchor=west,font=\small] at (7.550,6.600) {colours};
-\node[ka=3.6mm,font=\scriptsize\bfseries] at (7.900,6.050) {a};
-\node[kb=3.6mm,font=\scriptsize\bfseries] at (7.900,5.500) {b};
-\node[kc=3.6mm,font=\scriptsize\bfseries] at (7.900,4.950) {c};
-\node[kd=3.6mm,font=\scriptsize\bfseries] at (7.900,4.400) {d};
-\node[anchor=west,font=\small,align=left] at (7.55,3.30) {members\\[1pt]\tikz\node[draw,circle,inner sep=0.5pt,minimum size=5mm,line width=0.8pt]{};\ $t_{2j}$: 3 neighbours\\[1pt]\tikz\node[draw,rounded corners=2pt,minimum size=5mm,line width=0.8pt]{};\ $t_{2j+1}$: 2 neighbours};
-\draw[line width=1.3pt] (7.70,1.30) -- ++(0.7,0) node[right,font=\small,align=left,black]{switch of a chain\\that meets the ring};
-\draw[line width=0.9pt,dash pattern=on 4pt off 2.5pt,black!70] (7.70,0.20) -- ++(0.7,0) node[right,font=\small,align=left,black]{switch of the one chain\\that misses the ring};
-\node[anchor=west,font=\small,align=left] at (7.55,-1.00) {outer label: ring word,\\colours of $r_0r_1r_2r_3r_4$};
+\node[fill=white,inner sep=1pt,font=\large,rotate=90.0] at (0.000,2.600) {$\{z,u_0\}$};
+\node[fill=white,inner sep=1pt,font=\large,rotate=54.0] at (1.528,2.103) {$\{z,u_1\}$};
+\node[fill=white,inner sep=1pt,font=\large,rotate=18.0] at (2.473,0.803) {$\{z,u_2\}$};
+\node[fill=white,inner sep=1pt,font=\large,rotate=-18.0] at (2.473,-0.803) {$\{z,u_3\}$};
+\node[fill=white,inner sep=1pt,font=\large,rotate=-54.0] at (1.528,-2.103) {$\{z,u_4,84\}$};
+\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=11.5mm,font=\Large] (t0) at (0.000,5.000) {$t_{0}$};
+\node[font=\LARGE,inner sep=1pt] at (0.000,6.800) {$\mathsf{abacd}$};
+\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=11.5mm,font=\Large] (t1) at (1.545,4.755) {$t_{1}$};
+\node[font=\LARGE,inner sep=1pt] at (2.101,6.467) {$\mathsf{abcad}$};
+\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=11.5mm,font=\Large] (t2) at (2.939,4.045) {$t_{2}$};
+\node[font=\LARGE,inner sep=1pt] at (3.997,5.501) {$\mathsf{abcbd}$};
+\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=11.5mm,font=\Large] (t3) at (4.045,2.939) {$t_{3}$};
+\node[font=\LARGE,inner sep=1pt] at (5.501,3.997) {$\mathsf{abcdb}$};
+\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=11.5mm,font=\Large] (t4) at (4.755,1.545) {$t_{4}$};
+\node[font=\LARGE,inner sep=1pt] at (6.467,2.101) {$\mathsf{abcdc}$};
+\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=11.5mm,font=\Large] (t5) at (5.000,0.000) {$t_{5}$};
+\node[font=\LARGE,inner sep=1pt] at (6.800,0.000) {$\mathsf{abacd}$};
+\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=11.5mm,font=\Large] (t6) at (4.755,-1.545) {$t_{6}$};
+\node[font=\LARGE,inner sep=1pt] at (6.467,-2.101) {$\mathsf{abcad}$};
+\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=11.5mm,font=\Large] (t7) at (4.045,-2.939) {$t_{7}$};
+\node[font=\LARGE,inner sep=1pt] at (5.501,-3.997) {$\mathsf{abcbd}$};
+\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=11.5mm,font=\Large] (t8) at (2.939,-4.045) {$t_{8}$};
+\node[font=\LARGE,inner sep=1pt] at (3.997,-5.501) {$\mathsf{abcdb}$};
+\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=11.5mm,font=\Large] (t9) at (1.545,-4.755) {$t_{9}$};
+\node[font=\LARGE,inner sep=1pt] at (2.101,-6.467) {$\mathsf{abcdc}$};
+\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=11.5mm,font=\Large] (t10) at (0.000,-5.000) {$t_{10}$};
+\node[font=\LARGE,inner sep=1pt] at (0.000,-6.800) {$\mathsf{abacd}$};
+\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=11.5mm,font=\Large] (t11) at (-1.545,-4.755) {$t_{11}$};
+\node[font=\LARGE,inner sep=1pt] at (-2.101,-6.467) {$\mathsf{abcad}$};
+\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=11.5mm,font=\Large] (t12) at (-2.939,-4.045) {$t_{12}$};
+\node[font=\LARGE,inner sep=1pt] at (-3.997,-5.501) {$\mathsf{abcbd}$};
+\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=11.5mm,font=\Large] (t13) at (-4.045,-2.939) {$t_{13}$};
+\node[font=\LARGE,inner sep=1pt] at (-5.501,-3.997) {$\mathsf{abcdb}$};
+\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=11.5mm,font=\Large] (t14) at (-4.755,-1.545) {$t_{14}$};
+\node[font=\LARGE,inner sep=1pt] at (-6.467,-2.101) {$\mathsf{abcdc}$};
+\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=11.5mm,font=\Large] (t15) at (-5.000,-0.000) {$t_{15}$};
+\node[font=\LARGE,inner sep=1pt] at (-6.800,-0.000) {$\mathsf{abacd}$};
+\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=11.5mm,font=\Large] (t16) at (-4.755,1.545) {$t_{16}$};
+\node[font=\LARGE,inner sep=1pt] at (-6.467,2.101) {$\mathsf{abcad}$};
+\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=11.5mm,font=\Large] (t17) at (-4.045,2.939) {$t_{17}$};
+\node[font=\LARGE,inner sep=1pt] at (-5.501,3.997) {$\mathsf{abcbd}$};
+\node[draw,fill=white,line width=0.8pt,circle,inner sep=0.5pt,minimum size=11.5mm,font=\Large] (t18) at (-2.939,4.045) {$t_{18}$};
+\node[font=\LARGE,inner sep=1pt] at (-3.997,5.501) {$\mathsf{abcdb}$};
+\node[draw,fill=white,line width=0.8pt,rounded corners=2pt,minimum size=11.5mm,font=\Large] (t19) at (-1.545,4.755) {$t_{19}$};
+\node[font=\LARGE,inner sep=1pt] at (-2.101,6.467) {$\mathsf{abcdc}$};
+\node[anchor=west,font=\large] at (7.950,7.200) {colors};
+\node[ka=5mm,font=\normalsize\bfseries] at (8.300,6.480) {a};
+\node[kb=5mm,font=\normalsize\bfseries] at (8.300,5.760) {b};
+\node[kc=5mm,font=\normalsize\bfseries] at (8.300,5.040) {c};
+\node[kd=5mm,font=\normalsize\bfseries] at (8.300,4.320) {d};
+\node[anchor=west,font=\large,align=left] at (7.95,3.10) {members\\[2pt]\tikz\node[draw,circle,inner sep=0.5pt,minimum size=5mm,line width=0.8pt]{};\ $t_{2j}$: 3 neighbors\\[1pt]\tikz\node[draw,rounded corners=2pt,minimum size=5mm,line width=0.8pt]{};\ $t_{2j+1}$: 2 neighbors};
+\draw[line width=1.3pt] (8.10,1.00) -- ++(0.7,0) node[right,font=\large,align=left,black]{switch of a chain\\that meets the ring};
+\draw[line width=0.9pt,dash pattern=on 4pt off 2.5pt,black!70] (8.10,-0.40) -- ++(0.7,0) node[right,font=\large,align=left,black]{switch of the one chain\\that misses the ring};
+\node[anchor=west,font=\large,align=left] at (7.95,-1.80) {outer label: ring word,\\colors of $r_0r_1r_2r_3r_4$};
 \end{tikzpicture}
 \end{document}

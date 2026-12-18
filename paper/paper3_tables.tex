@@ -1,10 +1,10 @@
 \subsection{The 81-vertex example (Theorem~\ref{thm:B})}\label{app:81}
-\paragraph{Adjacency lists.} Vertex $x$, its degree, and its neighbours in the cyclic order of the
+\paragraph{Adjacency lists.} Vertex $x$, its degree, and its neighbors in the cyclic order of the
 embedding (one consistent orientation; reverse every list for the mirror image). Vertex~$0$ is~$v$;
 $1$--$5$ are $r_0,\dots,r_4$; $6$--$10$ are $p_0,\dots,p_4$; $11$--$15$ are $u_0,\dots,u_4$; $16$ is~$z$.
 {\small
 \begin{longtable}{>{\raggedleft}p{2.4em}@{\ \ }c@{\quad}p{0.78\textwidth}}
-\toprule $x$ & $\deg$ & neighbours in cyclic order\\ \midrule \endhead
+\toprule $x$ & $\deg$ & neighbors in cyclic order\\ \midrule \endhead
 0 ($v$) & 5 & 1, 2, 3, 4, 5\\
 1 ($r_{0}$) & 5 & 0, 5, 76, 80, 2\\
 2 ($r_{1}$) & 7 & 0, 1, 80, 79, 72, 71, 3\\
@@ -89,14 +89,14 @@ $1$--$5$ are $r_0,\dots,r_4$; $6$--$10$ are $p_0,\dots,p_4$; $11$--$15$ are $u_0
 \bottomrule
 \end{longtable}}
 
-\paragraph{The twenty colourings.} The class $\mathcal S_{81}$, members $t_0,\dots,t_{19}$ in the order
-of the $20$-cycle of the switch graph (\S\ref{sec:81}); colour names normalised by first occurrence along
-$1,2,\dots$ (so $r_0r_1=ab$); character $i$ (in blocks of ten) is the colour of vertex~$i$. The second column
+\paragraph{The twenty colorings.} The class $\mathcal S_{81}$, members $t_0,\dots,t_{19}$ in the order
+of the $20$-cycle of the switch graph (\S\ref{sec:81}); color names normalized by first occurrence along
+$1,2,\dots$ (so $r_0r_1=ab$); character $i$ (in blocks of ten) is the color of vertex~$i$. The second column
 gives the names used in the data file and in \S\ref{sec:81}. These are the $20$ members of the list
 \lean{S} of \file{lean/Witness81.lean} (checked by the generating script), as a set: Lean lists them in another order.
 {\footnotesize
 \begin{longtable}{ll@{\quad}l}
-\toprule $k$ & name & colours of vertices $1,2,\dots,80$ in $t_k$\\ \midrule \endhead
+\toprule $k$ & name & colors of vertices $1,2,\dots,80$ in $t_k$\\ \midrule \endhead
 0 & $X_{0}$ & \texttt{abacddbabc bcdcdaadbb adccabdabc dcdacbdaba ccdabdccba dabcbdcdba cbcabddacb cdaadcbcad}\\
 1 & $Y_{0}$ & \texttt{abcaddbcbc badadcadbb cdaccbdaba dcdacbdcba ccdabdcaba dabcbdadbc abacbddacb adaadcbcad}\\
 2 & $X_{1}^*$ & \texttt{abcbddacbc abdadcadab cdbccadbab dcdacbdcba ccdabdcaba dabcbdadbc abacbddacb adaadcbcad}\\
@@ -120,8 +120,8 @@ gives the names used in the data file and in \S\ref{sec:81}. These are the $20$ 
 \bottomrule
 \end{longtable}}
 
-\paragraph{The switch table.} For each member $t_k$ and each pair of colours: ``--'' if the pair
-subgraph is connected (switching it renames colours); otherwise it has exactly two components, and the entry
+\paragraph{The switch table.} For each member $t_k$ and each pair of colors: ``--'' if the pair
+subgraph is connected (switching it renames colors); otherwise it has exactly two components, and the entry
 is the member reached by switching either of them, with the size of the smaller one in parentheses. A
 circle marks the one pair subgraph that contains a cycle. The last columns give the total number of chains
 and the chain that misses the ring, with its cut length $|\delta_K(S)|$.
@@ -211,10 +211,10 @@ of its two components; the other component is the rest of the pair subgraph.
 \end{longtable}}
 
 \paragraph{The Kempe--Kittell certificate.} Removal order (vertex $0=v$ first; give the $i$-th vertex of the
-list the label~$i$): each listed vertex is the lowest-labelled vertex of degree at most~$5$ in the graph that
+list the label~$i$): each listed vertex is the lowest-labeled vertex of degree at most~$5$ in the graph that
 remains, and also has minimum degree there. Re-inserting the vertices in the reverse order, each taking the first
-colour in the order $R,G,B,Y$ absent from its present neighbours, never meets four colours before~$v$ and gives
-the target colouring of $G_{81}-v$ below (character $i$ = colour of vertex~$i$), which lies in~$\mathcal S_{81}$
+color in the order $R,G,B,Y$ absent from its present neighbors, never meets four colors before~$v$ and gives
+the target coloring of $G_{81}-v$ below (character $i$ = color of vertex~$i$), which lies in~$\mathcal S_{81}$
 (file \file{anc/certificate81_mindeg.txt}; replayed by \file{p3_tables.py}).
 {\footnotesize
 \begin{center}
@@ -227,12 +227,12 @@ target & \texttt{GYBYRRGBYB GYRGRBGRGY BRYBBGRYGY RBRGBYRBYG BBRGYRBGYG RGYBYRGR
 
 \subsection{The 87-vertex example (Theorem~\ref{thm:A})}\label{app:87}
 \paragraph{Adjacency lists.} As above; vertex~$0$ is~$v$ and $1$--$5$ are $r_0,\dots,r_4$ in cyclic order.
-The data file (SHA-256 \texttt{72bdd75795b79ce9a1f96b30ae737359\allowbreak a1e7b68111fcac3a3b1802202e5c3c34}) lists only the edges and one colouring;
-the cyclic orders are computed from the links. The twenty colourings below are the list \lean{S}
+The data file (SHA-256 \texttt{72bdd75795b79ce9a1f96b30ae737359\allowbreak a1e7b68111fcac3a3b1802202e5c3c34}) lists only the edges and one coloring;
+the cyclic orders are computed from the links. The twenty colorings below are the list \lean{S}
 of \file{lean/Witness87.lean} (checked by the generating script), as a set: Lean lists them in another order.
 {\small
 \begin{longtable}{>{\raggedleft}p{2.4em}@{\ \ }c@{\quad}p{0.78\textwidth}}
-\toprule $x$ & $\deg$ & neighbours in cyclic order\\ \midrule \endhead
+\toprule $x$ & $\deg$ & neighbors in cyclic order\\ \midrule \endhead
 0 ($v$) & 5 & 1, 2, 3, 4, 5\\
 1 ($r_{0}$) & 5 & 0, 5, 75, 79, 2\\
 2 ($r_{1}$) & 7 & 0, 1, 79, 78, 71, 70, 3\\
@@ -323,12 +323,12 @@ of \file{lean/Witness87.lean} (checked by the generating script), as a set: Lean
 \bottomrule
 \end{longtable}}
 
-\paragraph{The twenty colourings.} The class $\mathcal S_{87}$ of the colouring in the data file, which is
+\paragraph{The twenty colorings.} The class $\mathcal S_{87}$ of the coloring in the data file, which is
 $t_{0}$; members in the order of the $20$-cycle of the switch graph (direction fixed by the generating script),
-colour names normalised as above.
+color names normalized as above.
 {\footnotesize
 \begin{longtable}{l@{\quad}l}
-\toprule $k$ & colours of vertices $1,2,\dots,86$ in $t_k$\\ \midrule \endhead
+\toprule $k$ & colors of vertices $1,2,\dots,86$ in $t_k$\\ \midrule \endhead
 0 & \texttt{abacddbabc bcdcdadbba dccabdabcd cdacbdabac cdabdccbad abcbdcdbac bcabddacbc daadcbcadc bcbaaa}\\
 1 & \texttt{abcaddbcbc badadcdbbc daccbdabad cdacbdcbac cdabdcabad abcbdadbca bacbddacba daadcbcadc bcbaaa}\\
 2 & \texttt{abcbddacbc abdadcdabc dbccadbabd cdacbdcbac cdabdcabad abcbdadbca bacbddacba daadcbcadc bcbaaa}\\
@@ -381,10 +381,10 @@ colour names normalised as above.
 \end{center}
 
 \paragraph{The Kempe--Kittell certificate.} Removal order (vertex $0=v$ first; give the $i$-th vertex of the
-list the label~$i$): each listed vertex is the lowest-labelled vertex of degree at most~$5$ in the graph that
+list the label~$i$): each listed vertex is the lowest-labeled vertex of degree at most~$5$ in the graph that
 remains, and also has minimum degree there. Re-inserting the vertices in the reverse order, each taking the first
-colour in the order $R,G,B,Y$ absent from its present neighbours, never meets four colours before~$v$ and gives
-the target colouring of $G_{87}-v$ below (character $i$ = colour of vertex~$i$), which lies in~$\mathcal S_{87}$
+color in the order $R,G,B,Y$ absent from its present neighbors, never meets four colors before~$v$ and gives
+the target coloring of $G_{87}-v$ below (character $i$ = color of vertex~$i$), which lies in~$\mathcal S_{87}$
 (file \file{anc/certificate87_mindeg.txt}; replayed by \file{p3_tables.py}).
 {\footnotesize
 \begin{center}
@@ -402,45 +402,45 @@ files, folder \file{anc/} of the repository~\cite{Repo} at \repocommit; its SHA-
 implement the same checks independently.
 \begin{enumerate}
 \item \emph{Input.} A witness file of records, one per line: one line \texttt{V $n$}; one line \texttt{E $x$ $y$}
-per edge; one or more lines \texttt{C $t$ $\mathit{name}$ $s$}, each a colouring of $G-v$, where character $i$ of
-$s$ is the colour of vertex~$i$ ($i=1,\dots,n-1$) and the field $t$ is not used. Blank lines and lines beginning
+per edge; one or more lines \texttt{C $t$ $\mathit{name}$ $s$}, each a coloring of $G-v$, where character $i$ of
+$s$ is the color of vertex~$i$ ($i=1,\dots,n-1$) and the field $t$ is not used. Blank lines and lines beginning
 with \texttt{\#} are ignored. The deleted vertex is $v=0$.
 \item \emph{Well-formed input} (otherwise exit code~$2$): exactly one \texttt{V} line, with $n\ge4$; no other
 record types; no loop and no repeated edge; every vertex in $\{0,\dots,n-1\}$ and every such vertex on an edge;
-at least one colouring; every colouring a string of length $n-1$ over \texttt{a}, \texttt{b}, \texttt{c},
-\texttt{d}, so that no stray character can act as a fifth colour.
+at least one coloring; every coloring a string of length $n-1$ over \texttt{a}, \texttt{b}, \texttt{c},
+\texttt{d}, so that no stray character can act as a fifth color.
 \item $|E|=3n-6$.
-\item The ends of every edge have exactly two common neighbours, and for every vertex $x$ the link $G[N(x)]$ has
-at least three vertices, each with exactly two neighbours in it, and is connected (one cycle): a closed surface.
+\item The ends of every edge have exactly two common neighbors, and for every vertex $x$ the link $G[N(x)]$ has
+at least three vertices, each with exactly two neighbors in it, and is connected (one cycle): a closed surface.
 \item $G$ is connected, and $n-|E|+F=2$, where $F$ is the number of triangles: the sphere
 (\S\ref{sec:lean}).
 \item $\deg v=5$; the ring is $N(v)$.
-\item Every listed colouring is proper on $G-v$; if one is not, exit code~$1$ before the class is computed.
-\item \emph{The class.} Colourings of $G-v$ are taken up to colour names (normalised by first occurrence along
-$1,\dots,n-1$). From the first listed colouring, breadth-first search over single Kempe changes: for each of the six
-pairs of colours and each connected component of the subgraph of $G-v$ induced by those two colours, exchange the
-two colours on that component and normalise. The class is the set of colourings reached when the search stops
+\item Every listed coloring is proper on $G-v$; if one is not, exit code~$1$ before the class is computed.
+\item \emph{The class.} Colorings of $G-v$ are taken up to color names (normalized by first occurrence along
+$1,\dots,n-1$). From the first listed coloring, breadth-first search over single Kempe changes: for each of the six
+pairs of colors and each connected component of the subgraph of $G-v$ induced by those two colors, exchange the
+two colors on that component and normalize. The class is the set of colorings reached when the search stops
 with nothing new; if it reaches the size limit (default $200{,}000$, option \texttt{-{}-limit}) first, print
 \texttt{INCONCLUSIVE} and exit with code~$3$.
-\item Every member of the class is proper and bad (four colours on $N(v)$); every listed colouring lies in the
+\item Every member of the class is proper and bad (four colors on $N(v)$); every listed coloring lies in the
 class; with \texttt{-{}-expect $N$}, the class has exactly $N$ members.
 \item \texttt{-{}-conn}: for every vertex set $S$ with $1\le|S|\le4$, $G-S$ is connected.
 \item \texttt{-{}-i6c}: the local tests of Lemma~\ref{lem:tests}: $n\ge7$, every edge in exactly two
 triangles, no induced $4$-cycle, and for every induced $5$-cycle some vertex off it adjacent to all five.
 \item \texttt{-{}-switchgraph}: the graph on the class joining two members that differ by one Kempe change
 which is not a renaming must be connected (its size, edges and, if one is found, a Hamiltonian cycle through the
-first listed colouring and the chords are printed for information).
+first listed coloring and the chords are printed for information).
 \item \texttt{-{}-full4col} \emph{file}: the file has one line \texttt{F $s$} (and optionally \texttt{V $n$} with
-the same $n$), $s$ a string of length $n$ over \texttt{a}--\texttt{d}, and $s$ is a proper colouring of all of~$G$
-(a positive control: $G$ is $4$-colourable); a malformed file gives exit code~$2$.
+the same $n$), $s$ a string of length $n$ over \texttt{a}--\texttt{d}, and $s$ is a proper coloring of all of~$G$
+(a positive control: $G$ is $4$-colorable); a malformed file gives exit code~$2$.
 \item \emph{Output.} Every failed check prints \texttt{FAIL:} and the reason on the error stream; at the end the
 exit code is $1$ if any check failed. Only if every check passes does it print the final line
 \texttt{ALL CHECKS PASSED} and exit with code~$0$.
 \end{enumerate}
 The controls of
-\file{anc/pi_verify_controls.py} run it on nine corrupted copies of the data (a colour digit \texttt{4} or
-\texttt{0} in place of a letter, code~$2$; one vertex recoloured so that the colouring is improper, $1$; one
-edge removed, $1$; one edge repeated, $2$; a colouring one character short, $2$; a class limit of~$5$, $3$; a
-wrong expected class size, $1$; an improper full colouring, $1$) and on the unchanged data ($0$).
-The adjacency lists and colourings printed in Appendices~\ref{app:81} and~\ref{app:87} suffice to re-implement
+\file{anc/pi_verify_controls.py} run it on nine corrupted copies of the data (a color digit \texttt{4} or
+\texttt{0} in place of a letter, code~$2$; one vertex recolored so that the coloring is improper, $1$; one
+edge removed, $1$; one edge repeated, $2$; a coloring one character short, $2$; a class limit of~$5$, $3$; a
+wrong expected class size, $1$; an improper full coloring, $1$) and on the unchanged data ($0$).
+The adjacency lists and colorings printed in Appendices~\ref{app:81} and~\ref{app:87} suffice to re-implement
 these checks independently of the ancillary files, as an independent review did.

@@ -1,8 +1,8 @@
-"""Figure 6: G_81 - v in the convex (Tutte) layout of avenues/witness81_structure/layout.json, coloured by X_0 = t_0,
-with the common colour key of the Paper III figures (p3common.PREAMBLE). Marks: the patch inside p_0..p_4 (shaded),
+"""Figure 6: G_81 - v in the convex (Tutte) layout of avenues/witness81_structure/layout.json, colored by X_0 = t_0,
+with the common color key of the Paper III figures (p3common.PREAMBLE). Marks: the patch inside p_0..p_4 (shaded),
 the pentagon p_0..p_4 (thick), the chain {z,u_0} that misses the ring (thick edge), and the ac-chain through r_2, r_3
 that is switched by the step t_0 -> t_1 (thick outlines). No caption is drawn inside the figure.
-Checks: X_0 is proper, its ring word in normalised names is abacd, the ac-subgraph has exactly two chains, the marked
+Checks: X_0 is proper, its ring word in normalized names is abacd, the ac-subgraph has exactly two chains, the marked
 one contains r_2, r_3 and has 18 vertices, and {z,u_0} is a chain of X_0 missing the ring.
 usage: python -I fig_witness81.py  -> fig_p3_witness81.tex (compile with tectonic; copy the pdf to paper/)"""
 import os, sys, json
@@ -32,12 +32,12 @@ S = 0.9
 # readable labels beside their markers. Marker size: the largest that keeps all markers disjoint, capped (asserted);
 # labels are placed clear of every marker and every other label (asserted).
 cm = {x: (S * pos[x][0], S * pos[x][1]) for x in range(1, n)}
-COLOUR = {x: x0[x - 1] for x in range(1, n)}
-ms = min(max_marker_size(cm, COLOUR, 0.50), 0.50)
+COLOR = {x: x0[x - 1] for x in range(1, n)}
+ms = min(max_marker_size(cm, COLOR, 0.50), 0.50)
 for x in cm:
     for y in cm:
-        if x < y: assert dist(cm[x], cm[y]) >= (SHAPE_R[COLOUR[x]] + SHAPE_R[COLOUR[y]]) * ms - 1e-9
-RADIUS = {x: SHAPE_R[COLOUR[x]] * ms + (0.03 if x in AC else 0.0) for x in cm}
+        if x < y: assert dist(cm[x], cm[y]) >= (SHAPE_R[COLOR[x]] + SHAPE_R[COLOR[y]]) * ms - 1e-9
+RADIUS = {x: SHAPE_R[COLOR[x]] * ms + (0.03 if x in AC else 0.0) for x in cm}
 FPT = 14.4     # \Large in the 10pt standalone class
 def lbox(nm):
     main = nm.split('_')[0]; sub = nm.split('_')[1] if '_' in nm else ''
@@ -57,7 +57,7 @@ for a, b in E:
     L.append(r'\draw[%s] (%.3f,%.3f) -- (%.3f,%.3f);' % (st, *pos[a], *pos[b]))
 for x in range(1, n):
     extra = ',line width=1.6pt' if x in AC else ''
-    L.append(r'\node[k%s=%.2fmm%s] at (%.3f,%.3f) {};' % (COLOUR[x], 10 * ms, extra, *pos[x]))
+    L.append(r'\node[k%s=%.2fmm%s] at (%.3f,%.3f) {};' % (COLOR[x], 10 * ms, extra, *pos[x]))
 for x, nm in NAMES.items():
     L.append(r'\node[font=\Large,inner sep=0.5pt,fill=white,fill opacity=0.85,text opacity=1] at (%.3f,%.3f) {$%s$};'
              % (LPOS[x][0] / S, LPOS[x][1] / S, nm))

@@ -4,7 +4,7 @@ deleted, labels above 17 drop by one, the new vertices A,B,C,D,T,L,R are 80..86 
 the two edge sets is computed, the faces (triangles) containing a changed edge or a deleted/new vertex form the disk
 on each side, and the boundary of the disk (edges in exactly one disk face) is checked to be the same 9-cycle on both
 sides. Both disks are drawn with that 9-cycle on a regular nonagon and the interior by Tutte's barycentric method;
-every drawing is checked for edge crossings. Vertices are coloured by X_0 of the respective file.
+every drawing is checked for edge crossings. Vertices are colored by X_0 of the respective file.
 usage: python -I fig_disk.py  -> fig_p3_disk.tex"""
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -148,7 +148,7 @@ def panel(pos, edges, col, lab_of, inner, dx, title, changed):
 T += panel(pos81, Ed81, col81, finv, [17], 0.0, r'$G_{81}$: the star of $y$ and the face $u_4p_4p_3$', removed)
 T += panel(pos87, Ed87, col87, lambda x: x, in87, SHIFT, r'$G_{87}$: seven new vertices $A,B,C,D,T,L,R$', added)
 T.append(r'\draw[-{Latex[length=3mm]},line width=1pt] (%.2f,0) -- (%.2f,0);' % (RN + 1.0, SHIFT - RN - 1.0))
-T.append(legend(SHIFT + RN + 1.4, 1.9, '4.2mm', title=r'colours in $X_0$', dy=0.62))
+T.append(legend(SHIFT + RN + 1.4, 1.9, '4.2mm', title=r'colors in $X_0$', dy=0.62))
 T.append(r'\draw[line width=1.6pt] (%.2f,-1.4) -- ++(0.6,0) node[right,align=left,font=\small] {common boundary\\(same in both graphs)};' % (SHIFT + RN + 1.25))
 T += [r'\end{tikzpicture}', r'\end{document}', '']
 src = '\n'.join(T).replace(r'\usetikzlibrary{shapes.geometric,patterns,calc}', r'\usetikzlibrary{shapes.geometric,patterns,calc,arrows.meta}')

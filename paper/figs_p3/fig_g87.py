@@ -1,10 +1,10 @@
-"""Figure 2: G_87 - v drawn with straight lines, the ring r_0..r_4 as outer pentagon (v at infinity), coloured by X_0.
+"""Figure 2: G_87 - v drawn with straight lines, the ring r_0..r_4 as outer pentagon (v at infinity), colored by X_0.
 Layout, in three stages, each keeping a planar straight-line drawing:
  1. weighted Tutte (Floater) drawings with the ring fixed on a regular pentagon: interior vertex x is a positive
-    weighted mean of its neighbours, which is planar for any positive (even asymmetric) weights. Plain Tutte fixes
+    weighted mean of its neighbors, which is planar for any positive (even asymmetric) weights. Plain Tutte fixes
     the orientation of each of the 165 faces. Damping the springs to r_2, r_3, r_4 puts z near the middle; the
-    candidate with the best spacing score (min vertex distance, face heights, distance of z from the centre) is kept.
- 2. relaxation by single-vertex moves (springs, repulsion, push away from thin faces, z held near the centre); a move
+    candidate with the best spacing score (min vertex distance, face heights, distance of z from the center) is kept.
+ 2. relaxation by single-vertex moves (springs, repulsion, push away from thin faces, z held near the center); a move
     is accepted only if no face at the moved vertex changes orientation or becomes thinner than a threshold.
  3. clean-up of thin faces by small group moves with the same test.
 Final checks (asserted): every face keeps its orientation, 0 crossings among all pairs of edges, and the face areas
@@ -28,7 +28,7 @@ NAME = {16: 'z', 11: 'u_0', 12: 'u_1', 13: 'u_2', 14: 'u_3', 15: 'u_4', 6: 'p_0'
 
 
 def barycentric(fixed, W, iters=40000):
-    """vertices not in `fixed` sit at the W[x]-weighted mean of their neighbours (Gauss-Seidel)"""
+    """vertices not in `fixed` sit at the W[x]-weighted mean of their neighbors (Gauss-Seidel)"""
     pos = dict(fixed)
     for x in V:
         if x not in pos: pos[x] = (0.0, 0.0)
@@ -72,7 +72,7 @@ while fr:
             if y and y not in DZ: DZ[y] = DZ[x] + 1; nf.append(y)
     fr = nf
 # 1b. weighted Tutte (Floater) drawings, still planar for any positive weights, possibly asymmetric: vertex x is
-#     the W[x]-weighted mean of its neighbours. Start: lam^(d(y,z)-d(x,z)) (pulls towards neighbours farther from z,
+#     the W[x]-weighted mean of its neighbors. Start: lam^(d(y,z)-d(x,z)) (pulls towards neighbors farther from z,
 #     which opens up the region around z) and damped springs to ring vertices; then 40 rounds of reweighting by the
 #     local spacing (as in witness81_structure/layout.py). Keep the drawing with the best spacing score.
 def spacing(p):
@@ -149,7 +149,7 @@ for rnd in range(1, rounds + 1):
     if rnd % 50 == 0:
         hist.append((rnd, mindist(pos), min(dist(pos[a], pos[b]) for a, b in EDGES), max(dist(pos[a], pos[b]) for a, b in EDGES)))
 # 3. clean-up of thin faces: while some vertex is closer than HMIN to the opposite side of one of its faces, push it
-#    (and, if that is blocked, it together with its inner neighbours) away from that side, with the same check.
+#    (and, if that is blocked, it together with its inner neighbors) away from that side, with the same check.
 HMIN = 0.3; STUCK = set()
 for sweep in range(600):
     worst = None
@@ -188,7 +188,7 @@ Lmin = min(dist(pos[a], pos[b]) for a, b in EDGES); Lmax = max(dist(pos[a], pos[
 # orientation of every triangle of G - v must be the same in a planar straight-line drawing of a triangulated disk
 tris = {tuple(sorted((a, b, c))) for a in V for b in adj[a] for c in adj[a] & adj[b] if 0 not in (a, b, c)}
 sg = [ccw(pos[a], pos[b], pos[c]) for a, b, c in tris]
-# orient each facial triangle consistently: use the rotation from the cyclic order of neighbours around a vertex is
+# orient each facial triangle consistently: use the rotation from the cyclic order of neighbors around a vertex is
 # not available here, so we test the stronger fact: the sum of |areas| of all triangles = area of the outer pentagon
 area_out = 0.5 * abs(sum(pos[OUT[i]][0] * pos[OUT[(i + 1) % 5]][1] - pos[OUT[(i + 1) % 5]][0] * pos[OUT[i]][1] for i in range(5)))
 area_tri = 0.5 * sum(abs(x) for x in sg)
@@ -208,17 +208,17 @@ print('\n'.join(rep[:4]))
 # pass 16: no numbers on the ordinary vertices (Appendix B.2 lists them); the special vertices carry readable labels.
 # Marker sizes: the largest that keeps all markers disjoint (asserted), and larger markers for the special vertices
 # where they still clear every other marker (asserted). Labels are placed clear of all markers and labels (asserted).
-COLOUR = {x: X0[x - 1] for x in V}
-ms = min(max_marker_size(pos, COLOUR, 0.30), 0.30)          # cm
+COLOR = {x: X0[x - 1] for x in V}
+ms = min(max_marker_size(pos, COLOR, 0.30), 0.30)          # cm
 SPECIAL = [x for x in NAME]
 size = {x: ms for x in V}
 for x in SPECIAL:
-    others = min(dist(pos[x], pos[y]) - SHAPE_R[COLOUR[y]] * size[y] for y in V if y != x)
-    size[x] = max(ms, min(0.42, others / SHAPE_R[COLOUR[x]] - 0.01))
+    others = min(dist(pos[x], pos[y]) - SHAPE_R[COLOR[y]] * size[y] for y in V if y != x)
+    size[x] = max(ms, min(0.42, others / SHAPE_R[COLOR[x]] - 0.01))
 for x in V:
     for y in V:
-        if x < y: assert dist(pos[x], pos[y]) >= SHAPE_R[COLOUR[x]] * size[x] + SHAPE_R[COLOUR[y]] * size[y] - 1e-9, (x, y)
-RADIUS = {x: SHAPE_R[COLOUR[x]] * size[x] for x in V}
+        if x < y: assert dist(pos[x], pos[y]) >= SHAPE_R[COLOR[x]] * size[x] + SHAPE_R[COLOR[y]] * size[y] - 1e-9, (x, y)
+RADIUS = {x: SHAPE_R[COLOR[x]] * size[x] for x in V}
 FPT = 14.4     # \Large in the 10pt standalone class
 def lbox(nm):
     main = nm.split('_')[0]; sub = nm.split('_')[1] if '_' in nm else ''
@@ -237,7 +237,7 @@ for a, b in EDGES:
     T.append(r'\draw[black!55,line width=0.35pt] %s -- %s;' % (P(a), P(b)))
 T.append(r'\draw[line width=1.6pt] ' + ' -- '.join(P(x) for x in OUT) + ' -- cycle;')
 for x in V:
-    T.append(r'\node[k%s=%.2fmm] (n%d) at %s {};' % (COLOUR[x], 10 * size[x], x, P(x)))
+    T.append(r'\node[k%s=%.2fmm] (n%d) at %s {};' % (COLOR[x], 10 * size[x], x, P(x)))
 for x, nm in NAME.items():
     T.append(r'\node[font=\Large,inner sep=0.5pt,fill=white,fill opacity=0.85,text opacity=1] at (%.3f,%.3f) {$%s$};'
              % (LPOS[x][0], LPOS[x][1], nm))
@@ -245,9 +245,9 @@ for x, nm in NAME.items():
 T.append(r'\node[font=\Large,align=center] at (0,%.2f) {$v$ (at infinity) is adjacent to $r_0,\dots,r_4$};' % (RAD + 1.0))
 # legend
 lx, ly = RAD + 0.4, RAD * 0.55
-T.append(legend(lx, ly, '3.4mm', title=r'colours in $X_0$'))
+T.append(legend(lx, ly, '3.4mm', title=r'colors in $X_0$'))
 T.append(r'\fill[black!13] (%.2f,%.2f) rectangle ++(0.5,0.35);' % (lx - 0.05, ly - 3.05))
-T.append(r'\node[anchor=west,font=\small,align=left] at (%.2f,%.2f) {centre patch: star of $z$};' % (lx + 0.55, ly - 2.88))
+T.append(r'\node[anchor=west,font=\small,align=left] at (%.2f,%.2f) {center patch: star of $z$};' % (lx + 0.55, ly - 2.88))
 T.append(r'\fill[pattern=north east lines,pattern color=black!45] (%.2f,%.2f) rectangle ++(0.5,0.35);' % (lx - 0.05, ly - 3.75))
 T.append(r'\draw[black!60,line width=0.6pt,dash pattern=on 2pt off 1pt] (%.2f,%.2f) rectangle ++(0.5,0.35);' % (lx - 0.05, ly - 3.75))
 T.append(r'\node[anchor=west,font=\small,align=left] at (%.2f,%.2f) {disk that replaces\\the star of $y$ and the\\face $u_4p_4p_3$ of $G_{81}$};' % (lx + 0.55, ly - 3.95))

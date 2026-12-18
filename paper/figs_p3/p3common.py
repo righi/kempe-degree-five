@@ -10,7 +10,7 @@ W81 = os.path.join(REPL, 'avenues', 'quick_dec15', 'r3_witness_m64.txt')
 
 
 def load(path):
-    """-> n, adjacency dict (vertices 0..n-1), list of (name, colour string for vertices 1..n-1)"""
+    """-> n, adjacency dict (vertices 0..n-1), list of (name, color string for vertices 1..n-1)"""
     n = None; adj = {}; cols = []
     for line in open(path):
         p = line.split()
@@ -26,7 +26,7 @@ def load(path):
 
 
 def canon(word):
-    """rename colours by first occurrence (vertex 1 first)"""
+    """rename colors by first occurrence (vertex 1 first)"""
     m = {}; out = []
     for ch in word:
         if ch not in m: m[ch] = 'abcd'[len(m)]
@@ -35,7 +35,7 @@ def canon(word):
 
 
 def chains(adj, word, pair):
-    """Kempe chains (vertex sets, vertices 1..n-1) of the colouring `word` for the colour pair"""
+    """Kempe chains (vertex sets, vertices 1..n-1) of the coloring `word` for the color pair"""
     verts = [i + 1 for i, ch in enumerate(word) if ch in pair]
     seen = set(); out = []
     for s in verts:
@@ -65,7 +65,7 @@ def proper(adj, word):
 
 
 def closure(adj, seed):
-    """Kempe class of `seed` up to colour names. Returns (states list in BFS order, list of switch records
+    """Kempe class of `seed` up to color names. Returns (states list in BFS order, list of switch records
     (i, pair, component, j))"""
     s0 = canon(seed); idx = {s0: 0}; states = [s0]; rec = []; k = 0
     while k < len(states):
@@ -129,7 +129,7 @@ PREAMBLE = r"""\documentclass[tikz,border=2mm]{standalone}
 \usetikzlibrary{shapes.geometric,patterns,calc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-% four colours: distinguished by fill, by shape and (where large enough) by the letter
+% four colors: distinguished by fill, by shape and (where large enough) by the letter
 \definecolor{colA}{HTML}{F0E442}% a: yellow circle
 \definecolor{colB}{HTML}{56B4E9}% b: sky-blue square
 \definecolor{colC}{HTML}{D55E00}% c: vermillion diamond
@@ -143,8 +143,8 @@ PREAMBLE = r"""\documentclass[tikz,border=2mm]{standalone}
 """
 
 
-def legend(x, y, size, font=r'\small', dy=0.55, title='colours'):
-    """TikZ code for a vertical legend of the four colours with top-left corner (x, y) (cm)"""
+def legend(x, y, size, font=r'\small', dy=0.55, title='colors'):
+    """TikZ code for a vertical legend of the four colors with top-left corner (x, y) (cm)"""
     out = [r'\node[anchor=west,font=%s] at (%.3f,%.3f) {%s};' % (font, x - 0.15, y, title)]
     for i, ch in enumerate('abcd'):
         yy = y - dy * (i + 1)
@@ -153,17 +153,17 @@ def legend(x, y, size, font=r'\small', dy=0.55, title='colours'):
 
 
 # ---------- marker sizes and label placement (pass 16) ----------
-# approximate radius of a marker of nominal size s (cm) for each colour shape: circle, square (half diagonal of
+# approximate radius of a marker of nominal size s (cm) for each color shape: circle, square (half diagonal of
 # 0.86 s), diamond (half diagonal of 1.15 s), triangle (circumradius of a triangle of size 1.3 s)
 SHAPE_R = {'a': 0.5, 'b': 0.61, 'c': 0.575, 'd': 0.65}
 
 
-def max_marker_size(pos, colour, cap):
+def max_marker_size(pos, color, cap):
     """largest nominal marker size s <= cap (cm) such that no two markers overlap (radii SHAPE_R * s)"""
     V = list(pos); best = cap
     for i, x in enumerate(V):
         for y in V[i + 1:]:
-            best = min(best, dist(pos[x], pos[y]) / (SHAPE_R[colour[x]] + SHAPE_R[colour[y]]))
+            best = min(best, dist(pos[x], pos[y]) / (SHAPE_R[color[x]] + SHAPE_R[color[y]]))
     return best
 
 
@@ -181,7 +181,7 @@ def place_labels(pos, radius, labels, size, adj, fixed=None, gap=0.04):
     """Place each label next to its vertex, clear of every marker and of every label already placed.
     pos: vertex -> (x, y) in cm; radius: vertex -> marker radius (cm); labels: vertex -> text; size: vertex -> (w, h)
     of the label box (cm); fixed: vertex -> preferred direction (dx, dy) or None. Tries 24 directions and keeps the one
-    with the largest clearance, preferring directions away from the neighbours. Returns (vertex -> centre, minimum
+    with the largest clearance, preferring directions away from the neighbors. Returns (vertex -> center, minimum
     clearance over all labels); a positive clearance means no label overlaps a marker or another label."""
     import math
     placed = {}; worst = 1e9
